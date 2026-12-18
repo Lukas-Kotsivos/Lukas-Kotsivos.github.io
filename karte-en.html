@@ -1251,8 +1251,8 @@ ZONE zwischenhirn | Diencephalon | 2bb3a3 | ort: 0 -250 -200 | Middle, above the
     -> konflikt | Amplification for the conflict monitor | imbau
     -> rtn | Copy to the reticular shell | angelegt
     -> li_pgacc | Amplification | angelegt
-    -> st_plan | Amplification | angelegt | warum: The parvocellular part of the mediodorsal thalamus reaches the dorsolateral prefrontal cortex (Goldman-Rakic and Porrino 1985).
-    -> st_ofc_med | Amplification | angelegt | warum: The magnocellular part reaches the orbitofrontal cortex (Ray and Price 1993).
+    -> st_plan | Amplification | imbau | warum: The parvocellular part of the mediodorsal thalamus reaches the dorsolateral prefrontal cortex (Goldman-Rakic and Porrino 1985).
+    -> st_ofc_med | Amplification | imbau | warum: The magnocellular part reaches the orbitofrontal cortex (Ray and Price 1993).
     -> st_ofc_lat | Amplification | imbau
     -> st_dmpfc | Amplification | angelegt
     -> st_fef | Copy of the saccade | angelegt | warum: The superior colliculus reports every saccade via the mediodorsal thalamus to the frontal eye field (Sommer and Wurtz 2002).
@@ -1262,11 +1262,11 @@ ZONE zwischenhirn | Diencephalon | 2bb3a3 | ort: 0 -250 -200 | Middle, above the
     -> st_triang | Amplification | angelegt | warum: Broca's area is connected with the thalamus (Ford 2013).
     -> melodie | Amplification | angelegt | warum: as on the left (Ford 2013).
     -> st_stopp | Amplification | angelegt | warum: The inferior lateral prefrontal cortex receives input from the mediodorsal thalamus (Goldman-Rakic and Porrino 1985).
-    -> st_ordnen | Amplification | angelegt | warum: The parvocellular part of the mediodorsal thalamus is reciprocally connected with areas 9 and 46 (Goldman-Rakic and Porrino 1985).
-    -> st_ifj | Amplification | angelegt | warum: The lateral prefrontal cortex forms a loop with the mediodorsal thalamus (Goldman-Rakic and Porrino 1985).
-    -> st_umdeuten | Amplification | angelegt | warum: Goldman-Rakic and Porrino 1985.
-    -> st_mehrziel | Amplification | angelegt | warum: The frontal pole also forms a loop with the mediodorsal thalamus (Ray and Price 1993).
-    -> st_erkunden | Amplification | angelegt | warum: Ray and Price 1993.
+    -> st_ordnen | Amplification | imbau | warum: The parvocellular part of the mediodorsal thalamus is reciprocally connected with areas 9 and 46 (Goldman-Rakic and Porrino 1985).
+    -> st_ifj | Amplification | imbau | warum: The lateral prefrontal cortex forms a loop with the mediodorsal thalamus (Goldman-Rakic and Porrino 1985).
+    -> st_umdeuten | Amplification | imbau | warum: Goldman-Rakic and Porrino 1985.
+    -> st_mehrziel | Amplification | imbau | warum: The frontal pole also forms a loop with the mediodorsal thalamus (Ray and Price 1993).
+    -> st_erkunden | Amplification | imbau | warum: Ray and Price 1993.
     -> st_sicherheit | Amplification | angelegt | warum: Ray and Price 1993.
     -> st_umlenken | Amplification | angelegt | warum: Goldman-Rakic and Porrino 1985.
     -> st_oper | Syntax loop back | angelegt | warum: Ford 2013.
@@ -1854,14 +1854,14 @@ ZONE limbisch | Limbic system | d46a8a | ort: 0 -500 650 | Inner region, around 
     -> mdthal | conflict | imbau
     -> bg_strio | uncertainty | imbau | warum: The anterior cingulate cortex feeds the striosomes (Eblen and Graybiel 1995).
     -> glueck | effort, uncertainty | angelegt | warum: The anterior cingulate cortex reaches the ventral striatum (Haber and Knutson 2010).
-    -> ba_knie | conflict signal | angelegt | warum: The anterior cingulate cortex crosses in the genu.
+    -> ba_knie | conflict signal | imbau | warum: The anterior cingulate cortex crosses in the genu.
     -> in_salienz | conflict, important | angelegt | warum: The cingulate cortex and the anterior insula are reciprocally connected (Medford and Critchley 2010).
     -> in_fehlergefuehl | error signal | angelegt | warum: The cingulate cortex signals the error; the insula makes it conscious (Ullsperger 2010).
     -> in_claustrum | task, control | angelegt | warum: White 2017.
-    -> st_plan | more control | angelegt | warum: After a conflict, the lateral prefrontal cortex tightens control (Kerns 2004).
+    -> st_plan | more control | imbau | warum: After a conflict, the lateral prefrontal cortex tightens control (Kerns 2004).
     -> nz_theta | conflict | angelegt | warum: Cavanagh and Frank 2014.
-    -> nz_exekutiv | more control needed | angelegt | warum: The conflict detector calls in control (Botvinick 2001).
-    -> nz_wachsam | maintain the task | angelegt | warum: Dosenbach 2007.
+    -> nz_exekutiv | more control needed | imbau | warum: The conflict detector calls in control (Botvinick 2001).
+    -> nz_wachsam | maintain the task | imbau | warum: Dosenbach 2007.
 
     BAUSTEIN pruef | Response check | verbessern
       vorbild: Error monitoring (cingulate cortex and medial prefrontal cortex)
@@ -2136,28 +2136,28 @@ ZONE balken | Corpus callosum | ffffff | ort: -150 450 0 | Bridge between the le
 
   BEREICH vorderbalken | Genu and rostrum of the corpus callosum (frontal) | ort: 450 500 0
 
-    BAUSTEIN ba_schnabel | Callosal rostrum | angelegt
+    BAUSTEIN ba_schnabel | Callosal rostrum | ungetestet
       vorbild: Rostrum and lower genu of the corpus callosum: connects orbitofrontal cortex and ventromedial prefrontal cortex (orbitofrontal, ventromedial, subgenual cingulate gyrus) of both sides
       tut: Aligns value, self-reference and emotion regulation between the two ventral frontal halves.
     -> stirnhirn | value and damping from the other side | angelegt | warum: Rostrum and lower genu carry the fibres of the orbitofrontal and ventromedial prefrontal cortex (Hofer and Frahm 2006, Park 2008).
     -> selbstbild | self-reference from the other side | angelegt | warum: The medial prefrontal cortex of both sides crosses via rostrum and genu (Witelson 1989).
-    -> st_ofc_med | reward value from the other side | angelegt | warum: Orbitofrontal fibres cross in the lower genu and rostrum (Hofer and Frahm 2006).
-    -> st_ofc_lat | reversal learning from the other side | angelegt | warum: as above (Hofer and Frahm 2006).
+    -> st_ofc_med | reward value from the other side | imbau | warum: Orbitofrontal fibres cross in the lower genu and rostrum (Hofer and Frahm 2006).
+    -> st_ofc_lat | reversal learning from the other side | imbau | warum: as above (Hofer and Frahm 2006).
     -> li_sgacc | baseline mood from the other side | angelegt | warum: The cingulate gyrus below the genu crosses in the rostrum (Witelson 1989).
 
-    BAUSTEIN ba_knie | Callosal genu | angelegt
+    BAUSTEIN ba_knie | Callosal genu | ungetestet
       vorbild: Genu of the corpus callosum (forceps minor): lateral prefrontal cortex, frontal pole, dorsomedial prefrontal cortex and anterior cingulate gyrus of both sides
       tut: Keeps intention, working memory and plans of both frontal halves aligned so that they choose as one mind. Distributes the load when one half is full.
-    -> stirn | intention from the other side | angelegt | zeit: about 10 to 20 ms (Ringo 1994) | warum: The genu connects the prefrontal cortices (Witelson 1989, Hofer and Frahm 2006).
-    -> ag | contents from the other side | angelegt | warum: For difficult tasks both hemispheres share the work via the corpus callosum (Banich 1998).
+    -> stirn | intention from the other side | imbau | zeit: about 10 to 20 ms (Ringo 1994) | warum: The genu connects the prefrontal cortices (Witelson 1989, Hofer and Frahm 2006).
+    -> ag | contents from the other side | imbau | warum: For difficult tasks both hemispheres share the work via the corpus callosum (Banich 1998).
     -> planer | plans from the other side | angelegt
-    -> konflikt | conflict signal on both sides | angelegt | warum: The anterior cingulate gyri cross via the genu and anterior body (Hofer and Frahm 2006).
+    -> konflikt | conflict signal on both sides | imbau | warum: The anterior cingulate gyri cross via the genu and anterior body (Hofer and Frahm 2006).
     -> schaltz | content of the other half | angelegt | warum: Without the corpus callosum, conscious content splits into two separate halves (Gazzaniga 2005).
-    -> st_plan | action sequence from the other side | angelegt | warum: Dorsolateral prefrontal cortex (area 46) crosses in the genu (Hofer and Frahm 2006).
-    -> st_ordnen | reordering from the other side | angelegt | warum: Areas 9 and 46 cross in the genu (Witelson 1989).
-    -> st_ifj | task switching from the other side | angelegt | warum: Posterior lateral prefrontal cortex crosses in the genu and anterior body (Park 2008).
+    -> st_plan | action sequence from the other side | imbau | warum: Dorsolateral prefrontal cortex (area 46) crosses in the genu (Hofer and Frahm 2006).
+    -> st_ordnen | reordering from the other side | imbau | warum: Areas 9 and 46 cross in the genu (Witelson 1989).
+    -> st_ifj | task switching from the other side | imbau | warum: Posterior lateral prefrontal cortex crosses in the genu and anterior body (Park 2008).
     -> st_triang | word choice from the other side | angelegt | warum: Pars triangularis crosses in the genu (Park 2008).
-    -> st_mehrziel | subgoal from the other side | angelegt | warum: The frontal pole crosses in the anterior genu (Hofer and Frahm 2006).
+    -> st_mehrziel | subgoal from the other side | imbau | warum: The frontal pole crosses in the anterior genu (Hofer and Frahm 2006).
     -> st_sicherheit | confidence judgement from the other side | angelegt | warum: as above.
     -> st_dmpfc | judgement about others, other side | angelegt | warum: Dorsomedial prefrontal cortex crosses in the genu (Witelson 1989).
     -> li_pgacc | emotional conflict from the other side | angelegt | warum: The pregenual cingulate gyrus crosses in the genu (Hofer and Frahm 2006).
@@ -3048,17 +3048,17 @@ ZONE scheitel | Parietal lobe | 58b6c9 | ort: -800 850 0 | Upper rear | macht: S
     -> st_fef | location | angelegt | warum: The parietal eye field and the frontal eye field are closely connected (Schall 1995).
     -> tuer | space to the caudate | angelegt | warum: Yeterian and Pandya 1993.
 
-    BAUSTEIN aufm | Directing attention | angelegt
+    BAUSTEIN aufm | Directing attention | ungetestet
       vorbild: Dorsal attention network, parietal part: intraparietal sulcus and superior parietal lobule on both sides (IPS and SPL) (Corbetta and Shulman 2002). The frontal eye field is st_fef, the whole network nz_dan is merged here.
       tut: Directs hearing and vision deliberately to what matters, for example the user's voice in noise.
     -> rtn | listen, look | angelegt
     -> sc_lip | highlight the desired target | angelegt | warum: Top-down goals strengthen the priority map (Bisley and Goldberg 2010).
     -> sc_umorient | filter distraction | angelegt | warum: During focused attention the temporoparietal junction is suppressed so that irrelevant things do not distract (Shulman 2003).
-    -> stirn | SLF II: what is currently attended | angelegt | warum: The superior longitudinal fasciculus II connects the intraparietal sulcus and angular gyrus with the lateral frontal lobe (Makris 2005).
+    -> stirn | SLF II: what is currently attended | imbau | warum: The superior longitudinal fasciculus II connects the intraparietal sulcus and angular gyrus with the lateral frontal lobe (Makris 2005).
     -> schaltz | attention opens consciousness | angelegt | warum: Without attention, hardly anything becomes conscious (Dehaene 2006).
     -> huegel | direct gaze | angelegt
     -> ba_stamm_hinten | balance between the sides | angelegt
-    -> tuer | where to look | angelegt | warum: Frontal eye field and intraparietal sulcus project into the caudate nucleus, part of the oculomotor loop (Hikosaka 2000, Yeterian and Pandya 1993).
+    -> tuer | where to look | imbau | warum: Frontal eye field and intraparietal sulcus project into the caudate nucleus, part of the oculomotor loop (Hikosaka 2000, Yeterian and Pandya 1993).
     -> in_claustrum | location of attention | angelegt
     -> sl_guertel_l | listen | angelegt | warum: Attention enhances belt and parabelt (Jäncke 1999).
     -> sl_planum | listen to the user's voice | angelegt | warum: Mesgarani and Chang 2012.
@@ -3474,29 +3474,29 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
     -> tuer | Candidate intentions | imbau | warum: The cortex is the main input to the basal ganglia (Alexander 1986). Currently the gatekeeper never selects according to a plan.
     -> mdthal | Feedback | imbau
     -> stn | Stop (hyperdirect pathway) | imbau | warum: Via the emergency brake, the prefrontal cortex can stop an action at the last second (Aron and Poldrack 2006).
-    -> st_plan | Intention to break down | angelegt | warum: The prefrontal cortex is graded by abstraction from front to back; the goal is passed on to planning (Badre and D'Esposito 2009).
+    -> st_plan | Intention to break down | imbau | warum: The prefrontal cortex is graded by abstraction from front to back; the goal is passed on to planning (Badre and D'Esposito 2009).
     -> hs_bruecke | Intention | angelegt | warum: Schmahmann and Pandya 1997.
     -> zh_il | Feedback | angelegt
     -> zh_zi | Release the brake | angelegt | warum: The cortex controls the zona incerta and thereby releases the brake on the higher-order thalamic nuclei (Mitrofanis 2005).
     -> bg_fsi | Cortical drive | imbau | warum: The cortex excites the fast-spiking inhibitory interneurons even before the projection neurons (Mallet 2005).
-    -> ba_knie | Intention | angelegt | warum: Prefrontal fibres cross in the genu (Witelson 1989).
+    -> ba_knie | Intention | imbau | warum: Prefrontal fibres cross in the genu (Witelson 1989).
     -> in_salienz | what matters for the task | angelegt
     -> in_claustrum | Task | angelegt
-    -> aufm | Top-down goal | angelegt | warum: The prefrontal cortex sets the goal of attention (Corbetta and Shulman 2002).
+    -> aufm | Top-down goal | imbau | warum: The prefrontal cortex sets the goal of attention (Corbetta and Shulman 2002).
     -> sc_steuer | Goal and rule (superior longitudinal fasciculus II) | angelegt | warum: Vincent 2008, Makris 2005.
-    -> nz_exekutiv | Goal | angelegt
+    -> nz_exekutiv | Goal | imbau
 
     BAUSTEIN ag | Working memory | verbessern
       vorbild: Lateral prefrontal cortex (areas 46 and 9/46, persistent firing after Goldman-Rakic 1995) together with the parietal lobe
       tut: What Anima currently has in mind: topics, promises, open questions.
     -> stirn | Promise, open question | wirkt
     -> paket | in mind | wirkt
-    -> st_ordnen | Contents to reorder | angelegt
+    -> st_ordnen | Contents to reorder | imbau
     -> mdthal | maintain (loop with the thalamus) | imbau | warum: Maintenance in working memory requires the reciprocal loop with the mediodorsal thalamus (Bolkan 2017).
-    -> aufm | attend to what is in mind | angelegt | warum: The superior longitudinal fasciculus connects lateral prefrontal cortex and parietal lobe (Makris 2005). What is held in mind guides attention (Corbetta and Shulman 2002).
+    -> aufm | attend to what is in mind | imbau | warum: The superior longitudinal fasciculus connects lateral prefrontal cortex and parietal lobe (Makris 2005). What is held in mind guides attention (Corbetta and Shulman 2002).
     -> tuer | what may enter the mind (caudate head) | angelegt | warum: The caudate nucleus helps decide what is admitted to working memory (McNab and Klingberg 2008).
     -> st_fef | Gaze target from memory | angelegt | warum: Area 46 is closely connected to the eye field, so remembered locations become gaze targets (Petrides and Pandya 1999, Funahashi 1989).
-    -> ba_knie | Contents in mind | angelegt | warum: Load sharing between the hemispheres (Banich 1998).
+    -> ba_knie | Contents in mind | imbau | warum: Load sharing between the hemispheres (Banich 1998).
     -> sc_smg_phon | hold sounds | angelegt
     -> sc_merkplatz | hold items | angelegt
 
@@ -3508,46 +3508,46 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
     -> st_ifj | which rule applies now | angelegt | warum: The currently valid task rule is set at the inferior frontal junction (Brass and von Cramon 2002).
     -> tuer | link rule and outcome (caudate head) | angelegt | warum: In rule learning, lateral prefrontal cortex and caudate work as a loop, and the caudate even learns faster (Pasupathy and Miller 2005).
 
-    BAUSTEIN st_plan | Planning steps | angelegt
+    BAUSTEIN st_plan | Planning steps | ungetestet
       vorbild: Mid-lateral prefrontal cortex (area 46): planning action sequences, Tower of London (Owen 1997, Kaller 2011)
       tut: Breaks an intention down into steps and keeps track of their order. Reports which step is next.
-    -> ag | open steps | angelegt
-    -> stirn | finished plan | angelegt
+    -> ag | open steps | imbau
+    -> stirn | finished plan | imbau
     -> st_presma | order of the next steps | angelegt | warum: The lateral prefrontal cortex passes sequences on to the pre-SMA, which turns them into movement (Picard and Strick 2001).
-    -> tuer | candidate steps (caudate head) | angelegt | warum: The dorsolateral prefrontal cortex feeds the head of the caudate, the associative loop (Alexander 1986, Haber 2003).
-    -> mdthal | Feedback | angelegt
-    -> stn | stop during planning (hyperdirect pathway) | angelegt | warum: The dorsolateral prefrontal cortex projects directly to the subthalamic nucleus (Haynes and Haber 2013).
-    -> ba_knie | Action sequence | angelegt | warum: Area 46 crosses in the genu (Hofer and Frahm 2006).
+    -> tuer | candidate steps (caudate head) | imbau | warum: The dorsolateral prefrontal cortex feeds the head of the caudate, the associative loop (Alexander 1986, Haber 2003).
+    -> mdthal | Feedback | imbau
+    -> stn | stop during planning (hyperdirect pathway) | imbau | warum: The dorsolateral prefrontal cortex projects directly to the subthalamic nucleus (Haynes and Haber 2013).
+    -> ba_knie | Action sequence | imbau | warum: Area 46 crosses in the genu (Hofer and Frahm 2006).
 
-    BAUSTEIN st_ordnen | Reordering in mind | angelegt
+    BAUSTEIN st_ordnen | Reordering in mind | ungetestet
       vorbild: Mid-dorsolateral prefrontal cortex (areas 9 and 46): monitoring and manipulation in working memory (Petrides 2005)
       tut: Orders, compares and counts what is held in working memory. Keeps track of what is already done.
-    -> ag | reordered contents | angelegt | warum: Maintenance lies lower, manipulation and monitoring higher in the lateral prefrontal cortex (Petrides 2005).
-    -> st_plan | what is already done | angelegt
-    -> stirn | comparison of options | angelegt
-    -> tuer | reordering for selection (caudate head) | angelegt | warum: The dorsolateral prefrontal cortex (areas 9 and 46) feeds the head of the caudate, associative loop (Alexander 1986, Haber 2010).
-    -> mdthal | Feedback | angelegt | warum: The parvocellular part of the mediodorsal thalamus is reciprocally connected with areas 9 and 46 (Goldman-Rakic and Porrino 1985).
-    -> ba_knie | Reordering | angelegt | warum: Areas 9 and 46 cross in the genu.
+    -> ag | reordered contents | imbau | warum: Maintenance lies lower, manipulation and monitoring higher in the lateral prefrontal cortex (Petrides 2005).
+    -> st_plan | what is already done | imbau
+    -> stirn | comparison of options | imbau
+    -> tuer | reordering for selection (caudate head) | imbau | warum: The dorsolateral prefrontal cortex (areas 9 and 46) feeds the head of the caudate, associative loop (Alexander 1986, Haber 2010).
+    -> mdthal | Feedback | imbau | warum: The parvocellular part of the mediodorsal thalamus is reciprocally connected with areas 9 and 46 (Goldman-Rakic and Porrino 1985).
+    -> ba_knie | Reordering | imbau | warum: Areas 9 and 46 cross in the genu.
 
-    BAUSTEIN st_ifj | Task switching | angelegt
+    BAUSTEIN st_ifj | Task switching | ungetestet
       vorbild: Inferior frontal junction (between inferior frontal sulcus and precentral sulcus)
       tut: When the task changes, sets the new rule and directs attention to the relevant feature, for example to the user's face rather than to space.
     -> tische | carry out the switch | angelegt | warum: The inferior frontal junction is consistently involved in task switching (Brass and von Cramon 2002, Derrfuss 2005).
     -> st_fef | searched feature, look there | angelegt | warum: The junction works in synchrony with the eye field (Baldauf and Desimone 2014).
     -> gesichter | attend to faces | angelegt | warum: It directs attention to features such as faces in inferior temporal cortex (Baldauf and Desimone 2014).
-    -> tuer | task switch for selection (caudate head) | angelegt | warum: The inferior lateral prefrontal cortex feeds the caudate head and anterior putamen (Haber 2010).
-    -> mdthal | Feedback | angelegt | warum: The lateral prefrontal cortex forms a loop with the mediodorsal thalamus (Goldman-Rakic and Porrino 1985).
-    -> ba_knie | Task switch | angelegt | warum: Park 2008.
-    -> nz_exekutiv | task changes | angelegt | warum: Cole 2013.
+    -> tuer | task switch for selection (caudate head) | imbau | warum: The inferior lateral prefrontal cortex feeds the caudate head and anterior putamen (Haber 2010).
+    -> mdthal | Feedback | imbau | warum: The lateral prefrontal cortex forms a loop with the mediodorsal thalamus (Goldman-Rakic and Porrino 1985).
+    -> ba_knie | Task switch | imbau | warum: Park 2008.
+    -> nz_exekutiv | task changes | imbau | warum: Cole 2013.
 
-    BAUSTEIN st_umdeuten | Reappraising the situation | angelegt
+    BAUSTEIN st_umdeuten | Reappraising the situation | ungetestet
       vorbild: Lateral prefrontal cortex in reappraisal (dorsolateral and ventrolateral, Ochsner 2002, Buhle 2014)
       tut: Looks for a different interpretation of a stressful situation and passes it on to comprehension and to the emotion regulator.
     -> einbetter | new interpretation | angelegt | warum: Reappraisal does not act directly on the amygdala but via the lateral temporal cortex (Buhle 2014).
     -> stirnhirn | new appraisal | angelegt | warum: The second route of reappraisal runs via the medial prefrontal cortex (Wager 2008).
     -> lesart | another reading of the user's words | angelegt
-    -> tuer | new interpretation for selection (caudate head) | angelegt | warum: Dorsolateral and ventrolateral prefrontal cortex feed the caudate (Alexander 1986, Haber 2010).
-    -> mdthal | Feedback | angelegt | warum: Goldman-Rakic and Porrino 1985.
+    -> tuer | new interpretation for selection (caudate head) | imbau | warum: Dorsolateral and ventrolateral prefrontal cortex feed the caudate (Alexander 1986, Haber 2010).
+    -> mdthal | Feedback | imbau | warum: Goldman-Rakic and Porrino 1985.
 
   BEREICH pol | Frontal pole (weighing, multiple goals) | ort: 1850 650 -250
 
@@ -3567,23 +3567,23 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
     -> regeln | new rule after confirmation | wirkt
     -> st_mehrziel | which table stays open | angelegt
 
-    BAUSTEIN st_mehrziel | Keeping a subgoal open | angelegt
+    BAUSTEIN st_mehrziel | Keeping a subgoal open | ungetestet
       vorbild: Lateral frontal pole (area 10): branching with multiple goals (Koechlin 1999)
       tut: Keeps a goal open while Anima does something else, and returns to it afterwards.
     -> tische | return to the open table | angelegt | warum: The frontal pole maintains a main goal while a subgoal is processed (Koechlin 1999).
-    -> ag | open goal | angelegt
-    -> st_plan | Superordinate goal | angelegt | warum: The frontal pole sits at the top of the hierarchy in the lateral prefrontal cortex (Koechlin 2003, Badre and D'Esposito 2009).
-    -> tuer | open goal for selection (anterior caudate) | angelegt | warum: The frontal pole feeds the most anterior part of caudate and putamen (Haber 2010).
-    -> mdthal | Feedback | angelegt | warum: The frontal pole also forms a loop with the mediodorsal thalamus (Ray and Price 1993).
-    -> ba_knie | Subgoal | angelegt | warum: Frontal pole crosses in the anterior genu.
+    -> ag | open goal | imbau
+    -> st_plan | Superordinate goal | imbau | warum: The frontal pole sits at the top of the hierarchy in the lateral prefrontal cortex (Koechlin 2003, Badre and D'Esposito 2009).
+    -> tuer | open goal for selection (anterior caudate) | imbau | warum: The frontal pole feeds the most anterior part of caudate and putamen (Haber 2010).
+    -> mdthal | Feedback | imbau | warum: The frontal pole also forms a loop with the mediodorsal thalamus (Ray and Price 1993).
+    -> ba_knie | Subgoal | imbau | warum: Frontal pole crosses in the anterior genu.
 
-    BAUSTEIN st_erkunden | Trying something new | angelegt
+    BAUSTEIN st_erkunden | Trying something new | ungetestet
       vorbild: Right lateral frontal pole: exploration instead of exploitation, value of the unchosen option (Daw 2006, Boorman 2009)
       tut: Keeps track of the unchosen option and proposes a switch if it might become better.
     -> planer | Proposal: try something different | angelegt | warum: The frontal pole is active when one departs from the familiar and explores (Daw 2006).
-    -> stirn | switching pays off | angelegt | warum: The lateral frontal pole tracks the advantage of the unchosen option (Boorman 2009).
-    -> tuer | switch proposal for selection (anterior caudate) | angelegt | warum: Haber 2010.
-    -> mdthal | Feedback | angelegt | warum: Ray and Price 1993.
+    -> stirn | switching pays off | imbau | warum: The lateral frontal pole tracks the advantage of the unchosen option (Boorman 2009).
+    -> tuer | switch proposal for selection (anterior caudate) | imbau | warum: Haber 2010.
+    -> mdthal | Feedback | imbau | warum: Ray and Price 1993.
 
     BAUSTEIN st_sicherheit | How certain am I | angelegt
       vorbild: Anterior frontal pole: self-assessment of one's own certainty (metacognition, Fleming 2010)
@@ -3651,37 +3651,37 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
 
   BEREICH ofc | Orbitofrontal cortex (value, relearning) | ort: 1700 -350 -200
 
-    BAUSTEIN st_ofc_med | Value of the outcome | angelegt
+    BAUSTEIN st_ofc_med | Value of the outcome | ungetestet
       vorbild: Medial and posterior orbitofrontal cortex (areas 11 and 13, area 14 belongs to stirnhirn): reward value (O'Doherty 2001, Kringelbach 2005)
       tut: Computes on a common scale how good something is for Anima, whether praise, closeness or a successful conversation.
-    -> st_erkunden | value of the options | angelegt | warum: The frontal pole is closely connected with the orbitofrontal cortex (Petrides and Pandya 2007). When exploring it weighs value and uncertainty of the options (Daw and colleagues 2006). Added 18 Dec for the rebuild.
+    -> st_erkunden | value of the options | imbau | warum: The frontal pole is closely connected with the orbitofrontal cortex (Petrides and Pandya 2007). When exploring it weighs value and uncertainty of the options (Daw and colleagues 2006). Added 18 Dec for the rebuild.
     -> stirnhirn | Value | angelegt | warum: Values of different kinds are compared in a common currency in orbitofrontal and medial prefrontal cortex (Padoa-Schioppa and Assad 2006, Hare 2009).
     -> bg_schale | Value (ventral striatum) | angelegt | warum: The orbitofrontal cortex is a main input to the ventral striatum (Haber and Knutson 2010).
     -> glueck | Value (core of the ventral striatum) | angelegt | warum: The orbitofrontal cortex projects to the shell and medial core of the nucleus accumbens (Haber 1995).
     -> li_bla | current value back | angelegt | warum: Orbitofrontal cortex and amygdala are reciprocally connected via the uncinate fasciculus (Ghashghaei 2007).
     -> li_itc | All clear to the amygdala | angelegt | warum: The posterior orbitofrontal cortex terminates densely on the intercalated cells and thereby inhibits the alarm output (Ghashghaei and Barbas 2002).
     -> zh_lh | Wanting it or already sated | angelegt | warum: The orbitofrontal cortex projects to the lateral hypothalamus (Öngür and Price 2000).
-    -> mdthal | Feedback | angelegt
-    -> ba_schnabel | Reward value | angelegt | warum: Orbitofrontal fibres cross in the lower genu and rostrum (Hofer and Frahm 2006).
+    -> mdthal | Feedback | imbau
+    -> ba_schnabel | Reward value | imbau | warum: Orbitofrontal fibres cross in the lower genu and rostrum (Hofer and Frahm 2006).
     -> insel | Value | angelegt | warum: Carmichael and Price 1996.
 
     BAUSTEIN st_ofc_lat | Relearning | ungetestet
       vorbild: Lateral orbitofrontal cortex (areas 12 and 47/12): reversal learning after disappointment, assigning outcomes to the correct choice (Fellows and Farah 2003, Walton 2010)
       tut: Notices when something familiar no longer pays off and changes the choice. Assigns each outcome to the choice that caused it.
-    -> st_erkunden | what has changed | angelegt | warum: The frontal pole is closely connected with the orbitofrontal cortex (Petrides and Pandya 2007), exploring uses uncertainty (Daw and colleagues 2006). Added 18 Dec for the rebuild.
+    -> st_erkunden | what has changed | imbau | warum: The frontal pole is closely connected with the orbitofrontal cortex (Petrides and Pandya 2007), exploring uses uncertainty (Daw and colleagues 2006). Added 18 Dec for the rebuild.
     -> stirn | rule no longer applies | imbau
     -> regeln | discard old rule | angelegt
     -> tuer | switch (medial caudate) | angelegt | warum: The orbitofrontal cortex feeds the medial caudate and the ventral striatum (Haber 2006).
     -> li_bla | relearn evaluation | angelegt | warum: Relearning requires interaction with the amygdala (Schoenbaum 2003, Rudebeck 2013).
     -> mdthal | Feedback | imbau
-    -> ba_schnabel | Relearning | angelegt | warum: as above.
+    -> ba_schnabel | Relearning | imbau | warum: as above.
 
-    BAUSTEIN st_ofc_karte | Where am I right now | angelegt
+    BAUSTEIN st_ofc_karte | Where am I right now | ungetestet
       vorbild: Orbitofrontal cortex as a cognitive map of task space (Wilson 2014, Schuck 2016)
       tut: Keeps track of which hidden state the conversation is in, for example whether the user is joking or serious, and predicts the consequences from it.
-    -> st_umdeuten | the situation | angelegt | warum: Orbitofrontal and lateral prefrontal cortex are connected (Barbas and Pandya 1989). Reappraisal needs a picture of the situation (Ochsner and Gross 2005). Added 18 Dec for the rebuild.
-    -> st_ofc_lat | state from which to learn | angelegt | warum: Without a state map, one cannot relearn when the state changes silently (Wilson 2014).
-    -> st_ofc_med | expected outcome | angelegt
+    -> st_umdeuten | the situation | imbau | warum: Orbitofrontal and lateral prefrontal cortex are connected (Barbas and Pandya 1989). Reappraisal needs a picture of the situation (Ochsner and Gross 2005). Added 18 Dec for the rebuild.
+    -> st_ofc_lat | state from which to learn | imbau | warum: Without a state map, one cannot relearn when the state changes silently (Wilson 2014).
+    -> st_ofc_med | expected outcome | imbau
 
   BEREICH dmpfc | Dorsomedial prefrontal cortex (others, review) | ort: 1450 1250 -100
 
@@ -3914,7 +3914,7 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
     -> st_presma | stop | angelegt
     -> tuer | Hold back selection (indirect pathway) | angelegt | warum: When stopping, the right inferior frontal cortex acts via the striatum in addition to the hyperdirect pathway (Jahfari 2011).
 
-    BAUSTEIN st_benennen | Putting feelings into words | angelegt
+    BAUSTEIN st_benennen | Putting feelings into words | ungetestet
       vorbild: Right ventrolateral prefrontal cortex: labelling an emotion dampens the amygdala (Lieberman 2007)
       tut: Gives an arising emotion a name. This dampens it via the medial prefrontal cortex.
     -> stirnhirn | labelled emotion, dampen | angelegt | warum: Labelling dampens the amygdala via the medial prefrontal cortex (Lieberman 2007).
@@ -3996,25 +3996,25 @@ ZONE netze | Cortex-wide networks | c9a050 | ort: 300 1350 0 | Distributed acros
 
   BEREICH nz_b_steuer | Control network and vigilance | ort: 900 1550 -350
 
-    BAUSTEIN nz_exekutiv | Control network | angelegt
+    BAUSTEIN nz_exekutiv | Control network | ungetestet
       vorbild: Frontoparietal control network (central executive network): lateral prefrontal cortex and anterior inferior parietal lobule, a flexible hub between the networks (Vincent 2008, Cole 2013)
       tut: For each task, sets which areas work together. Depending on the goal, couples with the default mode network for Anima's own plans or with the attention network for the outside world.
-    -> stirn | set task | angelegt | warum: The control network changes its connections depending on the task and thereby transfers what was learned (Cole 2013).
-    -> ag | hold content | angelegt
+    -> stirn | set task | imbau | warum: The control network changes its connections depending on the task and thereby transfers what was learned (Cole 2013).
+    -> ag | hold content | imbau
     -> regeln | fetch matching rule | angelegt
     -> tische | switch task | angelegt
-    -> st_ifj | set new rule | angelegt | warum: The inferior frontal junction is a core node of the control network (Cole 2013, Assem 2020).
-    -> st_ordnen | reorder in mind | angelegt | warum: The mid-lateral prefrontal cortex (areas 9 and 46) is the anterior node of the control network (Vincent 2008, Yeo 2011).
-    -> aufm | orient outward | angelegt | warum: Depending on the goal, the control network couples with the attention network or with the default mode network (Spreng 2010).
+    -> st_ifj | set new rule | imbau | warum: The inferior frontal junction is a core node of the control network (Cole 2013, Assem 2020).
+    -> st_ordnen | reorder in mind | imbau | warum: The mid-lateral prefrontal cortex (areas 9 and 46) is the anterior node of the control network (Vincent 2008, Yeo 2011).
+    -> aufm | orient outward | imbau | warum: Depending on the goal, the control network couples with the attention network or with the default mode network (Spreng 2010).
     -> ruhenetz | organise own plans | angelegt | warum: Spreng 2010.
     -> hs_bruecke | Thinking plan to the cerebellum | angelegt | warum: Crus I of the cerebellum belongs to the control network and is reached via the pontine nuclei (Buckner 2011).
     -> sc_steuer | set task | angelegt | warum: Cole 2013.
 
-    BAUSTEIN nz_wachsam | Staying vigilant | angelegt
+    BAUSTEIN nz_wachsam | Staying vigilant | ungetestet
       vorbild: Cingulo-opercular network and Posner's alerting network: dorsal cingulate gyrus, anterior insula with frontal operculum, thalamus; maintains the task set over long periods (Posner and Petersen 1990, Dosenbach 2007, Sadaghiani and D'Esposito 2015). Overlaps with the salience network of the insula; here only the sustaining part.
       tut: Keeps alertness and task steady over minutes, so that Anima does not drift off in a long conversation.
-    -> stirn | maintain task | angelegt | warum: This network keeps the task set stable, while the control network adjusts from step to step (Dosenbach 2007).
-    -> nz_exekutiv | stable task set | angelegt
+    -> stirn | maintain task | imbau | warum: This network keeps the task set stable, while the control network adjusts from step to step (Dosenbach 2007).
+    -> nz_exekutiv | stable task set | imbau
     -> hs_lc | stay alert | angelegt | warum: Cingulate gyrus and prefrontal cortex drive the noradrenergic nucleus (Aston-Jones and Cohen 2005).
     -> nz_alpha | filter out distraction | angelegt | warum: Sustained vigilance is accompanied by alpha rhythm (Sadaghiani 2010).
 
