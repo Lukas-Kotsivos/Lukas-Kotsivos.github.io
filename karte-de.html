@@ -4127,8 +4127,8 @@ ABLAUF Schlaf | Erst Tiefschlaf: der Hippocampus spielt den Tag ab und festigt. 
 ABLAUF Sehen (geplant) | Zwei Wege ab dem Sehstrang. Schnell über oberen Hügel und Seh-Kissen zum Mandelkern. Genau über Seh-Tor und Sehrinde, dann der Was-Weg (V2, V4, Gegenstandsform, Gesichter) und der Wo-Weg (Bewegung zu Raum und Blick). | kette: kamera>si_zapfen, si_zapfen>si_bipolar_an, si_bipolar_an>si_parasol, si_parasol>si_sehnerv, si_sehnerv>si_chiasma, si_chiasma>si_sehtrakt, si_sehtrakt>huegel, huegel>pulvinar, pulvinar>mandel, si_sehtrakt>sehen, sehen>sehrinde, sehrinde>hh_v2, hh_v2>hh_v4, hh_v4>hh_loc, hh_loc>dinge, hh_v4>hh_ofa, hh_ofa>gesichter, sehrinde>hh_v1_4b, hh_v1_4b>hh_mt, hh_mt>wo, gesichter>sts, sts>tom
 </script>
 <script>window.__start=function(){
-const ST={angelegt:"angelegt, Gerüst noch leer",fertig:"fertig",verbessern:"getestet, wird verbessert",ungetestet:"gebaut, ungetestet",imbau:"im Bau",geplant:"geplant",planung:"in Planung, existiert noch nicht",steckplatz:"freier Steckplatz",ausnahme:"Ausnahme: Sprachmodell",technik:"Technik"};
-const LST={angelegt:"angelegt, Leitung da, noch leer",imbau:"gebaut, auf dem Prüfstand geprüft",wirkt:"gebaut, wirkt",geplant:"noch nicht gebaut (Bauplan liegt vor)",fehlt:"noch nicht gebaut",steckplatz:"angelegt (freier Steckplatz)",umweg:"behelfsmäßig: Umweg, wird ersetzt"};
+const ST={angelegt:"angelegt, Gerüst noch leer",fertig:"fertig",verbessern:"getestet, wird verbessert",ungetestet:"rechnet schon, noch nicht im Betrieb getestet",imbau:"im Bau",geplant:"geplant",planung:"in Planung, existiert noch nicht",steckplatz:"freier Steckplatz",ausnahme:"Ausnahme: Sprachmodell",technik:"Technik"};
+const LST={angelegt:"angelegt, Leitung da, noch leer",imbau:"trägt schon Signale (auf dem Prüfstand geprüft)",wirkt:"trägt schon Signale",geplant:"noch nicht gebaut (Bauplan liegt vor)",fehlt:"noch nicht gebaut",steckplatz:"angelegt (freier Steckplatz)",umweg:"behelfsmäßig: Umweg, wird ersetzt"};
 const GEBAUT=new Set(["fertig","verbessern","ungetestet","ausnahme","technik"]);const KN=r=>GEBAUT.has(r)?"gebaut":"angelegt"; // Bausteine, die schon da sind
 const LGRUPPE=l=>l.stand==="umweg"?"behelf":(l.stand==="wirkt"||l.stand==="imbau")?"gebaut":"angelegt";
 function lies(txt){const Z={},B={},nodes=[],links=[];let z=null,b=null,k=null;
@@ -4178,7 +4178,7 @@ lade().then(t=>{const roh=lies(t);const {Z,B}=roh;
   .graphData({nodes,links})
   .nodeColor(n=>hell&&!hell.has(n.id)?rgba(n.farbe,.12):blass(n)?rgba(n.farbe,.3):n.farbe).nodeVal(4)
   .nodeVisibility(n=>sicht.has(n.id)).linkVisibility(l=>linkOk(l))
-  .nodeLabel(n=>`<div style="max-width:300px;white-space:normal"><b>${esc(n.name)}</b><br>${esc(n.tut)}<br><span style="color:#9aa1c8">${n.h==="mitte"?"Mitte":n.h==="links"?"linke Hälfte":"rechte Hälfte"} · ${esc(n.zone)} · ${esc(B[n.b].n)} · ${esc(n.stand)} · ${({gebaut:"gebaut",angelegt:"angelegt, noch leer"})[n.k]}</span></div>`)
+  .nodeLabel(n=>`<div style="max-width:300px;white-space:normal"><b>${esc(n.name)}</b><br>${esc(n.tut)}<br><span style="color:#9aa1c8">${n.h==="mitte"?"Mitte":n.h==="links"?"linke Hälfte":"rechte Hälfte"} · ${esc(n.zone)} · ${esc(B[n.b].n)} · ${esc(n.stand)} · ${({gebaut:"rechnet schon",angelegt:"angelegt, noch leer"})[n.k]}</span></div>`)
   .linkLabel(l=>{const a=nodes.find(n=>n.id===id(l.source)),b=nodes.find(n=>n.id===id(l.target));return `<div style="max-width:340px;white-space:normal"><b>${esc(a.name)} → ${esc(b.name)}</b><br>${esc(l.was)}<br>Leitung: ${esc(LST[l.stand]||l.stand)}${l.zeit?`<br><span style="color:#9aa1c8">Zeit: ${esc(l.zeit)}</span>`:""}${l.warum?`<br><span style="color:#9aa1c8">Warum, mit Quelle: ${esc(l.warum)}</span>`:""}</div>`;})
   .linkColor(l=>{const c=LF[l.stand]||"#c8d0dc";return !hell||(hell.has(id(l.source))&&hell.has(id(l.target)))?c:rgba(c,.04);}).linkOpacity(.45)
   .linkDirectionalArrowColor(l=>{const c=LF[l.stand]||"#c8d0dc";return !hell||(hell.has(id(l.source))&&hell.has(id(l.target)))?c:rgba(c,.04);}).linkDirectionalArrowLength(l=>!hell||(hell.has(id(l.source))&&hell.has(id(l.target)))?4:0).linkDirectionalArrowRelPos(1)
@@ -4200,11 +4200,11 @@ lade().then(t=>{const roh=lies(t);const {Z,B}=roh;
  leg.innerHTML=`<summary>Legende</summary><div class="inn">
   <p class="kl">Punkte = Bausteine, Farbe = Gehirnzone. Tippen hebt einen Baustein mit seinen Leitungen hervor, Tippen ins Leere zeigt wieder alles.</p>
   <p class="kopf">Leitungen</p>
-  <div class="schl">${[["#c8d0dc","gebaut, wirkt"],["#ffe066","behelfsmäßig: Umweg, wird ersetzt"],["#ffb35c","angelegt, noch leer"]].map(([c,t])=>`<div class="zl"><i style="background:${c};height:3px;border-radius:2px"></i>${t}</div>`).join("")}</div>
+  <div class="schl">${[["#c8d0dc","trägt schon Signale"],["#ffe066","behelfsmäßig: Umweg, wird ersetzt"],["#ffb35c","angelegt, noch leer"]].map(([c,t])=>`<div class="zl"><i style="background:${c};height:3px;border-radius:2px"></i>${t}</div>`).join("")}</div>
   <p class="kl">Lichtpunkte auf den Leitungen zeigen die Richtung.</p>
   <p class="kopf">Bausteine</p>
-  <div class="pz"><span><span class="st gebaut"></span>gebaut</span><span><span class="st angelegt"></span>angelegt, noch leer</span></div>
-  <p class="kl">Zahl rechts: gebaut von gesamt. Tippen auf eine Überschrift hebt die ganze Hälfte hervor.</p>
+  <div class="pz"><span><span class="st gebaut"></span>rechnet schon</span><span><span class="st angelegt"></span>angelegt, noch leer</span></div>
+  <p class="kl">Zahl rechts: rechnet schon, von gesamt. Fertig ist ein Teil erst, wenn alle Verbindungen wie im Gehirn arbeiten. Tippen auf eine Überschrift hebt die ganze Hälfte hervor.</p>
   ${["links","mitte","rechts"].map(h=>{const hn=nodes.filter(n=>n.h===h);return `<section class="hs" style="--hc:${HT[h][2]}"><button class="hk" data-h="${h}"><b>${HT[h][0]}</b><span>${hn.filter(n=>n.gebaut).length}/${hn.length}</span><small>${HT[h][1]}</small></button>
    ${Object.values(Z).filter(z=>hn.some(n=>n.zon===z.id)).map(z=>{const zn=hn.filter(n=>n.zon===z.id);return `<details data-hzon="${h}|${z.id}"><summary><i style="background:${z.c}"></i><span>${esc(z.n)}</span><em>${zn.filter(n=>n.gebaut).length}/${zn.length}</em></summary><p class="zm">${esc(z.macht)}</p>
     ${Object.values(B).filter(b=>b.z===z.id&&zn.some(n=>n.b===b.id)).map(b=>`<p class="ber" data-b="${h}|${b.id}">${esc(b.n)}</p>${zn.filter(n=>n.b===b.id).map(n=>`<button data-k="${n.id}"><span class="st ${n.k}"></span>${esc(nm(n))} <em>${esc(n.stand)}</em></button>`).join("")}`).join("")}</details>`;}).join("")}</section>`;}).join("")}
@@ -4221,14 +4221,14 @@ lade().then(t=>{const roh=lies(t);const {Z,B}=roh;
    const c=m.reduce((a,n)=>({x:a.x+n.x/m.length,z:a.z+n.z/m.length}),{x:0,z:0});
    const ym=k==="mitte"?Math.min(...m.map(n=>n.y))-120:Math.max(...m.map(n=>n.y))+150;
    const p=G.graph2ScreenCoords(c.x,ym,c.z);lab[k].style.display="";lab[k].style.left=(p.x+ofs)+"px";lab[k].style.top=p.y+"px";});requestAnimationFrame(zeichne);})();
- const AN=[["alles","Alles"],["gebaut","Gebaut"],["angelegt","Angelegt"]];
+ const AN=[["alles","Alles"],["gebaut","Rechnet schon"],["angelegt","Angelegt"]];
  an.innerHTML=`<div class="tit">Was zeigen?</div><div class="kn">${AN.map(([k,t])=>`<button data-ansicht="${k}" aria-pressed="${k===ansicht}">${t}</button>`).join("")}</div><div class="zahl"></div>`;
  const nG=nodes.filter(n=>n.gebaut).length,lW=links.filter(l=>LGRUPPE(l)==="gebaut").length,lB=links.filter(l=>LGRUPPE(l)==="behelf").length,lO=links.length-lW-lB;
  function setzeAnsicht(k){ansicht=k;rechneSicht();
   an.querySelectorAll("[data-ansicht]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ansicht===k));
-  an.querySelector(".zahl").textContent=k==="alles"?`${nodes.length} Bausteine, ${links.length} Leitungen. Schon gebaut: ${nG} Bausteine, ${lW+lB} Leitungen (davon ${lB} behelfsmäßig).`
-   :k==="gebaut"?`Schon gebaut: ${nG} von ${nodes.length} Bausteinen, ${lW} Leitungen wirken, ${lB} behelfsmäßig (orange). Blasse Punkte: noch nicht gebaut, nur als Ziel einer Leitung gezeigt.`
-   :`Noch nicht gebaut: ${nodes.length-nG} von ${nodes.length} Bausteinen, ${lO} Leitungen. Blasse Punkte: schon gebaut, nur als Anfang oder Ende einer Leitung gezeigt.`;
+  an.querySelector(".zahl").textContent=k==="alles"?`${nodes.length} Bausteine, ${links.length} Leitungen. Rechnet schon: ${nG} Bausteine. Tragen schon Signale: ${lW+lB} Leitungen (davon ${lB} behelfsmäßig).`
+   :k==="gebaut"?`Rechnet schon: ${nG} von ${nodes.length} Bausteinen, ${lW} Leitungen tragen schon Signale, ${lB} behelfsmäßig (gelb). Blasse Punkte: erst angelegt, nur als Ziel einer Leitung gezeigt.`
+   :`Angelegt: ${nodes.length-nG} von ${nodes.length} Bausteinen, ${lO} Leitungen. Blasse Punkte: rechnen schon, nur als Anfang oder Ende einer Leitung gezeigt.`;
    leg.querySelectorAll("[data-k]").forEach(e=>{e.hidden=!nodeOk(nodes.find(n=>n.id===e.dataset.k));});
   leg.querySelectorAll("[data-b]").forEach(e=>{const [h,b]=e.dataset.b.split("|");e.hidden=!nodes.some(n=>n.h===h&&n.b===b&&nodeOk(n));});leg.querySelectorAll("details[data-hzon]").forEach(e=>{const [h,z]=e.dataset.hzon.split("|");e.hidden=!nodes.some(n=>n.h===h&&n.zon===z&&nodeOk(n));});
   G.nodeVisibility(G.nodeVisibility()).linkVisibility(G.linkVisibility()).nodeColor(G.nodeColor());}

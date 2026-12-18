@@ -4127,8 +4127,8 @@ ABLAUF Sleep | First deep sleep: the hippocampus replays the day and consolidate
 ABLAUF Vision (planned) | Two routes from the optic tract. Fast via superior colliculus and pulvinar to the amygdala. Precise via the lateral geniculate nucleus and visual cortex, then the what pathway (V2, V4, object form, faces) and the where pathway (motion to space and gaze). | kette: kamera>si_zapfen, si_zapfen>si_bipolar_an, si_bipolar_an>si_parasol, si_parasol>si_sehnerv, si_sehnerv>si_chiasma, si_chiasma>si_sehtrakt, si_sehtrakt>huegel, huegel>pulvinar, pulvinar>mandel, si_sehtrakt>sehen, sehen>sehrinde, sehrinde>hh_v2, hh_v2>hh_v4, hh_v4>hh_loc, hh_loc>dinge, hh_v4>hh_ofa, hh_ofa>gesichter, sehrinde>hh_v1_4b, hh_v1_4b>hh_mt, hh_mt>wo, gesichter>sts, sts>tom
 </script>
 <script>window.__start=function(){
-const ST={angelegt:"set up, empty scaffold",fertig:"done",verbessern:"tested, being improved",ungetestet:"built, untested",imbau:"under construction",geplant:"planned (design ready)",planung:"planned, does not exist yet",steckplatz:"free slot",ausnahme:"exception: language model",technik:"infrastructure"};
-const LST={angelegt:"set up, connection exists, still empty",imbau:"built, passed bench tests",wirkt:"built, working",geplant:"not built yet (design ready)",fehlt:"not built yet",steckplatz:"set up (free slot)",umweg:"temporary: detour, will be replaced"};
+const ST={angelegt:"set up, empty scaffold",fertig:"done",verbessern:"tested, being improved",ungetestet:"computing, not yet tested in operation",imbau:"under construction",geplant:"planned (design ready)",planung:"planned, does not exist yet",steckplatz:"free slot",ausnahme:"exception: language model",technik:"infrastructure"};
+const LST={angelegt:"set up, connection exists, still empty",imbau:"already carries signals (passed bench tests)",wirkt:"already carries signals",geplant:"not built yet (design ready)",fehlt:"not built yet",steckplatz:"set up (free slot)",umweg:"temporary: detour, will be replaced"};
 const GEBAUT=new Set(["fertig","verbessern","ungetestet","ausnahme","technik"]);const KN=r=>GEBAUT.has(r)?"gebaut":"angelegt"; // Bausteine, die schon da sind
 const LGRUPPE=l=>l.stand==="umweg"?"behelf":(l.stand==="wirkt"||l.stand==="imbau")?"gebaut":"angelegt";
 function lies(txt){const Z={},B={},nodes=[],links=[];let z=null,b=null,k=null;
@@ -4178,7 +4178,7 @@ lade().then(t=>{const roh=lies(t);const {Z,B}=roh;
   .graphData({nodes,links})
   .nodeColor(n=>hell&&!hell.has(n.id)?rgba(n.farbe,.12):blass(n)?rgba(n.farbe,.3):n.farbe).nodeVal(4)
   .nodeVisibility(n=>sicht.has(n.id)).linkVisibility(l=>linkOk(l))
-  .nodeLabel(n=>`<div style="max-width:300px;white-space:normal"><b>${esc(n.name)}</b><br>${esc(n.tut)}<br><span style="color:#9aa1c8">${n.h==="mitte"?"middle":n.h==="links"?"left hemisphere":"right hemisphere"} · ${esc(n.zone)} · ${esc(B[n.b].n)} · ${esc(n.stand)} · ${({gebaut:"built",angelegt:"set up, still empty"})[n.k]}</span></div>`)
+  .nodeLabel(n=>`<div style="max-width:300px;white-space:normal"><b>${esc(n.name)}</b><br>${esc(n.tut)}<br><span style="color:#9aa1c8">${n.h==="mitte"?"middle":n.h==="links"?"left hemisphere":"right hemisphere"} · ${esc(n.zone)} · ${esc(B[n.b].n)} · ${esc(n.stand)} · ${({gebaut:"computing",angelegt:"set up, still empty"})[n.k]}</span></div>`)
   .linkLabel(l=>{const a=nodes.find(n=>n.id===id(l.source)),b=nodes.find(n=>n.id===id(l.target));return `<div style="max-width:340px;white-space:normal"><b>${esc(a.name)} → ${esc(b.name)}</b><br>${esc(l.was)}<br>Connection: ${esc(LST[l.stand]||l.stand)}${l.zeit?`<br><span style="color:#9aa1c8">Timing: ${esc(l.zeit)}</span>`:""}${l.warum?`<br><span style="color:#9aa1c8">Why, with source: ${esc(l.warum)}</span>`:""}</div>`;})
   .linkColor(l=>{const c=LF[l.stand]||"#c8d0dc";return !hell||(hell.has(id(l.source))&&hell.has(id(l.target)))?c:rgba(c,.04);}).linkOpacity(.45)
   .linkDirectionalArrowColor(l=>{const c=LF[l.stand]||"#c8d0dc";return !hell||(hell.has(id(l.source))&&hell.has(id(l.target)))?c:rgba(c,.04);}).linkDirectionalArrowLength(l=>!hell||(hell.has(id(l.source))&&hell.has(id(l.target)))?4:0).linkDirectionalArrowRelPos(1)
@@ -4200,11 +4200,11 @@ lade().then(t=>{const roh=lies(t);const {Z,B}=roh;
  leg.innerHTML=`<summary>Legend</summary><div class="inn">
   <p class="kl">Dots = modules, colour = brain zone. Tap a module to highlight it with its connections, tap empty space to show everything again.</p>
   <p class="kopf">Connections</p>
-  <div class="schl">${[["#c8d0dc","built, working"],["#ffe066","temporary: detour, will be replaced"],["#ffb35c","set up, still empty"]].map(([c,t])=>`<div class="zl"><i style="background:${c};height:3px;border-radius:2px"></i>${t}</div>`).join("")}</div>
+  <div class="schl">${[["#c8d0dc","already carries signals"],["#ffe066","temporary: detour, will be replaced"],["#ffb35c","set up, still empty"]].map(([c,t])=>`<div class="zl"><i style="background:${c};height:3px;border-radius:2px"></i>${t}</div>`).join("")}</div>
   <p class="kl">Moving dots on the connections show the direction.</p>
   <p class="kopf">Modules</p>
-  <div class="pz"><span><span class="st gebaut"></span>built</span><span><span class="st angelegt"></span>set up, still empty</span></div>
-  <p class="kl">Number on the right: built of total. Tap a heading to highlight the whole hemisphere.</p>
+  <div class="pz"><span><span class="st gebaut"></span>computing</span><span><span class="st angelegt"></span>set up, still empty</span></div>
+  <p class="kl">Number on the right: computing, of total. A part is only finished when all its connections work as in the brain. Tap a heading to highlight the whole hemisphere.</p>
   ${["links","mitte","rechts"].map(h=>{const hn=nodes.filter(n=>n.h===h);return `<section class="hs" style="--hc:${HT[h][2]}"><button class="hk" data-h="${h}"><b>${HT[h][0]}</b><span>${hn.filter(n=>n.gebaut).length}/${hn.length}</span><small>${HT[h][1]}</small></button>
    ${Object.values(Z).filter(z=>hn.some(n=>n.zon===z.id)).map(z=>{const zn=hn.filter(n=>n.zon===z.id);return `<details data-hzon="${h}|${z.id}"><summary><i style="background:${z.c}"></i><span>${esc(z.n)}</span><em>${zn.filter(n=>n.gebaut).length}/${zn.length}</em></summary><p class="zm">${esc(z.macht)}</p>
     ${Object.values(B).filter(b=>b.z===z.id&&zn.some(n=>n.b===b.id)).map(b=>`<p class="ber" data-b="${h}|${b.id}">${esc(b.n)}</p>${zn.filter(n=>n.b===b.id).map(n=>`<button data-k="${n.id}"><span class="st ${n.k}"></span>${esc(nm(n))} <em>${esc(n.stand)}</em></button>`).join("")}`).join("")}</details>`;}).join("")}</section>`;}).join("")}
@@ -4221,14 +4221,14 @@ lade().then(t=>{const roh=lies(t);const {Z,B}=roh;
    const c=m.reduce((a,n)=>({x:a.x+n.x/m.length,z:a.z+n.z/m.length}),{x:0,z:0});
    const ym=k==="mitte"?Math.min(...m.map(n=>n.y))-120:Math.max(...m.map(n=>n.y))+150;
    const p=G.graph2ScreenCoords(c.x,ym,c.z);lab[k].style.display="";lab[k].style.left=(p.x+ofs)+"px";lab[k].style.top=p.y+"px";});requestAnimationFrame(zeichne);})();
- const AN=[["alles","Everything"],["gebaut","Built"],["angelegt","Set up"]];
+ const AN=[["alles","Everything"],["gebaut","Computing"],["angelegt","Set up"]];
  an.innerHTML=`<div class="tit">Show</div><div class="kn">${AN.map(([k,t])=>`<button data-ansicht="${k}" aria-pressed="${k===ansicht}">${t}</button>`).join("")}</div><div class="zahl"></div>`;
  const nG=nodes.filter(n=>n.gebaut).length,lW=links.filter(l=>LGRUPPE(l)==="gebaut").length,lB=links.filter(l=>LGRUPPE(l)==="behelf").length,lO=links.length-lW-lB;
  function setzeAnsicht(k){ansicht=k;rechneSicht();
   an.querySelectorAll("[data-ansicht]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ansicht===k));
-  an.querySelector(".zahl").textContent=k==="alles"?`${nodes.length} modules, ${links.length} connections. Built so far: ${nG} modules, ${lW+lB} connections (${lB} of them temporary).`
-   :k==="gebaut"?`Built: ${nG} of ${nodes.length} modules, ${lW} connections working, ${lB} temporary (orange). Faint dots: not built yet, shown only as the end of a connection.`
-   :`Not built yet: ${nodes.length-nG} of ${nodes.length} modules, ${lO} connections. Faint dots: already built, shown only as the start or end of a connection.`;
+  an.querySelector(".zahl").textContent=k==="alles"?`${nodes.length} modules, ${links.length} connections. Computing: ${nG} modules. Already carrying signals: ${lW+lB} connections (${lB} of them temporary).`
+   :k==="gebaut"?`Computing: ${nG} of ${nodes.length} modules, ${lW} connections already carrying signals, ${lB} temporary (yellow). Faint dots: only set up, shown only as the end of a connection.`
+   :`Set up: ${nodes.length-nG} of ${nodes.length} modules, ${lO} connections. Faint dots: already computing, shown only as the start or end of a connection.`;
    leg.querySelectorAll("[data-k]").forEach(e=>{e.hidden=!nodeOk(nodes.find(n=>n.id===e.dataset.k));});
   leg.querySelectorAll("[data-b]").forEach(e=>{const [h,b]=e.dataset.b.split("|");e.hidden=!nodes.some(n=>n.h===h&&n.b===b&&nodeOk(n));});leg.querySelectorAll("details[data-hzon]").forEach(e=>{const [h,z]=e.dataset.hzon.split("|");e.hidden=!nodes.some(n=>n.h===h&&n.zon===z&&nodeOk(n));});
   G.nodeVisibility(G.nodeVisibility()).linkVisibility(G.linkVisibility()).nodeColor(G.nodeColor());}
