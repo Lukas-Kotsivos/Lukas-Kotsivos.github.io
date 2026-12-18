@@ -208,6 +208,13 @@ body{background:linear-gradient(rgba(95,227,255,.035) 1px,transparent 1px) 0 0/4
 @media(prefers-reduced-motion:reduce){.card,.btn{transition:none}.card:hover{transform:none}}
 @media(max-width:700px){.hero .art::after{display:none}.netzgrid aside{padding:18px}}
 .t4{color:var(--or);border-color:#7a5524;background:rgba(255,179,92,.08)}
+.steps li.done{border-image:linear-gradient(90deg,#fff,var(--cy)) 1}
+.steps li.done::before{background:#fff;box-shadow:0 0 14px #fff,0 0 4px var(--cy)}
+.steps li.done b{color:#fff}
+.steps li.now b{color:var(--cy)}
+.steps li:not(.done):not(.now)>*{opacity:.7}
+.stepkey{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:14px;color:var(--mut)}
+.stepkey span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:-1px;background:var(--c);box-shadow:0 0 8px var(--g,transparent)}
 </style>
 </head>
 <body>
@@ -403,12 +410,13 @@ body{background:linear-gradient(rgba(95,227,255,.035) 1px,transparent 1px) 0 0/4
  <div class="eyebrow">09 / Fahrplan</div><h2>Fahrplan</h2>
  <p class="mut">Alles wird so gehirntreu wie möglich nachgebaut. Jeder Baustein wird von Anfang an für das Zusammenspiel gebaut, dann werden die Verbindungen gelegt.</p>
  <ol class="steps">
-  <li><b>Gerüst</b><span>Alle <span data-n="nb">574</span> Bausteine und ihre Leitungen nach Gehirn-Vorbild angelegt. Erledigt.</span></li>
+  <li class="done"><b>Gerüst</b><span>Alle <span data-n="nb">574</span> Bausteine und ihre Leitungen nach Gehirn-Vorbild angelegt. Erledigt.</span></li>
   <li class="now"><b>Zone für Zone</b><span>Die angelegten Bausteine bekommen ihre Rechenschritte, begonnen mit Hören, Gefühlen und Stirnlappen. Läuft gerade.</span></li>
   <li><b>Verbinden</b><span>Die <span data-n="nl">3.327</span> Verbindungen der Karte so legen wie im Gehirn und behelfsmäßige ersetzen.</span></li>
   <li><b>Lernen</b><span>Erst wenn alle Teile stehen, lernt das ganze Gehirn zusammen.</span></li>
   <li><b>Sehen</b><span>Kamera als Auge, später räumliches Sehen.</span></li>
  </ol>
+ <div class="stepkey"><span style="--c:#fff;--g:#fff">erledigt</span><span style="--c:var(--cy);--g:var(--cy)">läuft gerade</span><span style="--c:var(--line)">kommt noch</span></div>
 </div></section>
 
 <section class="band" id="quellen"><div class="in">
