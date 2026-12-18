@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anima Webseite Entwurf</title>
+<meta name="claude:search" content="Entwurf einer Projektwebseite für Anima, einen persönlichen, lebenslangen KI-Begleiter, der dem Nutzer gehört und nach dem Vorbild des Gehirns aufgebaut wird. Oben ein lebendes 3D-Gehirnnetz mit Bauzustand, darunter was Anima ist, der Weg eines Satzes durch das Gehirn, linke und rechte Gehirnhälfte mit Balken, Abläufe wie Gefühl und Schlaf, ehrlicher Stand, Grundgedanken, Projekte, Essay und Fahrplan. Dunkles Sci-Fi-Design in Cyan und Violett.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04050b;--bg2:#0a0c1a;--panel:#0e1124;--line:#23284d;--ink:#e9ecff;--txt:#c6cbee;--mut:#9aa1c8;--cy:#5fe3ff;--vi:#b48cff;--rd:#ff6b8a;--or:#ffb35c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cy)}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:"Exo 2",Inter,sans-serif;font-weight:400;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.2vw,58px);font-weight:300}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:300}
+h3{font-size:20px;font-weight:500}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.intro{color:var(--txt);font-size:17px}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+
+/* Navigation */
+nav{position:sticky;top:0;z-index:5;background:rgba(4,5,11,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:8px 28px;padding:8px max(5vw,16px);max-width:none;flex-wrap:wrap}
+nav img{height:50px;width:auto;margin:-12px -34px}
+.wm{mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse closest-side,#000 62%,transparent 100%)}
+nav .links{display:flex;gap:22px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav .links a{flex:none;color:var(--mut);text-decoration:none;font-size:15px;white-space:nowrap;padding:10px 0}
+nav .links a:hover{color:var(--ink)}
+.draft{background:linear-gradient(90deg,#123a4a,#2c1f52);text-align:center;font-size:14px;padding:6px 16px}
+
+/* Kopf */
+.hero{background:radial-gradient(60% 80% at 75% 45%,#1a1450 0%,transparent 70%),radial-gradient(50% 70% at 60% 60%,#062a3a 0%,transparent 70%),var(--bg)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--txt)}
+.hero .art img{width:100%;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent 100%);mask-image:radial-gradient(closest-side,#000 80%,transparent 100%)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:500;border:1px solid var(--line);color:var(--ink)}
+.btn.main{background:linear-gradient(90deg,var(--cy),var(--vi));color:#060714;border:0}
+a:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+
+/* Gehirnnetz */
+.netzgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+#netz .in{max-width:1600px}
+#netzembed{height:min(86vh,980px);min-height:520px}
+.netzgrid aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:20px 40px;align-items:start}
+.netzgrid aside>*{min-width:0}
+@media(max-width:1100px){.netzgrid aside{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:700px){.netzgrid aside{grid-template-columns:minmax(0,1fr)}}
+#netzembed>a{display:grid;place-items:center;height:100%;background:var(--panel);border-radius:14px;text-decoration:none}
+.big{font-family:"Exo 2",sans-serif;font-weight:300;font-size:clamp(44px,5vw,64px);line-height:1;background:linear-gradient(90deg,var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.figs p{font-size:14px;color:var(--mut);margin:6px 0 0}
+.zones{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.zones li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.zones .bar{height:8px;border-radius:4px;background:#2a1220;overflow:hidden}
+.zones .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--vi))}
+.zones b{font-weight:500;text-align:right;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut);margin:18px 0 0}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--c)}
+.hist{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--line);display:grid;gap:8px;font-size:14px}
+.hist li{position:relative}
+.hist li::before{content:"";position:absolute;left:-18px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--vi)}
+.hist b{font-weight:500;margin-right:6px}
+.hist span{color:var(--mut)}
+.full{display:inline-flex;margin-top:12px}
+
+/* Was Anima ist */
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start}
+.not{border-left:2px solid var(--vi);padding-left:22px}
+.not p{color:var(--txt)}
+.not b{color:var(--ink);font-weight:500}
+
+/* Weg eines Satzes */
+.path{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.path li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;position:relative}
+.path li b{display:block;font-weight:500;margin-bottom:4px}
+.path li span{font-size:15px;color:var(--txt);display:block}
+.path li em{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:8px}
+.path li.l{border-color:#1d5368}.path li.r{border-color:#4a2f7a}.path li.k{border-color:#7a7f9f}
+
+/* Gehirnhälften */
+.hemis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1fr);gap:18px;align-items:stretch;margin:32px 0 0}
+.hemi{border-radius:18px;padding:24px;border:1px solid var(--line)}
+.hemi.l{background:linear-gradient(160deg,#06283a,#0b1030 70%)}
+.hemi.r{background:linear-gradient(200deg,#2a1452,#0b1030 70%)}
+.hemi>p{color:var(--txt);font-size:15px}
+.fn{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.fn li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+.fn li b{font-weight:500}
+.fn li span{grid-column:1/-1;font-size:14px;color:var(--mut)}
+.tag{font-style:normal;font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid}
+.t1{color:var(--cy);border-color:#1f6b7c}.t2{color:var(--or);border-color:#7a5524}.t3{color:var(--rd);border-color:#7a2a3d}
+.balken{border-radius:18px;padding:24px;background:radial-gradient(80% 60% at 50% 40%,#1c1a45,#0b0d20);border:1px solid var(--line);position:relative;overflow:hidden}
+.balken::before{content:"";position:absolute;left:0;right:0;top:46px;height:2px;background:linear-gradient(90deg,var(--cy),#fff,var(--vi));box-shadow:0 0 14px #9fb6ff}
+.balken h3{margin-top:28px}
+.balken p{font-size:15px;color:var(--txt)}
+.balken ul{margin:0;padding-left:1.1em;font-size:14px;color:var(--txt);display:grid;gap:6px}
+
+
+.lobes{display:grid;gap:0;margin-top:18px;border-top:1px solid var(--line)}
+.lobes>div{display:grid;grid-template-columns:minmax(0,1fr) 11em minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.lobes .lh{padding:6px 0;font-size:13px}.lobes .lh span{font-size:13px}
+.lobes .lo{text-align:center;font-family:"Exo 2",sans-serif;font-size:17px}
+.lobes .le{text-align:right;color:#9fe9ff}
+.lobes .ri{color:#d6c2ff}
+.lobes .le,.lobes .ri{font-size:15px}
+.bridges{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-top:18px}
+.bridges div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.bridges b{display:block;font-weight:500;margin-bottom:4px}
+.bridges span{font-size:14px;color:var(--txt)}
+@media(max-width:700px){.lobes>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lobes .lh{padding:6px 0;font-size:13px}.lobes .lh span{font-size:13px}
+.lobes .lo{grid-column:1/-1;text-align:left}.lobes .le{text-align:left}}
+
+#quellen .topq{list-style:none;margin:14px 0 28px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+#quellen .topq li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px}
+#quellen .topq b{font-weight:500;color:var(--mut)}
+#quellen details{border-top:1px solid var(--line)}
+#quellen details:last-of-type{border-bottom:1px solid var(--line)}
+#quellen summary{cursor:pointer;padding:14px 0;font-family:"Exo 2",sans-serif;font-size:18px;min-height:44px}
+#quellen summary span{color:var(--mut);font-size:14px;font-family:Inter,sans-serif;margin-left:8px}
+#quellen .ql{list-style:none;margin:0 0 18px;padding:0;columns:3 230px;column-gap:28px;font-size:14px}
+#quellen .ql li{break-inside:avoid;padding:3px 0}
+#quellen .ql a{text-decoration:none}
+#quellen .ql a:hover{text-decoration:underline}
+#quellen .ql i{font-style:normal;color:var(--mut);margin-left:4px}
+/* Abläufe */
+.flows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px;margin-top:28px}
+.flow h3{font-size:18px}
+.flow ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.flow ol li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.flow ol li+li::before{content:"→";color:var(--mut);margin:0 6px 0 -2px}
+.flow p{font-size:15px;color:var(--txt);margin-top:12px}
+
+/* Karten */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card p{margin:0;color:var(--txt)}
+.lead2{font-family:"Exo 2",sans-serif;font-weight:300;font-size:clamp(20px,2.2vw,26px);line-height:1.35;max-width:40ch;margin-bottom:28px}
+.proj .card{display:flex;flex-direction:column}
+.proj .card p{flex:1;margin-bottom:16px}
+
+#essay{background:radial-gradient(70% 100% at 20% 50%,#0f2440 0%,transparent 70%),radial-gradient(60% 100% at 90% 40%,#25124a 0%,transparent 70%),var(--bg)}
+#essay blockquote{margin:0 0 24px;font-family:"Exo 2",sans-serif;font-weight:300;font-size:clamp(24px,3vw,36px);line-height:1.25;max-width:30ch}
+
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:22px 0}
+.steps li{padding:18px 18px 0 0;border-top:2px solid var(--line);position:relative}
+.steps li.now{border-color:var(--cy)}
+.steps li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--line)}
+.steps li.now::before{background:var(--cy);box-shadow:0 0 12px var(--cy)}
+.steps b{display:block;font-weight:500;margin-bottom:4px}
+.steps span{font-size:15px;color:var(--mut)}
+
+footer .in{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer ul a{display:inline-block;padding:8px 0}
+
+@media(max-width:980px){
+ .hemis{grid-template-columns:minmax(0,1fr)}
+ .balken::before{display:none}
+ .balken h3{margin-top:0}
+}
+@media(max-width:860px){
+ .hero .in,.netzgrid,.two{grid-template-columns:minmax(0,1fr)}
+ .hero .art{order:-1;max-width:240px;margin:0 auto}
+ nav .links{margin-left:0;width:100%}
+ nav .in{gap:2px 20px}
+ #netzembed{height:78vh;min-height:440px}
+ .full{display:inline-flex;margin-top:12px}
+ .two{gap:28px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Runde 2: Gestaltungsideen aus der ChatGPT-Fassung */
+:root{--grad:linear-gradient(90deg,var(--cy),var(--vi))}
+body{background:linear-gradient(rgba(95,227,255,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(95,227,255,.035) 1px,transparent 1px) 0 0/48px 48px,var(--bg)}
+.alt{background:linear-gradient(rgba(180,140,255,.03) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(180,140,255,.03) 1px,transparent 1px) 0 0/48px 48px,var(--bg2)}
+.eyebrow{font:500 13px/1.4 ui-monospace,"DM Mono",Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--cy);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--grad)}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{position:relative;overflow:hidden}
+.hero .art{position:relative}
+.hero .art::before{content:"";position:absolute;inset:4%;border-radius:50%;border:1px solid rgba(95,227,255,.22);box-shadow:0 0 60px rgba(95,227,255,.12),inset 0 0 60px rgba(180,140,255,.12)}
+.hero .art::after{content:"";position:absolute;inset:-4%;border-radius:50%;border:1px dashed rgba(180,140,255,.18)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;font:500 13px ui-monospace,Menlo,monospace;color:var(--mut);letter-spacing:.06em}
+.hero-meta span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy);margin-right:8px;vertical-align:1px}
+#netzembed{border:1px solid rgba(95,227,255,.25);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(180,140,255,.08),0 20px 80px rgba(20,40,90,.45)}
+.netzgrid aside{background:linear-gradient(145deg,rgba(16,24,39,.8),rgba(8,11,19,.85));border:1px solid var(--line);border-radius:16px;padding:24px}
+.btn{transition:border-color .2s,box-shadow .2s}
+.btn:hover{border-color:var(--cy);box-shadow:0 0 18px rgba(95,227,255,.25)}
+.btn.main:hover{box-shadow:0 0 24px rgba(140,180,255,.45)}
+.hemi.l{border-top:2px solid var(--cy)}.hemi.r{border-top:2px solid var(--vi)}
+.t1{background:rgba(95,227,255,.08)}.t2{background:rgba(255,179,92,.08)}.t3{background:rgba(255,107,138,.08)}
+.path li::before{content:"";position:absolute;left:18px;right:18px;top:-1px;height:2px;background:var(--grad);opacity:.6}
+.path li.l::before{background:var(--cy)}.path li.r::before{background:var(--vi)}
+.card,.flow,.bridges div,.path li{background:linear-gradient(145deg,rgba(16,24,39,.85),rgba(8,11,19,.9))}
+.flow{border:1px solid var(--line);border-radius:14px;padding:22px}
+.card{transition:border-color .25s,transform .25s}
+.card:hover{border-color:rgba(95,227,255,.35);transform:translateY(-3px)}
+#essay blockquote::before{content:"";display:block;width:45px;height:2px;background:var(--grad);margin-bottom:22px}
+@media(prefers-reduced-motion:reduce){.card,.btn{transition:none}.card:hover{transform:none}}
+@media(max-width:700px){.hero .art::after{display:none}.netzgrid aside{padding:18px}}
+.t4{color:var(--or);border-color:#7a5524;background:rgba(255,179,92,.08)}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+ <a href="#top" aria-label="Anima Startseite"><img class="wm" src="wortmarke.webp" alt="ANIMA" width="203" height="50"></a>
+ <div class="links">
+  <a href="#netz">Architektur</a><a href="#was">Was Anima ist</a><a href="#haelften">Zwei Hälften</a><a href="#ablaeufe">Abläufe</a><a href="#stand">Stand</a><a href="#idee">Grundgedanken</a><a href="#projekte">Projekte</a><a href="#essay">Essay</a><a href="#fahrplan">Fahrplan</a><a href="#quellen">Quellen</a><a href="index.html" lang="en" hreflang="en">English</a>
+ </div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="in">
+ <div>
+  <h1>Eine künstliche Intelligenz, die dir gehört.</h1>
+  <p class="lead">Anima ist ein persönlicher, lebenslanger Begleiter. Anima gehört dem Nutzer und läuft auf dessen eigener Hardware. Anima hilft, Manipulation zu erkennen, und warnt, statt zu verweigern. Die Entscheidung trifft immer der Mensch.</p>
+  <p class="intro">Aufgebaut wird Anima nach dem Vorbild des menschlichen Gehirns, Zone für Zone. Ein Sprachmodell übernimmt darin nur eine Aufgabe: das Sprachzentrum.</p>
+  <p class="mut small">Ein privat finanziertes Forschungs- und Entwicklungsprojekt. Diese Seite zeigt den echten Stand.</p>
+  <div class="hero-meta"><span>Läuft lokal</span><span>Gehört dem Nutzer</span><span>Stand offen dokumentiert</span></div>
+  <div class="btns"><a class="btn main" href="#netz">Architektur ansehen</a><a class="btn" href="#was">Was Anima ist</a></div>
+ </div>
+ <div class="art">
+  <img src="gehirn.webp" alt="Leuchtendes Gehirn aus zwei Hälften, links Cyan, rechts Violett, in der Mitte verbunden" width="876" height="720">
+ </div>
+</div></header>
+
+<section class="band alt" id="netz"><div class="in">
+ <div class="eyebrow">01 / Systemarchitektur</div><h2>Die Architektur, live</h2>
+ <p class="intro">Jeder Punkt ist ein Baustein, jede Linie eine Verbindung. Die Karte folgt den Zonen eines echten Gehirns auf Lehrbuchniveau und zeigt, was bei Anima schon gebaut ist und was noch fehlt. Sie wird bei jedem Bauschritt nachgezogen.</p>
+ <div class="netzgrid">
+  <div>
+   <div id="netzembed" title="Animas Gehirnnetz"><iframe src="karte-de.html" title="Animas Gehirnnetz" loading="lazy" style="width:100%;height:100%;border:0;display:block"></iframe></div>
+   <a class="btn full" href="karte-de.html">Im Vollbild öffnen</a>
+  </div>
+  <aside>
+   <div>
+   <div class="figs">
+    <div><div class="big" data-n="ng">112</div><p>von <span data-n="nb">574</span> Bausteinen gebaut</p></div>
+    <div><div class="big" data-n="lg">292</div><p>von <span data-n="nl">3.327</span> Verbindungen gebaut, davon <span data-n="lb">42</span> behelfsmäßig</p></div>
+    <p class="small mut" style="grid-column:1/-1;margin:0">Gezählt wird wie in der Karte: Teile, die es im Gehirn links und rechts gibt, zählen je Hälfte einzeln. Nach Hirnteilen als Vorbild gezählt sind es <span data-n="nv">403</span>.</p>
+   </div>
+   </div>
+   <div><p class="small mut" style="margin-bottom:12px">Gebaute Bausteine je Gehirnzone</p>
+   <ul class="zones" id="zones"></ul>
+   <div class="legend"><span style="--c:var(--cy)">gebaut</span><span style="--c:var(--or)">angelegt</span><span style="--c:#ffe066">behelfsmäßig</span></div>
+   <p class="small" style="margin:0 0 18px"><a href="#quellen">Gestützt auf 818 Studien und Fachbücher</a></p></div>
+   <div><p class="small mut" style="margin:14px 0 18px">Zuletzt aktualisiert: 18. Dezember 2026</p>
+   <p class="small mut" style="margin-bottom:10px">Verlauf</p>
+   <ol class="hist" id="hist"></ol>
+  </div>
+  </aside>
+ </div>
+</div></section>
+
+<section class="band" id="was"><div class="in">
+ <div class="eyebrow">02 / Das Konzept</div><h2>Was Anima ist</h2>
+ <div class="two">
+  <div class="intro">
+   <p>Anima soll einen Menschen ein Leben lang begleiten: beim Lernen, im Alltag, bei der Gesundheit, später auch mit einem Körper. Ein Begleiter, der ihn kennt, ihm gehört und keinem Betreiber verpflichtet ist. Damit das gelingt, braucht Anima ein Gedächtnis, Gefühle und ein eigenes Urteil. Deshalb wird Anima wie ein Gehirn aufgebaut.</p>
+   <p>Heutige KI-Assistenten bestehen im Kern aus einem einzigen großen Sprachmodell. Wissen, Denken, Erinnern und Sprechen stecken darin untrennbar zusammen, und es arbeitet nur, wenn jemand schreibt.</p>
+   <p>Anima geht den umgekehrten Weg. Das Vorbild ist das menschliche Gehirn, Zone für Zone. Wahrnehmen, Fühlen, Erinnern, Abwägen und Entscheiden geschehen in eigenen Bausteinen, jeder ein Rechenschritt nach dem Vorbild eines bestimmten Hirnteils. Sie laufen dauernd in einem gemeinsamen Takt, auch wenn niemand spricht.</p>
+   <p>Das Sprachmodell ist dabei die einzige Ausnahme von diesem Prinzip. Es bekommt vom übrigen Gehirn ein fertiges Gedankenpaket, also was gesagt werden soll, mit welcher Absicht und in welcher Stimmung, und bringt es in Worte. Gelernt wird außerhalb des Sprachmodells: im Gedächtnis, in den Verbindungen und im Schlaf.</p>
+   <p>Jeder Teil des Gehirns hat in Anima schon seinen Platz. Wo noch kein Rechenschritt dahintersteht, ist der Baustein als Gerüst angelegt und liefert nur einen Ruhewert, statt mit einem fremden System gefüllt zu werden.</p>
+  </div>
+  <div class="not">
+   <p><b>Kein Chatprogramm mit Persönlichkeit.</b> Die Persönlichkeit entsteht aus Gedächtnis, Gefühlen und Erfahrung, nicht aus einer Rollenbeschreibung.</p>
+   <p><b>Kein biologisches Gehirn.</b> Anima bildet die Arbeitsweise des Gehirns als Rechenmodell nach. Kein Baustein ist eine Nervenzelle.</p>
+   <p><b>Kein Dienst aus der Cloud.</b> Anima läuft auf der Hardware des Nutzers, ohne zentralen Server.</p>
+   <p><b>Kein fertiges Produkt.</b> Der größte Teil ist als Gerüst angelegt und rechnet noch nichts. Die Karte oben zeigt genau, welcher.</p>
+  </div>
+ </div>
+
+ <h3 style="margin-top:48px">Der Weg eines gesprochenen Satzes</h3>
+ <p class="mut">Vereinfacht, in der Reihenfolge, in der die Bausteine arbeiten. Cyan: linke Hälfte, Violett: rechte Hälfte.</p>
+ <ol class="path">
+  <li><b>Hören</b><span>Bei Sprachaufnahmen läuft der Ton über ein Rechenmodell von Außenohr, Innenohr und Hörbahn bis zur Hörrinde. Beim fortlaufenden Hören nutzt Anima bisher eine kürzere Fassung davon.</span><em>Vorbild: Hörschnecke, Hörkerne im Hirnstamm</em></li>
+  <li><b>Erster Schreck</b><span>Ein Knall oder eine laute Stimme erreicht über einen schnellen Nebenweg sofort die Gefühlsbewertung, noch vor jedem Wort.</span><em>Vorbild: Thalamus, Mandelkern</em></li>
+  <li class="l"><b>Wörter erkennen</b><span>Silben, Wörter und Satzbau werden erkannt, Erwartungen von oben helfen dabei. Die Wörter liefert vorerst noch eine fertige Spracherkennung als Übergang, der Nachbau der Hörrinde läuft still mit.</span><em>Vorbild: linke Hörrinde, Wernicke-Gebiet</em></li>
+  <li class="r"><b>Tonfall und Sprecher</b><span>Gleichzeitig: Wer spricht, in welcher Stimmung, mit welcher Melodie.</span><em>Vorbild: rechte Hörrinde, Schläfenfurche</em></li>
+  <li><b>Zusammenführen</b><span>Beide Hälften tauschen fertige Ergebnisse über eine schmale Brücke aus.</span><em>Vorbild: Balken</em></li>
+  <li><b>Abwägen und wählen</b><span>Das Stirnhirn macht Vorschläge, eine Auswahlschleife gibt einen frei und bremst die anderen.</span><em>Vorbild: Stirnlappen, Basalganglien</em></li>
+  <li class="k"><b>In Worte fassen</b><span>Das Gedankenpaket geht an das Sprachmodell, das die Sätze formuliert.</span><em>Vorbild: Broca-Gebiet (Sprachmodell als Ausnahme)</em></li>
+  <li><b>Sprechen</b><span>Die eigene Stimme wird erkannt und gedämpft, damit Anima sich nicht selbst als Gegenüber hört.</span><em>Vorbild: Hör-Sprech-Schleife</em></li>
+ </ol>
+</div></section>
+
+<section class="band alt" id="haelften"><div class="in">
+ <div class="eyebrow">03 / Zwei Hälften</div><h2>Zwei Gehirnhälften und ein Balken</h2>
+ <p class="intro">Beim Menschen arbeiten die beiden Hälften verschieden. Die linke ist bei den meisten Menschen auf Sprache spezialisiert, die rechte auf das, was sich nicht in Worte fassen lässt. Verbunden sind sie über den Balken, eine schmale Brücke aus Nervenfasern. Anima übernimmt diese Teilung: Das Sprachmodell sitzt nur links. Die rechte Hälfte ist bewusst kein Sprachmodell.</p>
+ <div class="hemis">
+  <div class="hemi l">
+   <h3>Linke Hälfte</h3>
+   <p>Sprache in allen Stufen: vom Laut zum Wort, vom Wort zum Satz, vom Satz zur Bedeutung, und zurück zur eigenen Rede.</p>
+   <ul class="fn">
+    <li><b>Silben, Tempo, eigene Stimme</b><i class="tag t1">gebaut</i><span>Vorbild: linke Hörrinde</span></li>
+    <li><b>Lautmuster und Lautfolgen</b><i class="tag t1">gebaut</i><span>Noch nicht im Betrieb getestet. Vorbild: Hörgürtel und Parabelt links</span></li>
+    <li><b>Wörter erkennen</b><i class="tag t4">angelegt</i><span>Nachbau der Hörrinde, der Wörter aus dem Klang lernt. Läuft still mit, die Wörter liefert vorerst eine fertige Spracherkennung. Vorbild: Wernicke-Gebiet</span></li>
+    <li><b>Fortlaufend hören, Versprecher bereinigen, wann antworten, bin ich gemeint</b><i class="tag t1">gebaut</i><span>Vorbild: oberer Schläfenlappen links</span></li>
+    <li><b>Sprachverstehen und Sprachgedächtnis</b><i class="tag t1">gebaut</i><span>Vorbild: mittlere Schläfenwindung</span></li>
+    <li><b>Begriffe, Namen, Fakten</b><i class="tag t1">gebaut</i><span>Vorbild: linker Schläfenpol</span></li>
+    <li><b>Sprache planen</b><i class="tag t1">gebaut</i><span>Gedankenpaket und Sprechweg. Vorbild: Broca-Gebiet</span></li>
+    <li><b>Worte formulieren</b><i class="tag t1">Sprachmodell</i><span>Die einzige Stelle, an der ein Sprachmodell arbeitet</span></li>
+    <li><b>Gegenüber deuten</b><i class="tag t1">gebaut</i><span>Zuwendung und Absicht erkennen. Vorbild: unterer Scheitellappen links</span></li>
+   </ul>
+  </div>
+  <div class="balken">
+   <h3>Der Balken</h3>
+   <p>Er ist schmal: nur ein bis zwei Prozent der Rindenzellen schicken Fasern hinüber. Darüber laufen keine Rohdaten, sondern fertige Ergebnisse, und meist von gleicher Region zu gleicher Region.</p>
+   <ul>
+    <li>Eigene Leitungsbündel je Sinn, damit ein gestörter Sinn die anderen nicht mitreißt</li>
+    <li>Schnelle Leitungen vor dem ersten Wort, langsame für den Grundton</li>
+    <li>Ein Vertrauens-Tor: unsichere Meldungen von rechts werden schwächer gewichtet</li>
+   </ul>
+   <p class="small mut" style="margin-top:14px">Im Kleinversuch traf ein Mini-Gehirn mit rechter Hälfte und 8 Leitungen 93 % richtig, ohne Verbindung 58 %.</p>
+  </div>
+  <div class="hemi r">
+   <h3>Rechte Hälfte</h3>
+   <p>Das Ganze statt der Einzelteile: Tonfall, Melodie, Gesichter, Personen, Raum und das Gespür dafür, wie etwas gemeint ist.</p>
+   <ul class="fn">
+    <li><b>Tonhöhe, Erregung, Stimmgefühl</b><i class="tag t1">gebaut</i><span>Wie etwas gesagt wird. Vorbild: rechte Hörrinde</span></li>
+    <li><b>Melodien und gesummte Lieder</b><i class="tag t1">gebaut</i><span>Läuft bei Sprachaufnahmen mit. Vorbild: rechte Hörrinde</span></li>
+    <li><b>Klangmuster und Klangfolgen</b><i class="tag t1">gebaut</i><span>Stimmlage, Klangfarbe, Melodiebögen. Noch nicht im Betrieb getestet. Vorbild: Hörgürtel und Parabelt rechts</span></li>
+    <li><b>Wer spricht</b><i class="tag t1">gebaut</i><span>Stimmen erkennen. Vorbild: rechte Schläfenfurche</span></li>
+    <li><b>Gesichter, Mimik, Körper</b><i class="tag t4">angelegt</i><span>Kommt mit der Kamera. Vorbild: unterer Schläfenlappen rechts</span></li>
+    <li><b>Personen und Soziales</b><i class="tag t4">angelegt</i><span>Vorbild: rechter Schläfenpol</span></li>
+    <li><b>Gedanken anderer, Umorientieren</b><i class="tag t4">angelegt</i><span>Vorbild: rechter Scheitel-Schläfen-Übergang</span></li>
+    <li><b>Sprechmelodie</b><i class="tag t4">angelegt</i><span>Wie Anima selbst betont. Vorbild: rechtes unteres Stirnhirn</span></li>
+    <li><b>Gefühl von jetzt</b><i class="tag t4">angelegt</i><span>Vorbild: rechte vordere Inselrinde</span></li>
+   </ul>
+  </div>
+ </div>
+
+ <h3 style="margin-top:44px">Lappen für Lappen</h3>
+ <p class="mut">Beide Hälften haben alle Zonen. Was sich unterscheidet, ist der Schwerpunkt, keine strenge Trennung. So ist die Aufteilung in Animas Karte angelegt.</p>
+ <div class="lobes"><div class="lh"><span class="le">Links</span><span class="lo"></span><span class="ri">Rechts</span></div></div><div class="lobes" id="lobes" style="margin-top:0;border-top:0"></div>
+
+ <h3 style="margin-top:44px">Fünf Brücken zwischen den Hälften</h3>
+ <p class="mut">Der Balken ist nicht ein einziges Kabel. Jeder Abschnitt verbindet bestimmte Regionen. Dazu kommen kleinere Querbahnen unter dem Balken.</p>
+ <div class="bridges" id="bridges"></div>
+</div></section>
+
+<section class="band" id="ablaeufe"><div class="in">
+ <div class="eyebrow">04 / Abläufe</div><h2>Wie die Teile zusammenarbeiten</h2>
+ <p class="intro">Ein Baustein allein tut wenig. Entscheidend ist, in welcher Reihenfolge und über welche Wege sie zusammenwirken. Fünf Abläufe, wie sie im Gehirn beschrieben sind und bei Anima nachgebaut werden.</p>
+ <div class="flows">
+  <div class="flow"><h3>Wie ein Gefühl entsteht</h3><ol><li>Mandelkern</li><li>Hypothalamus</li><li>Hormone</li><li>Inselrinde</li><li>Stirnhirn</li></ol><p>Der Mandelkern bewertet in unter 0,2 Sekunden, der Hypothalamus stellt den Körperzustand ein und löst Hormone aus, die Inselrinde macht daraus das erlebte Gefühl. Etwas später ordnet das Stirnhirn ein und dämpft. Gefühle sollen als Richtung direkt im Denken wirken, nicht als Regel im Text. Bisher rechnen diese Teile im Hintergrund mit und wirken noch nicht auf Animas Antworten.</p></div>
+  <div class="flow"><h3>Erst der Schreck, dann das Verstehen</h3><ol><li>Knall</li><li>Thalamus</li><li>Mandelkern</li></ol><p>Ein lautes Geräusch erreicht die Gefühlsbewertung über einen schnellen Nebenweg. Was ein Satz bedeutet, kommt erst nach 300 bis 400 Millisekunden über das Sprachverstehen. Über diesen schnellen Weg bekommt der Mandelkern keine Wörter, nur Klang.</p></div>
+  <div class="flow"><h3>Denken als Schleife</h3><ol><li>Stirnhirn</li><li>Auswahl</li><li>Freigabe</li><li>Thalamus</li><li>Stirnhirn</li></ol><p>Das Stirnhirn schlägt vor, eine Auswahl entscheidet, was nach vorn darf, und bremst den Rest. Was sich gelohnt hat, wird über das Belohnungssignal verstärkt. Keine Einbahnstraße.</p></div>
+  <div class="flow"><h3>Schlafen und Festigen</h3><ol><li>Tiefschlaf</li><li>Hippocampus</li><li>Traumschlaf</li></ol><p>Im Tiefschlaf spielt das Gedächtnis den Tag noch einmal ab und festigt ihn, auch neue Wörter. Im Traumschlaf wird neu gemischt und die Schärfe von Gefühlen gemildert.</p></div>
+  <div class="flow"><h3>Redewechsel</h3><ol><li>Zuhören</li><li>Planen</li><li>Satzende</li><li>Antwort</li></ol><p>Menschen antworten nach etwa 200 Millisekunden, weil sie schon beim Zuhören planen. Satzmelodie und Satzende sagen voraus, wann der andere fertig ist.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="stand"><div class="in">
+ <div class="eyebrow">05 / Entwicklungsstand</div><h2>Was es gibt und was noch Forschung ist</h2>
+ <div class="cols">
+  <div><h3><i class="tag t1">Gebaut: <span data-n="ng">112</span></i></h3><p class="mut">Sprachzentrum, Gedankenpaket, Arbeitsgedächtnis, Planer, Gedächtnis für Erlebnisse und Fakten, der Hörweg vom Außenohr bis zur Hörrinde mit Lautmustern links und Klangmustern rechts, Erkennen von Tonfall und Sprecher, Gefühlsentstehung vom Mandelkern bis zum Stirnhirn, Auswahlschleife mit Belohnung, Schlafdruck und Nachtschule.</p></div>
+  <div><h3><i class="tag t4">Angelegt: <span data-n="na">462</span></i></h3><p class="mut">Alle übrigen Bausteine stehen als Gerüst: Sie haben ihren Platz und ihre Leitungen, liefern aber nur einen Ruhewert. Dazu gehören Gesichter und Mimik, Sehen, Träumen und Sprechmelodie.</p></div>
+  <div><h3>Woran gerade gearbeitet wird</h3><p class="mut">Die angelegten Bausteine Zone für Zone mit Rechenschritten füllen, Wörter erkennen mit dem Nachbau der Hörrinde, die <span data-n="lb">42</span> behelfsmäßigen Leitungen durch Wege wie im Gehirn ersetzen.</p></div>
+ </div>
+ <p class="small mut" style="margin-top:22px">Alle Angaben beschreiben, was der Code tut. Ein Baustein gilt als gebaut, wenn sein Rechenschritt im Code existiert und getestet wird, auch wenn er noch verbessert wird. Die Gefühlsteile rechnen bisher im Hintergrund mit. Alle Zahlen auf dieser Seite kommen aus derselben Datei, aus der die Karte entsteht.</p>
+</div></section>
+
+<section class="band" id="idee"><div class="in">
+ <div class="eyebrow">06 / Leitgedanken</div><h2>Grundgedanken</h2>
+ <p class="lead2">Künstliche Intelligenz soll nicht nur leistungsfähiger werden, sondern auch persönlicher, durchschaubarer und dem Menschen verpflichtet, der sie nutzt.</p>
+ <div class="cols">
+  <div class="card"><h3>Gehört dem Menschen</h3><p>Anima läuft auf eigener Hardware und braucht keinen zentralen Dienst. Gedächtnis, Gespräche und Einstellungen liegen beim Nutzer. Er entscheidet, was Anima lernt und behält.</p></div>
+  <div class="card"><h3>Warnt, statt zu verweigern</h3><p>Anima weist auf Risiken hin und erklärt sie. Die Entscheidung trifft immer der Mensch.</p></div>
+  <div class="card"><h3>Keine Agenda</h3><p>Eine eigene Meinung, gebildet am unabhängigen Wissensstand. Keine eingebaute Weltanschauung eines Betreibers.</p></div>
+  <div class="card"><h3>Mensch und KI als Einheit</h3><p>Ein Begleiter von Kindheit an, beim Lernen, im Alltag, bei der Gesundheit. Der Mensch denkt gemeinsam mit seiner KI: Homo symnoeticus.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="projekte"><div class="in">
+ <div class="eyebrow">07 / Projekte</div><h2>Projekte aus der Forschung</h2>
+ <p class="mut">Teile von Anima, die auch für sich allein nützlich sind.</p>
+ <div class="cols proj">
+  <div class="card"><h3>Anima</h3><p>Das Rechenmodell des ganzen Gehirns: Konzept, Aufbau, Messwerte und Fahrplan.</p><a class="btn" href="https://github.com/Lukas-Kotsivos/anima">Auf GitHub</a></div>
+  <div class="card"><h3>True Hearing</h3><p>Bildet die Funktion des menschlichen Hörens nach: Sprache links, Tonfall, Melodie, Musik und gesummte Lieder rechts, beide Hälften zusammen.</p><a class="btn" href="https://github.com/Lukas-Kotsivos/true-hearing">Auf GitHub</a></div>
+  <div class="card"><h3>sidethought</h3><p>Ein lokales Sprachmodell, zwei Aufgaben: Es spricht mit dir und verbessert in den Pausen Antworten, die du als falsch markiert hast.</p><a class="btn" href="https://github.com/Lukas-Kotsivos/sidethought">Auf GitHub</a></div>
+ </div>
+ <p class="small mut" style="margin-top:18px">Geplant: True Vision für das Sehen und True Voice für die Stimme.</p>
+</div></section>
+
+<section class="band" id="essay"><div class="in">
+ <div class="eyebrow">08 / Essay</div><h2>Warum Anima</h2>
+ <blockquote>Der Krieg um unser Denken. Freiheit oder Unterdrückung: die Entscheidung, die jetzt fällt.</blockquote>
+ <p>Der Essay beschreibt, warum jeder Mensch eine KI braucht, die ihm selbst gehört, was auf dem Spiel steht, wenn wenige Betreiber bestimmen, was KI sagt und verschweigt, und was wir gewinnen können. Auf Deutsch und Englisch.</p>
+ <div class="btns"><a class="btn main" href="https://github.com/Lukas-Kotsivos/anima/tree/main/essay">Essay lesen</a></div>
+</div></section>
+
+<section class="band alt" id="fahrplan"><div class="in">
+ <div class="eyebrow">09 / Fahrplan</div><h2>Fahrplan</h2>
+ <p class="mut">Alles wird so gehirntreu wie möglich nachgebaut. Jeder Baustein wird von Anfang an für das Zusammenspiel gebaut, dann werden die Verbindungen gelegt.</p>
+ <ol class="steps">
+  <li><b>Gerüst</b><span>Alle <span data-n="nb">574</span> Bausteine und ihre Leitungen nach Gehirn-Vorbild angelegt. Erledigt.</span></li>
+  <li class="now"><b>Zone für Zone</b><span>Die angelegten Bausteine bekommen ihre Rechenschritte, begonnen mit Hören, Gefühlen und Stirnlappen. Läuft gerade.</span></li>
+  <li><b>Verbinden</b><span>Die <span data-n="nl">3.327</span> Verbindungen der Karte so legen wie im Gehirn und behelfsmäßige ersetzen.</span></li>
+  <li><b>Lernen</b><span>Erst wenn alle Teile stehen, lernt das ganze Gehirn zusammen.</span></li>
+  <li><b>Sehen</b><span>Kamera als Auge, später räumliches Sehen.</span></li>
+ </ol>
+</div></section>
+
+<section class="band" id="quellen"><div class="in">
+ <div class="eyebrow">10 / Wissenschaftliche Grundlage</div><h2>Quellen</h2>
+ <p class="intro">Das Gehirnnetz stützt sich auf 818 Studien und Fachbücher. Bei fast jeder Verbindung steht in der Karte, aus welcher Quelle sie stammt und warum es sie im Gehirn gibt. Hier sind alle Quellen nach Gehirnzone geordnet.</p>
+ <h3>Am häufigsten genannt</h3>
+ <ol class="topq" id="topq"></ol>
+ <div id="qz"><p class="mut">Quellenliste wird geladen.</p></div>
+ <p class="small mut" style="margin-top:16px">Die Links öffnen eine Suche nach Autor und Jahr bei Google Scholar. Die Zahl dahinter sagt, wie oft die Quelle in der Karte genannt wird.</p>
+</div></section>
+
+<footer class="band" id="kontakt"><div class="in">
+ <div>
+  <img class="wm" src="wortmarke.webp" alt="ANIMA" width="260" height="64" style="width:260px;margin:0 0 6px -40px">
+  <p class="small mut">Privat finanzierte Forschung und Entwicklung.<br>Texte CC BY-NC-SA 4.0, Code PolyForm Noncommercial 1.0.0.<br>Frei für Privatpersonen und Forschung, keine kommerzielle Nutzung.</p>
+ </div>
+ <ul>
+  <li><a href="https://github.com/Lukas-Kotsivos/anima">GitHub</a></li>
+  <li><a href="https://github.com/Lukas-Kotsivos/anima/blob/main/docs/technical-disclosure.md">Technische Offenlegung</a></li>
+  <li><a href="https://x.com/elt_key">X @elt_key</a></li>
+  <li><a href="https://ai.lounge.ai/@l.kotsivos">AI Lounge</a></li>
+ </ul>
+</div></footer>
+
+<script>
+{
+ const z=[["Stirnlappen", 23, 74], ["Basalganglien, Belohnung, basales Vorderhirn", 20, 32], ["Schläfenlappen", 18, 44], ["Limbisches System", 12, 68], ["Zwischenhirn", 12, 59], ["Technik (kein Hirnteil)", 7, 7], ["Sinne und Ausgänge", 4, 57], ["Hirnstamm", 4, 48], ["Inselrinde", 4, 35], ["Scheitellappen", 2, 53], ["Großhirnweite Netze", 2, 30], ["Kleinhirn", 2, 27], ["Balken", 1, 12], ["Sprachmodell (einzige Ausnahme)", 1, 1], ["Hinterhauptslappen", 0, 27]];
+ const h=[["18.12.","Alle Bausteine als Gerüst angelegt, Karte mit zwei Hälften"],["18.12.","Gehirnnetz auf Lehrbuchniveau: 403 Hirnteile als Vorbild"],["17.12.","Gefühlsentstehung vom Mandelkern bis zum Stirnhirn"],["15.12.","Neuaufbau nach Gehirn-Vorbild, Hören angeschlossen"],["14.12.","Essay veröffentlicht"],["05.12.","Projektseite auf GitHub"]];
+
+ const L=[["Schläfenlappen","Laute, Wörter, Satzbau, Bedeutung, Begriffe und Namen, Schrift","Tonfall, Stimmen, Melodie, Mimik und Bewegung, Gesichter, Personen"],["Stirnlappen","Sprache planen und Sprechlaute vorbereiten","Sprechmelodie, Anhalten und Bremsen, Benennen"],["Scheitellappen","Laute kurz festhalten, Bedeutung verknüpfen, Zahlen, Gegenüber deuten","Raum und Aufmerksamkeit, Gedanken anderer, Umorientieren"],["Hinterhauptslappen","Dinge und Schrift erkennen","Gesichter und Körper erkennen"],["Inselrinde","Körpergefühl, Sprechen mit abstimmen","Das Gefühl des Moments"]];
+ document.getElementById("lobes").innerHTML=L.map(([n,l,r])=>`<div><span class="le">${l}</span><span class="lo">${n}</span><span class="ri">${r}</span></div>`).join("");
+ const B=[["Balkenknie und Schnabel","Stirn mit Stirn: Absicht, Pläne, Wert und Gefühlsregelung, damit beide Hälften als ein Kopf wählen."],["Balkenstamm","Sprechen, Bewegung und Körper: linke Sprechplanung trifft rechte Melodie, damit Worte und Betonung zusammenpassen."],["Balkenenge und Wulst","Hören und Sehen: Tonfall von rechts zur Sprache links, beide Hälften des Gesichtsfelds zu einem Bild. Gebaut ist bisher der Teil fürs Hören."],["Vordere Querbahn","Schläfe und Mandelkern: Wissen über Dinge und Personen, und ein Schreck erreicht beide Seiten."],["Tiefe Querbahnen","Gedächtnis, Blick und Enttäuschung: das Wiederabspielen im Schlaf läuft auf beiden Seiten gleichzeitig."]];
+ document.getElementById("bridges").innerHTML=B.map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join("");
+ document.getElementById("hist").innerHTML=h.map(([d,t])=>`<li><b>${d}</b><span>${t}</span></li>`).join("");
+ document.getElementById("zones").innerHTML=z.map(([n,g,t])=>`<li><span>${n}</span><span class="bar"><i style="width:${g/t*100}%"></i></span><b>${g}/${t}</b></li>`).join("");
+}
+</script>
+<script>
+{
+ const lang="de",und="und",nm="Quellen";
+ const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+ const name=n=>lang=="en"?n.replace(/ und /g," and "):n;
+ const url=(n,y)=>"https://scholar.google.com/scholar?q="+encodeURIComponent(n.replace(/ und | et al\.?/g," ")+" "+y);
+ const li=([n,y,c])=>`<li><a href="${url(n,y)}">${esc(name(n))} ${y}</a><i>${c}</i></li>`;
+ fetch("quellen.json").then(r=>r.json()).then(d=>{
+  const tot=new Map();
+  d.forEach(z=>z.q.forEach(([n,y,c])=>{const k=n+"|"+y;tot.set(k,(tot.get(k)||0)+c)}));
+  const top=[...tot].sort((a,b)=>b[1]-a[1]).slice(0,12);
+  document.getElementById("topq").innerHTML=top.map(([k,c])=>{const [n,y]=k.split("|");return `<li><a href="${url(n,y)}">${esc(name(n))} ${y}</a><b>${c}</b></li>`}).join("");
+  document.getElementById("qz").innerHTML=d.map(z=>`<details><summary>${esc(z[lang])}<span>${z.q.length} ${nm}</span></summary><ul class="ql">${z.q.map(li).join("")}</ul></details>`).join("");
+ }).catch(()=>{document.getElementById("qz").innerHTML="";});
+}
+</script>
+</body>
+</html>
