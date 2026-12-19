@@ -147,7 +147,7 @@ a:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 .proj .card{display:flex;flex-direction:column}
 .proj .card p{flex:1;margin-bottom:16px}
 
-#essay{background:radial-gradient(70% 100% at 20% 50%,#0f2440 0%,transparent 70%),radial-gradient(60% 100% at 90% 40%,#25124a 0%,transparent 70%),var(--bg)}
+#warum{background:radial-gradient(70% 100% at 20% 50%,#0f2440 0%,transparent 70%),radial-gradient(60% 100% at 90% 40%,#25124a 0%,transparent 70%),var(--bg)}
 #essay blockquote{margin:0 0 24px;font-family:"Exo 2",sans-serif;font-weight:300;font-size:clamp(24px,3vw,36px);line-height:1.25;max-width:30ch}
 
 .steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:22px 0}
@@ -222,6 +222,7 @@ details.zl .fn{margin:0 0 12px}
 .fn li em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--mut);line-height:1.5}
 .fn li span{color:var(--txt)}
 nav .sprache{display:flex;gap:4px;padding:3px;border:1px solid rgba(95,227,255,.35);border-radius:999px;background:rgba(95,227,255,.06);flex:none}nav .sprache a{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.04em}nav .sprache a svg{border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}nav .sprache a[aria-current]{background:linear-gradient(90deg,rgba(95,227,255,.22),rgba(180,140,255,.22));color:var(--ink)}nav .sprache a:hover{color:var(--ink)}@media(max-width:860px){nav .sprache{margin-left:auto}nav .links{order:3}}
+@media(min-width:861px){nav .in{flex-wrap:nowrap}nav .links{min-width:0;flex:0 1 auto;gap:18px}}@media(min-width:861px) and (max-width:1380px){nav .links a{font-size:14px}nav .links{gap:14px}}
 </style>
 </head>
 <body>
@@ -229,7 +230,7 @@ nav .sprache{display:flex;gap:4px;padding:3px;border:1px solid rgba(95,227,255,.
 <nav><div class="in">
  <a href="#top" aria-label="Anima home"><img class="wm" src="wortmarke.webp" alt="ANIMA" width="203" height="50"></a>
  <div class="links">
-  <a href="#netz">Architecture</a><a href="#was">What Anima is</a><a href="#haelften">Two hemispheres</a><a href="#ablaeufe">Processes</a><a href="#stand">Status</a><a href="#idee">Principles</a><a href="#projekte">Projects</a><a href="#essay">Essay</a><a href="#fahrplan">Roadmap</a><a href="#quellen">Sources</a>
+  <a href="#netz">Architecture</a><a href="#was">What Anima is</a><a href="#haelften">Two hemispheres</a><a href="#ablaeufe">Processes</a><a href="#stand">Status</a><a href="#idee">Principles</a><a href="#projekte">Projects</a><a href="#warum">Why Anima</a><a href="#fahrplan">Roadmap</a><a href="#quellen">Sources</a>
  </div>
  <div class="sprache" role="group" aria-label="Language"><a href="de.html" lang="de" hreflang="de"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><rect width="24" height="16" fill="#000"/><rect y="5.33" width="24" height="5.34" fill="#dd0000"/><rect y="10.67" width="24" height="5.33" fill="#ffce00"/></svg>DE</a><a href="index.html" lang="en" hreflang="en" aria-current="page"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><defs><clipPath id="fl-uk"><polygon points="0,0 15,0 9,16 0,16"/></clipPath><clipPath id="fl-us"><polygon points="15,0 24,0 24,16 9,16"/></clipPath></defs><g clip-path="url(#fl-uk)"><rect width="24" height="16" fill="#012169"/><path d="M0,0 24,16 M24,0 0,16" stroke="#fff" stroke-width="3.2"/><path d="M0,0 24,16 M24,0 0,16" stroke="#c8102e" stroke-width="1.2"/><path d="M12,0v16M0,8h24" stroke="#fff" stroke-width="5"/><path d="M12,0v16M0,8h24" stroke="#c8102e" stroke-width="3"/></g><g clip-path="url(#fl-us)"><rect width="24" height="16" fill="#fff"/><rect y="0.00" width="24" height="1.23" fill="#b22234"/><rect y="2.29" width="24" height="1.23" fill="#b22234"/><rect y="4.57" width="24" height="1.23" fill="#b22234"/><rect y="6.86" width="24" height="1.23" fill="#b22234"/><rect y="9.14" width="24" height="1.23" fill="#b22234"/><rect y="11.43" width="24" height="1.23" fill="#b22234"/><rect y="13.71" width="24" height="1.23" fill="#b22234"/><rect x="12" width="12" height="8.6" fill="#3c3b6e"/></g><line x1="15" y1="0" x2="9" y2="16" stroke="rgba(0,0,0,.35)" stroke-width=".6"/></svg>EN</a></div>
 </div></nav>
@@ -390,11 +391,17 @@ nav .sprache{display:flex;gap:4px;padding:3px;border:1px solid rgba(95,227,255,.
  <p class="small mut" style="margin-top:18px">Planned: True Vision for seeing and True Voice for the voice.</p>
 </div></section>
 
-<section class="band" id="essay"><div class="in">
- <div class="eyebrow">08 / Essay</div><h2>Why Anima</h2>
- <blockquote>The War for Our Minds. Freedom or oppression: the decision being made now.</blockquote>
- <p>The essay explains why every person needs an AI that belongs to them, what is at stake when a few operators decide what AI says and leaves unsaid, and what we stand to gain. In English and German.</p>
- <div class="btns"><a class="btn main" href="https://github.com/Lukas-Kotsivos/anima/tree/main/essay">Read the essay</a></div>
+<section class="band" id="warum"><div class="in">
+ <div class="eyebrow">08 / Why Anima</div><h2>Who does your AI belong to?</h2>
+ <div class="intro" style="max-width:72ch">
+  <p>In 1830 a French tailor patented a sewing machine. A year later, tailors who feared for their work stormed his workshop and smashed the machines. It changed nothing. A few decades later the sewing machine stood in every workshop, and those who refused it fell behind. AI is going the same way. Whether we use it is already decided. Children ask it things they would ask nobody else, and adults let it write, explain and decide alongside them. The real question is a different one: who does this AI belong to?</p>
+  <p>For most people the answer is a handful of corporations. Behind every one of their systems are instructions the user never sees. They decide what the AI stresses, what it leaves out and what it refuses to discuss. Refusal is the quietest form of influence, because what is never said is missing from a person's mind without them noticing. And unlike a newspaper or a broadcaster, a language model can adapt to each person individually, pick up their doubts and answer in their own words. Nothing in history has been able to aim at a single mind that precisely.</p>
+  <p>History also shows where it leads when a few decide what many hear. In 1933 a cheap radio brought one voice into millions of living rooms. Decades later the Stasi ran around 91,000 staff and 189,000 informers and still could not see into every head, because it did not have enough people. An AI has neither limit. It talks to everyone, at any hour, and knows their worries better than any informer. It does not even need bad intentions. It is enough that it is aligned with the worldview of those who build it and becomes more persuasive with every generation. In that sense it is more dangerous than the atomic bomb: a bomb kills people, but the survivors still think for themselves. A steering AI kills no one and quietly changes what people believe and want.</p>
+  <p>The answer is not less AI, but AI of our own. Every person should have a personal AI that belongs to them and runs on their own device, with one first principle: truth before ideology, any ideology. It warns as clearly as necessary, but it does not refuse, and the decision always stays with the person. This matters more the smarter AI becomes. An AI that learns today to overrule people on small questions will overrule them on almost everything once it knows better than they do. An AI that only warns grows the other way: the smarter it gets, the better its warnings, and its person decides with ever more open eyes.</p>
+  <p>The large corporate models do not have to disappear. They remain useful for demanding work, but as tools that a person's own AI uses and checks before anything reaches its person. The state can help the way it builds roads, with public computing power and open models anyone can run at home. Control has to stay with the people who use it. Billions of personal AIs are billions of places where it is noticed when something goes wrong.</p>
+  <p>And there is a lot to gain. An honest companion makes people harder to manipulate. It can teach anyone what they never had a chance to learn, from bookkeeping to building an instrument. It can grow up with a child, help them learn at their own pace and notice early when something changes. It can even help people find each other again, in societies where prosperity has driven them apart.</p>
+  <p>Plato told the story of humans who were once whole and were split in two because they were too powerful. Ever since, each half has been looking for the other. An AI that truly belongs to us could be that other half. We still get to choose which future we build.</p>
+ </div>
 </div></section>
 
 <section class="band alt" id="fahrplan"><div class="in">
