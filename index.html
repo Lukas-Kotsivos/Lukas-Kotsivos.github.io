@@ -221,6 +221,7 @@ details.zl summary span{font-size:13px;color:var(--mut);font-weight:400}
 details.zl .fn{margin:0 0 12px}
 .fn li em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--mut);line-height:1.5}
 .fn li span{color:var(--txt)}
+nav .sprache{display:flex;gap:4px;padding:3px;border:1px solid rgba(95,227,255,.35);border-radius:999px;background:rgba(95,227,255,.06);flex:none}nav .sprache a{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.04em}nav .sprache a svg{border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}nav .sprache a[aria-current]{background:linear-gradient(90deg,rgba(95,227,255,.22),rgba(180,140,255,.22));color:var(--ink)}nav .sprache a:hover{color:var(--ink)}@media(max-width:860px){nav .sprache{margin-left:auto}nav .links{order:3}}
 </style>
 </head>
 <body>
@@ -228,8 +229,9 @@ details.zl .fn{margin:0 0 12px}
 <nav><div class="in">
  <a href="#top" aria-label="Anima home"><img class="wm" src="wortmarke.webp" alt="ANIMA" width="203" height="50"></a>
  <div class="links">
-  <a href="#netz">Architecture</a><a href="#was">What Anima is</a><a href="#haelften">Two hemispheres</a><a href="#ablaeufe">Processes</a><a href="#stand">Status</a><a href="#idee">Principles</a><a href="#projekte">Projects</a><a href="#essay">Essay</a><a href="#fahrplan">Roadmap</a><a href="#quellen">Sources</a><a href="de.html" lang="de" hreflang="de">Deutsch</a>
+  <a href="#netz">Architecture</a><a href="#was">What Anima is</a><a href="#haelften">Two hemispheres</a><a href="#ablaeufe">Processes</a><a href="#stand">Status</a><a href="#idee">Principles</a><a href="#projekte">Projects</a><a href="#essay">Essay</a><a href="#fahrplan">Roadmap</a><a href="#quellen">Sources</a>
  </div>
+ <div class="sprache" role="group" aria-label="Language"><a href="de.html" lang="de" hreflang="de"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><rect width="24" height="16" fill="#000"/><rect y="5.33" width="24" height="5.34" fill="#dd0000"/><rect y="10.67" width="24" height="5.33" fill="#ffce00"/></svg>DE</a><a href="index.html" lang="en" hreflang="en" aria-current="page"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><defs><clipPath id="fl-uk"><polygon points="0,0 15,0 9,16 0,16"/></clipPath><clipPath id="fl-us"><polygon points="15,0 24,0 24,16 9,16"/></clipPath></defs><g clip-path="url(#fl-uk)"><rect width="24" height="16" fill="#012169"/><path d="M0,0 24,16 M24,0 0,16" stroke="#fff" stroke-width="3.2"/><path d="M0,0 24,16 M24,0 0,16" stroke="#c8102e" stroke-width="1.2"/><path d="M12,0v16M0,8h24" stroke="#fff" stroke-width="5"/><path d="M12,0v16M0,8h24" stroke="#c8102e" stroke-width="3"/></g><g clip-path="url(#fl-us)"><rect width="24" height="16" fill="#fff"/><rect y="0.00" width="24" height="1.23" fill="#b22234"/><rect y="2.29" width="24" height="1.23" fill="#b22234"/><rect y="4.57" width="24" height="1.23" fill="#b22234"/><rect y="6.86" width="24" height="1.23" fill="#b22234"/><rect y="9.14" width="24" height="1.23" fill="#b22234"/><rect y="11.43" width="24" height="1.23" fill="#b22234"/><rect y="13.71" width="24" height="1.23" fill="#b22234"/><rect x="12" width="12" height="8.6" fill="#3c3b6e"/></g><line x1="15" y1="0" x2="9" y2="16" stroke="rgba(0,0,0,.35)" stroke-width=".6"/></svg>EN</a></div>
 </div></nav>
 
 <header class="hero band" id="top"><div class="in">
@@ -262,11 +264,11 @@ details.zl .fn{margin:0 0 12px}
     <p class="small mut" style="grid-column:1/-1;margin:0">Counted as in the map: parts that exist on both sides of the brain count once per hemisphere. Counted by brain parts used as models, there are <span data-n="nv">401</span>.</p>
    </div>
    </div>
-   <div><p class="small mut" style="margin-bottom:12px">Built blocks per brain region</p>
+   <div><p class="small mut" style="margin-bottom:12px">Blocks per brain region that already compute</p>
    <ul class="zones" id="zones"></ul>
    <div class="legend"><span style="--c:var(--cy)">computing</span><span style="--c:var(--or)">set up</span><span style="--c:#ffe066">provisional</span></div>
    <p class="small" style="margin:0 0 18px"><a href="#quellen">Based on 818 studies and textbooks</a></p></div>
-   <div><p class="small mut" style="margin:14px 0 18px">Last updated: 18 December 2026</p>
+   <div><p class="small mut" style="margin:14px 0 18px">Last updated: 19 December 2026</p>
    <p class="small mut" style="margin-bottom:10px">History</p>
    <ol class="hist" id="hist"></ol>
   </div>
@@ -293,7 +295,7 @@ details.zl .fn{margin:0 0 12px}
  </div>
 
  <h3 style="margin-top:48px">The path of a spoken sentence</h3>
- <p class="mut">Simplified, in the order in which the blocks work. Cyan: left hemisphere, violet: right hemisphere.</p>
+ <p class="mut">Simplified, in the order in which the blocks work. Cyan: left hemisphere, violet: right hemisphere. In the map above, five pathways can be played as a tour: hearing, seeing, thinking, emotion and remembering, step by step and with real values from test runs.</p>
  <ol class="path">
   <li><b>Hearing</b><span>For voice recordings, the sound passes through a computational model of the outer ear, inner ear and auditory pathway up to the auditory cortex. For continuous listening, Anima still uses a shorter version of it.</span><em>Model: cochlea, auditory nuclei in the brainstem</em></li>
   <li><b>First alarm</b><span>A bang or a loud voice reaches emotional evaluation at once through a fast side route, before any word.</span><em>Model: thalamus, amygdala</em></li>
@@ -348,10 +350,10 @@ details.zl .fn{margin:0 0 12px}
  <div class="eyebrow">04 / Processes</div><h2>How the parts work together</h2>
  <p class="intro">A single block does little on its own. What matters is the order and the routes through which they interact. Five processes as they are described for the brain and rebuilt in Anima.</p>
  <div class="flows">
-  <div class="flow"><h3>How an emotion arises</h3><ol><li>Amygdala</li><li>Hypothalamus</li><li>Hormones</li><li>Insula</li><li>Frontal lobe</li></ol><p>The amygdala evaluates in under 0.2 seconds, the hypothalamus sets the body state and releases hormones, and the insula turns this into the felt emotion. A little later the frontal lobe puts it in context and dampens it. Emotions are meant to act as a direction inside the thinking, not as a rule in the text. So far these parts run in the background and do not yet affect Anima's answers.</p></div>
+  <div class="flow"><h3>How an emotion arises</h3><ol><li>Amygdala</li><li>Hypothalamus</li><li>Hormones</li><li>Insula</li><li>Frontal lobe</li></ol><p>The amygdala evaluates in under 0.2 seconds, the hypothalamus sets the body state and releases hormones, and the insula turns this into the felt emotion. A little later the frontal lobe puts it in context and dampens it. In the rebuild, the amygdala sub-nuclei, the hypothalamus and the insula already compute. Emotions are meant to act as a direction inside the thinking, not as a rule in the text. So far these parts run in the background and do not yet affect Anima's answers.</p></div>
   <div class="flow"><h3>Alarm first, understanding second</h3><ol><li>Bang</li><li>Thalamus</li><li>Amygdala</li></ol><p>A loud noise reaches emotional evaluation via a fast side route. What a sentence means arrives only after 300 to 400 milliseconds through language comprehension. Along this fast route the amygdala receives no words, only sound.</p></div>
   <div class="flow"><h3>Thinking as a loop</h3><ol><li>Frontal lobe</li><li>Selection</li><li>Release</li><li>Thalamus</li><li>Frontal lobe</li></ol><p>The frontal lobe proposes, a selection decides what may go forward and holds back the rest. What paid off is reinforced by the reward signal. Not a one-way street.</p></div>
-  <div class="flow"><h3>Sleeping and consolidating</h3><ol><li>Deep sleep</li><li>Hippocampus</li><li>REM sleep</li></ol><p>In deep sleep, memory replays the day and consolidates it, new words included. In REM sleep things are recombined and the sharpness of emotions is softened.</p></div>
+  <div class="flow"><h3>Sleeping and consolidating</h3><ol><li>Deep sleep</li><li>Hippocampus</li><li>REM sleep</li></ol><p>In deep sleep, memory replays the day and consolidates it, new words included. In REM sleep things are recombined and the sharpness of emotions is softened. In the rebuild the hippocampus already consolidates on its own in deep sleep, still simplified: the fast sharp-wave ripples of sleep are missing.</p></div>
   <div class="flow"><h3>Turn-taking</h3><ol><li>Listening</li><li>Planning</li><li>End of sentence</li><li>Reply</li></ol><p>People answer after about 200 milliseconds because they plan while still listening. Intonation and the end of a sentence predict when the other person is done.</p></div>
  </div>
 </div></section>
@@ -359,11 +361,11 @@ details.zl .fn{margin:0 0 12px}
 <section class="band alt" id="stand"><div class="in">
  <div class="eyebrow">05 / Current state</div><h2>What exists and what is still research</h2>
  <div class="cols">
-  <div><h3><i class="tag t1">Computing: <span data-n="ng">313</span></i></h3><p class="mut">Language area, thought package, working memory, planner, memory for experiences and facts, the auditory pathway from outer ear to auditory cortex with sound patterns on the left and timbre patterns on the right, recognition of tone and speaker, emotion generation from amygdala to frontal lobe, selection loop with reward, sleep pressure and night-time learning.</p></div>
-  <div><h3><i class="tag t4">Set up: <span data-n="na">258</span></i></h3><p class="mut">All other blocks stand as a framework: they have their place and their connections, but only return a resting value. Among them are faces and facial expressions, vision, dreaming and speech melody.</p></div>
-  <div><h3>Current work</h3><p class="mut">Filling the set-up blocks with computations zone by zone, recognising words with the rebuilt auditory cortex, replacing the <span data-n="lb">42</span> provisional connections with routes like those in the brain.</p></div>
+  <div><h3><i class="tag t1">Computing: <span data-n="ng">313</span></i></h3><p class="mut">Language area, thought package, working memory, planner, memory for experiences and facts, the auditory pathway from outer ear to auditory cortex with sound patterns on the left and timbre patterns on the right, recognition of tone and speaker, emotion generation with the amygdala sub-nuclei, insula and hypothalamus, selection loop with reward, wakefulness and sleep with an inner clock, body signals, neurotransmitters and brain rhythms, hippocampus with consolidation during sleep.</p></div>
+  <div><h3><i class="tag t4">Set up: <span data-n="na">258</span></i></h3><p class="mut">All other blocks stand as a framework: they have their place and their connections, but only return a resting value. Among them are language comprehension and speaking in the rebuild, faces and facial expressions, vision and most of the cerebellum.</p></div>
+  <div><h3>Current work</h3><p class="mut">Next, language in the rebuild: sounds, words, syntax and meaning. Also recognising words with the rebuilt auditory cortex, replacing the <span data-n="lb">42</span> provisional connections with routes like those in the brain.</p></div>
  </div>
- <p class="small mut" style="margin-top:22px">All statements describe what the code does. Every block goes through three stages. Set up: its place and connections exist, it only returns a resting value. Computing: its own computation runs and is tested, but it is not yet connected to all the parts it works with in the brain. Finished: all its connections run as in the brain. No brain part is finished in this sense yet. The emotion parts run in the background so far. All figures on this page come from the same file the map is built from.</p>
+ <p class="small mut" style="margin-top:22px">All statements describe what the code does. Every block goes through three stages. Set up: its place and connections exist, it only returns a resting value. Computing: its own computation runs and is tested, but it is not yet connected to all the parts it works with in the brain. Finished: all its connections run as in the brain. No brain part is finished in this sense yet. The emotion parts run in the background so far and do not yet affect Anima's answers. All figures on this page come from the same file the map is built from.</p>
 </div></section>
 
 <section class="band" id="idee"><div class="in">
@@ -400,7 +402,7 @@ details.zl .fn{margin:0 0 12px}
  <p class="mut">Everything is rebuilt as faithfully to the brain as possible. Each block is designed for the whole from the start, then the connections are laid.</p>
  <ol class="steps">
   <li class="done"><b>Framework</b><span>All <span data-n="nb">571</span> blocks and their connections set up after the brain's model. Done.</span></li>
-  <li class="now"><b>Zone by zone</b><span>The set-up blocks get their computations, starting with hearing, emotions and the frontal lobe. In progress.</span></li>
+  <li class="now"><b>Zone by zone</b><span>The set-up blocks get their computations, Computations already exist for hearing, thinking, memory, emotion, wakefulness, body and neurotransmitters. Language comes next. In progress.</span></li>
   <li><b>Connecting</b><span>Laying the <span data-n="nl">3,255</span> connections of the map the way they run in the brain and replacing provisional ones.</span></li>
   <li><b>Learning</b><span>Only once all parts stand does the whole brain learn together.</span></li>
   <li><b>Seeing</b><span>A camera as the eye, later depth vision.</span></li>
@@ -435,8 +437,8 @@ details.zl .fn{margin:0 0 12px}
 {
  const z=[["Limbic system", 66, 66], ["Diencephalon", 45, 59], ["Frontal lobe", 41, 73], ["Insula", 33, 35], ["Basal ganglia, reward, basal forebrain", 24, 32], ["Brainstem", 23, 48], ["Cortex-wide networks", 22, 30], ["Temporal lobe", 18, 44], ["Senses and outputs", 15, 57], ["Parietal lobe", 10, 53], ["Technology (not a brain part)", 7, 7], ["Corpus callosum", 5, 12], ["Cerebellum", 3, 27], ["Language model (the only exception)", 1, 1], ["Occipital lobe", 0, 27]];
  const L=[["Temporal lobe","Sounds, words, syntax, meaning, concepts and names, writing","Tone of voice, voices, melody, facial expression and movement, faces, people"],["Frontal lobe","Planning language and preparing speech sounds","Speech melody, stopping and braking, naming"],["Parietal lobe","Holding sounds briefly, linking meaning, numbers, reading the other person","Space and attention, other people's thoughts, reorienting"],["Occipital lobe","Recognising objects and writing","Recognising faces and bodies"],["Insula","Body sense, co-tuning speech","The feeling of the moment"]];
- const B=[["Genu and rostrum","Frontal to frontal: intention, plans, value and emotion regulation, so both hemispheres choose as one mind."],["Body of the callosum","Speech, movement and body: left speech planning meets right melody so that words and stress fit together."],["Isthmus and splenium","Hearing and vision: tone of voice from the right to language on the left, both halves of the visual field into one image. The hearing part is built so far."],["Anterior commissure","Temporal lobes and amygdalae: knowledge about objects and people, and an alarm reaches both sides."],["Deep commissures","Memory, gaze and disappointment: replay during sleep runs on both sides at once."]];
- const h=[["18 Dec","All blocks set up as a framework, map with two hemispheres"],["18 Dec","Brain network at textbook level: 403 brain parts as models"],["17 Dec","Emotion generation from amygdala to frontal lobe"],["15 Dec","Rebuild modelled on the brain, hearing connected"],["14 Dec","Essay published"],["5 Dec","Project page on GitHub"]];
+ const B=[["Genu and rostrum","Frontal to frontal: intention, plans, value and emotion regulation, so both hemispheres choose as one mind."],["Body of the callosum","Speech, movement and body: left speech planning meets right melody so that words and stress fit together."],["Isthmus and splenium","Hearing and vision: tone of voice from the right to language on the left, both halves of the visual field into one image. So far only the hearing part computes."],["Anterior commissure","Temporal lobes and amygdalae: knowledge about objects and people, and an alarm reaches both sides."],["Deep commissures","Memory, gaze and disappointment: replay during sleep runs on both sides at once."]];
+ const h=[["19 Dec","Signal tour: five pathways step by step through the map, with real values from test runs"],["19 Dec","Amygdala and speech pathway split into their sub-nuclei, as in the human brain"],["19 Dec","Wakefulness, sleep, body signals and neurotransmitters compute"],["18 Dec","Emotion computes: amygdala sub-nuclei, insula, hypothalamus"],["18 Dec","Memory computes: hippocampus, sense of place, cortical store"],["18 Dec","All blocks set up as a framework, map with two hemispheres"],["18 Dec","Brain network at textbook level: 403 brain parts as models"],["17 Dec","Emotion generation from amygdala to frontal lobe"],["15 Dec","Rebuild modelled on the brain, hearing connected"],["14 Dec","Essay published"],["5 Dec","Project page on GitHub"]];
  document.getElementById("lobes").innerHTML=L.map(([n,l,r])=>`<div><span class="le">${l}</span><span class="lo">${n}</span><span class="ri">${r}</span></div>`).join("");
  document.getElementById("bridges").innerHTML=B.map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join("");
  document.getElementById("hist").innerHTML=h.map(([d,t])=>`<li><b>${d}</b><span>${t}</span></li>`).join("");

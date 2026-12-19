@@ -221,6 +221,7 @@ details.zl summary span{font-size:13px;color:var(--mut);font-weight:400}
 details.zl .fn{margin:0 0 12px}
 .fn li em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--mut);line-height:1.5}
 .fn li span{color:var(--txt)}
+nav .sprache{display:flex;gap:4px;padding:3px;border:1px solid rgba(95,227,255,.35);border-radius:999px;background:rgba(95,227,255,.06);flex:none}nav .sprache a{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.04em}nav .sprache a svg{border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}nav .sprache a[aria-current]{background:linear-gradient(90deg,rgba(95,227,255,.22),rgba(180,140,255,.22));color:var(--ink)}nav .sprache a:hover{color:var(--ink)}@media(max-width:860px){nav .sprache{margin-left:auto}nav .links{order:3}}
 </style>
 </head>
 <body>
@@ -228,8 +229,9 @@ details.zl .fn{margin:0 0 12px}
 <nav><div class="in">
  <a href="#top" aria-label="Anima Startseite"><img class="wm" src="wortmarke.webp" alt="ANIMA" width="203" height="50"></a>
  <div class="links">
-  <a href="#netz">Architektur</a><a href="#was">Was Anima ist</a><a href="#haelften">Zwei Hälften</a><a href="#ablaeufe">Abläufe</a><a href="#stand">Stand</a><a href="#idee">Grundgedanken</a><a href="#projekte">Projekte</a><a href="#essay">Essay</a><a href="#fahrplan">Fahrplan</a><a href="#quellen">Quellen</a><a href="index.html" lang="en" hreflang="en">English</a>
+  <a href="#netz">Architektur</a><a href="#was">Was Anima ist</a><a href="#haelften">Zwei Hälften</a><a href="#ablaeufe">Abläufe</a><a href="#stand">Stand</a><a href="#idee">Grundgedanken</a><a href="#projekte">Projekte</a><a href="#essay">Essay</a><a href="#fahrplan">Fahrplan</a><a href="#quellen">Quellen</a>
  </div>
+ <div class="sprache" role="group" aria-label="Sprache"><a href="de.html" lang="de" hreflang="de" aria-current="page"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><rect width="24" height="16" fill="#000"/><rect y="5.33" width="24" height="5.34" fill="#dd0000"/><rect y="10.67" width="24" height="5.33" fill="#ffce00"/></svg>DE</a><a href="index.html" lang="en" hreflang="en"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><defs><clipPath id="fl-uk"><polygon points="0,0 15,0 9,16 0,16"/></clipPath><clipPath id="fl-us"><polygon points="15,0 24,0 24,16 9,16"/></clipPath></defs><g clip-path="url(#fl-uk)"><rect width="24" height="16" fill="#012169"/><path d="M0,0 24,16 M24,0 0,16" stroke="#fff" stroke-width="3.2"/><path d="M0,0 24,16 M24,0 0,16" stroke="#c8102e" stroke-width="1.2"/><path d="M12,0v16M0,8h24" stroke="#fff" stroke-width="5"/><path d="M12,0v16M0,8h24" stroke="#c8102e" stroke-width="3"/></g><g clip-path="url(#fl-us)"><rect width="24" height="16" fill="#fff"/><rect y="0.00" width="24" height="1.23" fill="#b22234"/><rect y="2.29" width="24" height="1.23" fill="#b22234"/><rect y="4.57" width="24" height="1.23" fill="#b22234"/><rect y="6.86" width="24" height="1.23" fill="#b22234"/><rect y="9.14" width="24" height="1.23" fill="#b22234"/><rect y="11.43" width="24" height="1.23" fill="#b22234"/><rect y="13.71" width="24" height="1.23" fill="#b22234"/><rect x="12" width="12" height="8.6" fill="#3c3b6e"/></g><line x1="15" y1="0" x2="9" y2="16" stroke="rgba(0,0,0,.35)" stroke-width=".6"/></svg>EN</a></div>
 </div></nav>
 
 <header class="hero band" id="top"><div class="in">
@@ -262,11 +264,11 @@ details.zl .fn{margin:0 0 12px}
     <p class="small mut" style="grid-column:1/-1;margin:0">Gezählt wird wie in der Karte: Teile, die es im Gehirn links und rechts gibt, zählen je Hälfte einzeln. Nach Hirnteilen als Vorbild gezählt sind es <span data-n="nv">401</span>.</p>
    </div>
    </div>
-   <div><p class="small mut" style="margin-bottom:12px">Gebaute Bausteine je Gehirnzone</p>
+   <div><p class="small mut" style="margin-bottom:12px">Bausteine je Gehirnzone, die schon rechnen</p>
    <ul class="zones" id="zones"></ul>
    <div class="legend"><span style="--c:var(--cy)">rechnet schon</span><span style="--c:var(--or)">angelegt</span><span style="--c:#ffe066">behelfsmäßig</span></div>
    <p class="small" style="margin:0 0 18px"><a href="#quellen">Gestützt auf 818 Studien und Fachbücher</a></p></div>
-   <div><p class="small mut" style="margin:14px 0 18px">Zuletzt aktualisiert: 18. Dezember 2026</p>
+   <div><p class="small mut" style="margin:14px 0 18px">Zuletzt aktualisiert: 19. Dezember 2026</p>
    <p class="small mut" style="margin-bottom:10px">Verlauf</p>
    <ol class="hist" id="hist"></ol>
   </div>
@@ -293,7 +295,7 @@ details.zl .fn{margin:0 0 12px}
  </div>
 
  <h3 style="margin-top:48px">Der Weg eines gesprochenen Satzes</h3>
- <p class="mut">Vereinfacht, in der Reihenfolge, in der die Bausteine arbeiten. Cyan: linke Hälfte, Violett: rechte Hälfte.</p>
+ <p class="mut">Vereinfacht, in der Reihenfolge, in der die Bausteine arbeiten. Cyan: linke Hälfte, Violett: rechte Hälfte. In der Karte oben lassen sich fünf Wege als Film abspielen: Hören, Sehen, Denken, Gefühl und Erinnern, Schritt für Schritt und mit echten Werten aus Testläufen.</p>
  <ol class="path">
   <li><b>Hören</b><span>Bei Sprachaufnahmen läuft der Ton über ein Rechenmodell von Außenohr, Innenohr und Hörbahn bis zur Hörrinde. Beim fortlaufenden Hören nutzt Anima bisher eine kürzere Fassung davon.</span><em>Vorbild: Hörschnecke, Hörkerne im Hirnstamm</em></li>
   <li><b>Erster Schreck</b><span>Ein Knall oder eine laute Stimme erreicht über einen schnellen Nebenweg sofort die Gefühlsbewertung, noch vor jedem Wort.</span><em>Vorbild: Thalamus, Mandelkern</em></li>
@@ -348,10 +350,10 @@ details.zl .fn{margin:0 0 12px}
  <div class="eyebrow">04 / Abläufe</div><h2>Wie die Teile zusammenarbeiten</h2>
  <p class="intro">Ein Baustein allein tut wenig. Entscheidend ist, in welcher Reihenfolge und über welche Wege sie zusammenwirken. Fünf Abläufe, wie sie im Gehirn beschrieben sind und bei Anima nachgebaut werden.</p>
  <div class="flows">
-  <div class="flow"><h3>Wie ein Gefühl entsteht</h3><ol><li>Mandelkern</li><li>Hypothalamus</li><li>Hormone</li><li>Inselrinde</li><li>Stirnhirn</li></ol><p>Der Mandelkern bewertet in unter 0,2 Sekunden, der Hypothalamus stellt den Körperzustand ein und löst Hormone aus, die Inselrinde macht daraus das erlebte Gefühl. Etwas später ordnet das Stirnhirn ein und dämpft. Gefühle sollen als Richtung direkt im Denken wirken, nicht als Regel im Text. Bisher rechnen diese Teile im Hintergrund mit und wirken noch nicht auf Animas Antworten.</p></div>
+  <div class="flow"><h3>Wie ein Gefühl entsteht</h3><ol><li>Mandelkern</li><li>Hypothalamus</li><li>Hormone</li><li>Inselrinde</li><li>Stirnhirn</li></ol><p>Der Mandelkern bewertet in unter 0,2 Sekunden, der Hypothalamus stellt den Körperzustand ein und löst Hormone aus, die Inselrinde macht daraus das erlebte Gefühl. Etwas später ordnet das Stirnhirn ein und dämpft. Im Nachbau rechnen die Teilkerne des Mandelkerns, der Hypothalamus und die Inselrinde schon. Gefühle sollen als Richtung direkt im Denken wirken, nicht als Regel im Text. Bisher rechnen diese Teile im Hintergrund mit und wirken noch nicht auf Animas Antworten.</p></div>
   <div class="flow"><h3>Erst der Schreck, dann das Verstehen</h3><ol><li>Knall</li><li>Thalamus</li><li>Mandelkern</li></ol><p>Ein lautes Geräusch erreicht die Gefühlsbewertung über einen schnellen Nebenweg. Was ein Satz bedeutet, kommt erst nach 300 bis 400 Millisekunden über das Sprachverstehen. Über diesen schnellen Weg bekommt der Mandelkern keine Wörter, nur Klang.</p></div>
   <div class="flow"><h3>Denken als Schleife</h3><ol><li>Stirnhirn</li><li>Auswahl</li><li>Freigabe</li><li>Thalamus</li><li>Stirnhirn</li></ol><p>Das Stirnhirn schlägt vor, eine Auswahl entscheidet, was nach vorn darf, und bremst den Rest. Was sich gelohnt hat, wird über das Belohnungssignal verstärkt. Keine Einbahnstraße.</p></div>
-  <div class="flow"><h3>Schlafen und Festigen</h3><ol><li>Tiefschlaf</li><li>Hippocampus</li><li>Traumschlaf</li></ol><p>Im Tiefschlaf spielt das Gedächtnis den Tag noch einmal ab und festigt ihn, auch neue Wörter. Im Traumschlaf wird neu gemischt und die Schärfe von Gefühlen gemildert.</p></div>
+  <div class="flow"><h3>Schlafen und Festigen</h3><ol><li>Tiefschlaf</li><li>Hippocampus</li><li>Traumschlaf</li></ol><p>Im Tiefschlaf spielt das Gedächtnis den Tag noch einmal ab und festigt ihn, auch neue Wörter. Im Traumschlaf wird neu gemischt und die Schärfe von Gefühlen gemildert. Im Nachbau festigt der Hippocampus im Tiefschlaf schon von selbst, noch vereinfacht: Die schnellen Wellenstöße des Schlafs fehlen.</p></div>
   <div class="flow"><h3>Redewechsel</h3><ol><li>Zuhören</li><li>Planen</li><li>Satzende</li><li>Antwort</li></ol><p>Menschen antworten nach etwa 200 Millisekunden, weil sie schon beim Zuhören planen. Satzmelodie und Satzende sagen voraus, wann der andere fertig ist.</p></div>
  </div>
 </div></section>
@@ -359,11 +361,11 @@ details.zl .fn{margin:0 0 12px}
 <section class="band alt" id="stand"><div class="in">
  <div class="eyebrow">05 / Entwicklungsstand</div><h2>Was es gibt und was noch Forschung ist</h2>
  <div class="cols">
-  <div><h3><i class="tag t1">Rechnen schon: <span data-n="ng">313</span></i></h3><p class="mut">Sprachzentrum, Gedankenpaket, Arbeitsgedächtnis, Planer, Gedächtnis für Erlebnisse und Fakten, der Hörweg vom Außenohr bis zur Hörrinde mit Lautmustern links und Klangmustern rechts, Erkennen von Tonfall und Sprecher, Gefühlsentstehung vom Mandelkern bis zum Stirnhirn, Auswahlschleife mit Belohnung, Schlafdruck und Nachtschule.</p></div>
-  <div><h3><i class="tag t4">Angelegt: <span data-n="na">258</span></i></h3><p class="mut">Alle übrigen Bausteine stehen als Gerüst: Sie haben ihren Platz und ihre Leitungen, liefern aber nur einen Ruhewert. Dazu gehören Gesichter und Mimik, Sehen, Träumen und Sprechmelodie.</p></div>
-  <div><h3>Woran gerade gearbeitet wird</h3><p class="mut">Die angelegten Bausteine Zone für Zone mit Rechenschritten füllen, Wörter erkennen mit dem Nachbau der Hörrinde, die <span data-n="lb">42</span> behelfsmäßigen Leitungen durch Wege wie im Gehirn ersetzen.</p></div>
+  <div><h3><i class="tag t1">Rechnen schon: <span data-n="ng">313</span></i></h3><p class="mut">Sprachzentrum, Gedankenpaket, Arbeitsgedächtnis, Planer, Gedächtnis für Erlebnisse und Fakten, der Hörweg vom Außenohr bis zur Hörrinde mit Lautmustern links und Klangmustern rechts, Erkennen von Tonfall und Sprecher, Gefühlsentstehung mit den Teilkernen des Mandelkerns, Inselrinde und Hypothalamus, Auswahlschleife mit Belohnung, Wachsein und Schlaf mit innerer Uhr, Körpermeldungen, Botenstoffe und Hirnrhythmen, Hippocampus mit Festigen im Schlaf.</p></div>
+  <div><h3><i class="tag t4">Angelegt: <span data-n="na">258</span></i></h3><p class="mut">Alle übrigen Bausteine stehen als Gerüst: Sie haben ihren Platz und ihre Leitungen, liefern aber nur einen Ruhewert. Dazu gehören Sprachverstehen und Sprechen im Nachbau, Gesichter und Mimik, Sehen und der größte Teil des Kleinhirns.</p></div>
+  <div><h3>Woran gerade gearbeitet wird</h3><p class="mut">Als Nächstes die Sprache im Nachbau: Laute, Wörter, Satzbau und Bedeutung. Dazu Wörter erkennen mit dem Nachbau der Hörrinde, die <span data-n="lb">42</span> behelfsmäßigen Leitungen durch Wege wie im Gehirn ersetzen.</p></div>
  </div>
- <p class="small mut" style="margin-top:22px">Alle Angaben beschreiben, was der Code tut. Jeder Baustein durchläuft drei Stufen. Angelegt: Platz und Leitungen sind da, er liefert nur einen Ruhewert. Rechnet schon: sein eigener Rechenschritt läuft und wird getestet, ist aber noch nicht mit allen Teilen verbunden, mit denen er im Gehirn zusammenarbeitet. Fertig: alle seine Verbindungen liegen wie im Gehirn. Fertig in diesem Sinn ist noch kein Hirnteil. Die Gefühlsteile rechnen bisher im Hintergrund mit. Alle Zahlen auf dieser Seite kommen aus derselben Datei, aus der die Karte entsteht.</p>
+ <p class="small mut" style="margin-top:22px">Alle Angaben beschreiben, was der Code tut. Jeder Baustein durchläuft drei Stufen. Angelegt: Platz und Leitungen sind da, er liefert nur einen Ruhewert. Rechnet schon: sein eigener Rechenschritt läuft und wird getestet, ist aber noch nicht mit allen Teilen verbunden, mit denen er im Gehirn zusammenarbeitet. Fertig: alle seine Verbindungen liegen wie im Gehirn. Fertig in diesem Sinn ist noch kein Hirnteil. Die Gefühlsteile rechnen bisher im Hintergrund mit und wirken noch nicht auf Animas Antworten. Alle Zahlen auf dieser Seite kommen aus derselben Datei, aus der die Karte entsteht.</p>
 </div></section>
 
 <section class="band" id="idee"><div class="in">
@@ -400,7 +402,7 @@ details.zl .fn{margin:0 0 12px}
  <p class="mut">Alles wird so gehirntreu wie möglich nachgebaut. Jeder Baustein wird von Anfang an für das Zusammenspiel gebaut, dann werden die Verbindungen gelegt.</p>
  <ol class="steps">
   <li class="done"><b>Gerüst</b><span>Alle <span data-n="nb">571</span> Bausteine und ihre Leitungen nach Gehirn-Vorbild angelegt. Erledigt.</span></li>
-  <li class="now"><b>Zone für Zone</b><span>Die angelegten Bausteine bekommen ihre Rechenschritte, begonnen mit Hören, Gefühlen und Stirnlappen. Läuft gerade.</span></li>
+  <li class="now"><b>Zone für Zone</b><span>Die angelegten Bausteine bekommen ihre Rechenschritte, Rechenschritte stehen schon für Hören, Denken, Gedächtnis, Gefühl, Wachsein, Körper und Botenstoffe. Als Nächstes Sprache. Läuft gerade.</span></li>
   <li><b>Verbinden</b><span>Die <span data-n="nl">3.255</span> Verbindungen der Karte so legen wie im Gehirn und behelfsmäßige ersetzen.</span></li>
   <li><b>Lernen</b><span>Erst wenn alle Teile stehen, lernt das ganze Gehirn zusammen.</span></li>
   <li><b>Sehen</b><span>Kamera als Auge, später räumliches Sehen.</span></li>
@@ -434,11 +436,11 @@ details.zl .fn{margin:0 0 12px}
 <script>
 {
  const z=[["Limbisches System", 66, 66], ["Zwischenhirn", 45, 59], ["Stirnlappen", 41, 73], ["Inselrinde", 33, 35], ["Basalganglien, Belohnung, basales Vorderhirn", 24, 32], ["Hirnstamm", 23, 48], ["Großhirnweite Netze", 22, 30], ["Schläfenlappen", 18, 44], ["Sinne und Ausgänge", 15, 57], ["Scheitellappen", 10, 53], ["Technik (kein Hirnteil)", 7, 7], ["Balken", 5, 12], ["Kleinhirn", 3, 27], ["Sprachmodell (einzige Ausnahme)", 1, 1], ["Hinterhauptslappen", 0, 27]];
- const h=[["18.12.","Alle Bausteine als Gerüst angelegt, Karte mit zwei Hälften"],["18.12.","Gehirnnetz auf Lehrbuchniveau: 403 Hirnteile als Vorbild"],["17.12.","Gefühlsentstehung vom Mandelkern bis zum Stirnhirn"],["15.12.","Neuaufbau nach Gehirn-Vorbild, Hören angeschlossen"],["14.12.","Essay veröffentlicht"],["05.12.","Projektseite auf GitHub"]];
+ const h=[["19.12.","Signalweg-Film: fünf Wege Schritt für Schritt durch die Karte, mit echten Werten aus Testläufen"],["19.12.","Mandelkern und Sprechweg wie beim Menschen in ihre Teilkerne aufgelöst"],["19.12.","Wachsein, Schlaf, Körpermeldungen und Botenstoffe rechnen"],["18.12.","Gefühl rechnet: Mandelkern-Teilkerne, Inselrinde, Hypothalamus"],["18.12.","Gedächtnis rechnet: Hippocampus, Ortssinn, Rindenspeicher"],["18.12.","Alle Bausteine als Gerüst angelegt, Karte mit zwei Hälften"],["18.12.","Gehirnnetz auf Lehrbuchniveau: 403 Hirnteile als Vorbild"],["17.12.","Gefühlsentstehung vom Mandelkern bis zum Stirnhirn"],["15.12.","Neuaufbau nach Gehirn-Vorbild, Hören angeschlossen"],["14.12.","Essay veröffentlicht"],["05.12.","Projektseite auf GitHub"]];
 
  const L=[["Schläfenlappen","Laute, Wörter, Satzbau, Bedeutung, Begriffe und Namen, Schrift","Tonfall, Stimmen, Melodie, Mimik und Bewegung, Gesichter, Personen"],["Stirnlappen","Sprache planen und Sprechlaute vorbereiten","Sprechmelodie, Anhalten und Bremsen, Benennen"],["Scheitellappen","Laute kurz festhalten, Bedeutung verknüpfen, Zahlen, Gegenüber deuten","Raum und Aufmerksamkeit, Gedanken anderer, Umorientieren"],["Hinterhauptslappen","Dinge und Schrift erkennen","Gesichter und Körper erkennen"],["Inselrinde","Körpergefühl, Sprechen mit abstimmen","Das Gefühl des Moments"]];
  document.getElementById("lobes").innerHTML=L.map(([n,l,r])=>`<div><span class="le">${l}</span><span class="lo">${n}</span><span class="ri">${r}</span></div>`).join("");
- const B=[["Balkenknie und Schnabel","Stirn mit Stirn: Absicht, Pläne, Wert und Gefühlsregelung, damit beide Hälften als ein Kopf wählen."],["Balkenstamm","Sprechen, Bewegung und Körper: linke Sprechplanung trifft rechte Melodie, damit Worte und Betonung zusammenpassen."],["Balkenenge und Wulst","Hören und Sehen: Tonfall von rechts zur Sprache links, beide Hälften des Gesichtsfelds zu einem Bild. Gebaut ist bisher der Teil fürs Hören."],["Vordere Querbahn","Schläfe und Mandelkern: Wissen über Dinge und Personen, und ein Schreck erreicht beide Seiten."],["Tiefe Querbahnen","Gedächtnis, Blick und Enttäuschung: das Wiederabspielen im Schlaf läuft auf beiden Seiten gleichzeitig."]];
+ const B=[["Balkenknie und Schnabel","Stirn mit Stirn: Absicht, Pläne, Wert und Gefühlsregelung, damit beide Hälften als ein Kopf wählen."],["Balkenstamm","Sprechen, Bewegung und Körper: linke Sprechplanung trifft rechte Melodie, damit Worte und Betonung zusammenpassen."],["Balkenenge und Wulst","Hören und Sehen: Tonfall von rechts zur Sprache links, beide Hälften des Gesichtsfelds zu einem Bild. Schon gerechnet wird bisher der Teil fürs Hören."],["Vordere Querbahn","Schläfe und Mandelkern: Wissen über Dinge und Personen, und ein Schreck erreicht beide Seiten."],["Tiefe Querbahnen","Gedächtnis, Blick und Enttäuschung: das Wiederabspielen im Schlaf läuft auf beiden Seiten gleichzeitig."]];
  document.getElementById("bridges").innerHTML=B.map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join("");
  document.getElementById("hist").innerHTML=h.map(([d,t])=>`<li><b>${d}</b><span>${t}</span></li>`).join("");
  document.getElementById("zones").innerHTML=z.map(([n,g,t])=>`<li><span>${n}</span><span class="bar"><i style="width:${g/t*100}%"></i></span><b>${g}/${t}</b></li>`).join("");
