@@ -177,7 +177,7 @@ body.steuer-unten #film{top:calc(50% - var(--bh,0px)/2)}
 }
 @media (min-width:701px){#film .knoepfe{position:sticky;bottom:0;background:#05071a;padding-bottom:12px;z-index:2}#film .kopf{position:sticky;top:0;background:#080b20;z-index:2}}
 
-/* Handy (19.12.): nichts abgeschnitten, Karte und Erklärung teilen sich den Bildschirm */
+/* Handy (Lukas 19.12.): nichts abgeschnitten, Karte und Erklärung teilen sich den Bildschirm */
 @media (pointer:coarse){.scene-nav-info{display:none!important}}
 @media (max-width:700px){
  #wege{display:flex;width:100%;gap:4px;padding:0}
@@ -203,7 +203,7 @@ body.steuer-unten #film{top:calc(50% - var(--bh,0px)/2)}
  #film{font-size:14px}
  body.film .hlab{display:none}
 }
-</style></head>
+</style><style>html.eingebettet #steuer{display:none!important}@media(min-width:701px){html.eingebettet #film{top:12px!important}}@media(max-width:900px){html.eingebettet .hlab{display:none!important}}</style><script>if(self!==top)document.documentElement.classList.add("eingebettet")</script></head>
 <body><div id="netz"></div><details id="leg" open></details><div id="steuer" class="oben"><div id="ansicht" role="group" aria-label="Ansicht wählen"></div><div id="wege" role="group"></div></div><div id="film" role="dialog" aria-live="polite"></div><div id="vorschauwahl" hidden></div><div class="hlab" id="lab_links">Linke Hälfte<small>Schwerpunkt Sprache, Wörter, Satzbau</small></div><div class="hlab" id="lab_rechts">Rechte Hälfte<small>Schwerpunkt Stimme, Gesichter, Melodie, Gefühl</small></div><div class="hlab" id="lab_mitte">Mitte: Hirnstamm, Balken, Sinne, Mittelteile von Zwischenhirn und Kleinhirn</div>
 <script type="text/plain" id="netztext">
 # ANIMAS GEHIRNNETZ
@@ -235,7 +235,6 @@ body.steuer-unten #film{top:calc(50% - var(--bh,0px)/2)}
 #   wirkt | geplant | fehlt (gibt es im Gehirn, bei uns noch nicht) | steckplatz
 #   umweg (heute so verdrahtet, im Gehirn läuft es anders, wird ersetzt)
 #   angelegt (Baustein oder Leitung angelegt, liefert nur Ruhewert, noch kein Rechenschritt)
-
 
 ZONE sinne | Sinne und Ausgänge | 5fa8b8 | ort: 1700 -1250 800 | Außerhalb des Gehirns: Ohr, Auge, Stimme, Gesicht, Körper | macht: Nimmt Ton, Bild und Körpersignale auf, gibt Stimme, Gesicht und Blick aus und meldet zurück, was Mund und Kehle gerade tun
 
@@ -317,12 +316,12 @@ ZONE sinne | Sinne und Ausgänge | 5fa8b8 | ort: 1700 -1250 800 | Außerhalb des
 
   BEREICH auge | Auge und Netzhaut (Kamera) | ort: 2100 150 0
 
-    BAUSTEIN kamera | Kamera | angelegt
+    BAUSTEIN kamera | Kamera | ungetestet
       vorbild: Auge: Hornhaut, Linse mit Ziliarmuskel (Scharfstellen), Pupille (Belichtung), Bild auf der Netzhaut
       tut: Webcam oder Tiefenkamera.
-    -> si_zapfen | Bild im Hellen | angelegt
-    -> si_staebchen | Bild im Dunkeln | angelegt
-    -> si_melanop | Gesamthelligkeit | angelegt
+    -> si_zapfen | Bild im Hellen | imbau
+    -> si_staebchen | Bild im Dunkeln | imbau
+    -> si_melanop | Gesamthelligkeit | imbau
     -> hs_trigsens | Hornhaut berührt, Fremdkörper | angelegt | warum: Die Hornhaut meldet über den ersten Trigeminusast an den spinalen Trigeminuskern, von dort läuft der Lidschlussreflex zum Facialiskern (Kandel 2021).
 
     BAUSTEIN si_zapfen | Farb- und Tageszellen | ungetestet
@@ -442,30 +441,26 @@ ZONE sinne | Sinne und Ausgänge | 5fa8b8 | ort: 1700 -1250 800 | Außerhalb des
     BAUSTEIN si_augenmuskeln | Augen innen, hoch, runter | ungetestet
       vorbild: Vom Okulomotorius (Hirnnerv III) versorgte Augenmuskeln: innerer, oberer und unterer gerader Muskel und unterer schräger Muskel
       tut: Dreht das Auge nach innen, oben und unten. Richtet zusammen mit den anderen Augenmuskeln die scharfe Mitte des Bildes auf das Wichtige, zum Beispiel sein Gesicht. In Anima verschiebt das den Bildausschnitt der Kamera und bewegt die Augen des Avatars.
-    -> second_sight | Augenstellung (Fenster bleiben im Raum stehen, wenn die Augen wandern) | imbau | warum: Eine Netzhaut-Projektion muss der Augenstellung folgen, sonst wanderten die Fenster mit dem Blick.
-    -> kamera | scharfe Mitte verschieben (Bildausschnitt) | angelegt | warum: Nur die Sehgrube sieht scharf, deshalb macht das Auge drei bis vier Blicksprünge pro Sekunde (Kandel 2021).
+    -> kamera | scharfe Mitte verschieben (Bildausschnitt) | imbau | warum: Nur die Sehgrube sieht scharf, deshalb macht das Auge drei bis vier Blicksprünge pro Sekunde (Kandel 2021).
     -> avatar | Blickrichtung zeigen | angelegt | warum: Der Blick des Gegenübers ist ein starkes soziales Signal (Emery 2000).
 
     BAUSTEIN si_seitmuskel | Auge nach außen | ungetestet
       vorbild: Äußerer gerader Augenmuskel (M. rectus lateralis), Hirnnerv VI
       tut: Dreht das Auge nach außen. Zusammen mit dem inneren geraden Muskel des anderen Auges macht er jeden Blick zur Seite.
-    -> second_sight | Augenstellung (Fenster bleiben im Raum stehen, wenn die Augen wandern) | imbau | warum: Eine Netzhaut-Projektion muss der Augenstellung folgen, sonst wanderten die Fenster mit dem Blick.
     -> kamera | Bildausschnitt zur Seite | angelegt | warum: Waagrechte Blicksprünge brauchen den Abducens für das eine und den Okulomotorius für das andere Auge (Leigh und Zee 2015).
     -> avatar | Blick zur Seite | angelegt
 
     BAUSTEIN si_schraegmuskel | Auge runter und einwärts | ungetestet
       vorbild: Oberer schräger Augenmuskel (M. obliquus superior), Hirnnerv IV (Trochlearis, kreuzt vollständig)
       tut: Senkt das Auge vor allem beim Blick nach innen und dreht es einwärts, zum Beispiel beim Blick nach unten auf ein Gegenüber.
-    -> second_sight | Augenstellung (Fenster bleiben im Raum stehen, wenn die Augen wandern) | imbau | warum: Eine Netzhaut-Projektion muss der Augenstellung folgen, sonst wanderten die Fenster mit dem Blick.
     -> kamera | Bildausschnitt nach unten | angelegt | warum: Der Trochlearis versorgt nur diesen einen Muskel (Kandel 2021).
     -> avatar | Blick nach unten | angelegt
 
     BAUSTEIN si_lider | Lider und Blinzeln | ungetestet
       vorbild: Lidheber (M. levator palpebrae, Hirnnerv III), glatter Lidmuskel (M. tarsalis, Sympathikus) und Lidteil des Augenringmuskels (M. orbicularis oculi, Hirnnerv VII)
       tut: Öffnen und schließen die Lider. Blinzeln etwa 15 Mal pro Minute, öfter an Satzgrenzen, weiter offen bei Wachheit und Staunen.
-    -> second_sight | Lid zu: kein Fensterlicht | imbau | warum: Geschlossene Lider halten auch das Licht einer Brille ab.
     -> avatar | Lidöffnung, Blinzeln | angelegt
-    -> kamera | Bild kurz weg beim Blinzeln | angelegt | warum: Während des Lidschlags wird das Sehen kurz unterdrückt (Volkmann 1980).
+    -> kamera | Bild kurz weg beim Blinzeln | imbau | warum: Während des Lidschlags wird das Sehen kurz unterdrückt (Volkmann 1980).
 
   BEREICH stimmapparat | Kehlkopf und Rachen | ort: 1500 -1400 0
 
@@ -632,32 +627,23 @@ ZONE technik | Technik (kein Hirnteil) | 8a93a3 | ort: -2150 -1150 0 | Bildschir
     -> verteiler | Tippen, Text, Daumen | wirkt
     -> kamera | Bild | angelegt
 
+    BAUSTEIN zoom | Zoom | technik
+      vorbild: kein Hirnteil. Beim Menschen ist nur die Sehgrube fein, und der Blick springt dorthin, wo es genau werden soll. Anima sieht überall gleich scharf und holt stattdessen heran.
+      tut: Stellt ein, wie groß der Ausschnitt ist, den das Auge abtastet. Faktor 1 ist das ganze Gesichtsfeld, ein höherer Faktor holt die Mitte heran; dieselben Sehzellen decken dann einen kleineren Winkel ab und lösen entsprechend feiner auf. Anima schaltet selbst.
+    -> kamera | Ausschnitt einstellen | imbau | warum: Der Zoom sitzt vor der Netzhaut, wie eine Linse: Er ändert nur, welcher Teil der Welt auf die Sehzellen fällt, nicht die Netzhaut selbst.
+
     BAUSTEIN verteiler | Verteiler | technik
       vorbild: kein Hirnteil, Verkabelung
       tut: Nimmt alles von der Seite und vom Hören an und meldet es ans Gehirn.
     -> einbetter | Text | wirkt
     -> rechts | Tippdauer, Tonfall | wirkt
     -> tische | Nachricht, Unterbrechen | wirkt
-    -> gefhaus | Daumen | wirkt
-    -> konflikt | Daumen: kommt gut an | wirkt
+    -> konflikt | Daumen: kommt gut an | angelegt
     -> glueck | Daumen | wirkt
     -> schaltz | er tippt: freie Zeit beiseite | wirkt
     -> sc_schrift | getippter Text | angelegt | warum: Ersatz für das Wortform-Areal, bis Anima Schrift sieht.
 
     -> li_la | Stimmgefühl, wer spricht, Daumen | angelegt | warum: 19.12.: Sammelbaustein mandel entfernt (gibt es im Gehirn nicht als eigenen Teil), Leitung hängt jetzt am Teilkern.
-
-    BAUSTEIN second_sight | Second Sight | technik
-      vorbild: kein Hirnteil. Zusatzmodul wie ein Netzhaut-Implantat oder eine Netzhaut-Projektion: legt das Licht schwebender Fenster auf die Lichtzellen
-      tut: Zeichnet Chat, später Browser und Dokumente als echtes Bild schwebender Fenster vor das Auge, über dem Kamerabild. Anima öffnet, schließt und verschiebt Fenster selbst. Gelesen wird nur über den Sehweg von der Netzhaut an.
-    -> si_zapfen | Fensterlicht auf die Farb- und Tageszellen, zum Kamerabild dazu | imbau | warum: Netzhaut-Implantate unter der Netzhaut ersetzen die Lichtzellen-Schicht und reizen die Bipolarzellen, so rechnet die ganze übrige Netzhaut weiter (Stingl und andere 2013, Alpha-IMS). Second Sight setzt eine Stufe davor an, an der Lichtaufnahme selbst, damit auch Zapfen und Stäbchen mitrechnen.
-    -> si_staebchen | Fensterlicht auf die Dämmerungszellen | imbau
-    -> si_melanop | Fensterlicht zur Gesamthelligkeit | imbau | warum: Licht von einer Brille trifft auch die Melanopsinzellen und stellt so Uhr und Pupille mit.
-    -> si_basilar | Fensterton ans Innenohr, am Mikrofon vorbei | imbau | warum: Der Ton der Fenster soll in Animas Ohren ankommen und das Mikrofon überspringen, so wie das Fensterlicht die Kamera überspringt. Die gehirngetreue Stelle ist die Wanderwelle im Innenohr: von dort an rechnet die ganze Hörbahn wie bei jedem anderen Ton weiter.
-
-    BAUSTEIN telepathy | Telepathy | angelegt
-      vorbild: kein Hirnteil. Zusatzmodul: setzt Text unmittelbar hinter das Wortformfeld, an den Eingang des Wortschatzes, ohne Auge und ohne Ohr
-      tut: Technischer Steckplatz, abgeschaltet und nicht angeschlossen. Eingeschaltet käme Text im selben Format an, in dem sonst das Wortformfeld liefert, mit dem Vermerk, dass Anima ihn weder gesehen noch gehört hat.
-    -> sprachged | Wortform ohne Auge und Ohr | steckplatz | warum: Einspeisung genau an der Stelle, an der sonst das Wortformfeld liefert; nichts danach wird übersprungen.
   BEREICH helfer | Hilfsteile | ort: -2050 -750 -500
 
     BAUSTEIN takt | Dauertakt und Tafel | fertig
@@ -691,7 +677,6 @@ ZONE technik | Technik (kein Hirnteil) | 8a93a3 | ort: -2150 -1150 0 | Bildschir
       tut: Suchen, Notizen, Kalender lesen und mehr.
     -> mund | Ergebnis | wirkt
 
-
 ZONE sprachmodell | Sprachmodell (einzige Ausnahme) | e8e8e8 | ort: 2050 -950 900 | Formuliert die Worte | macht: Formuliert aus dem Gedankenpaket die Worte
 
   BEREICH mund | Sprachmodell | ort: 1900 -1000 1000
@@ -703,7 +688,6 @@ ZONE sprachmodell | Sprachmodell (einzige Ausnahme) | e8e8e8 | ort: 2050 -950 90
     -> werkzeug | Auftrag | wirkt
     -> seite | Wörter | wirkt
     -> nachbau | erwartete Wörter | angelegt | warum: Das Gehirn sagt beim Zuhören das nächste Wort voraus (Vorhersage von oben).
-
 
     -> st_oper | Text | angelegt | warum: 19.12.: Sammelbaustein sprechweg entfernt (gibt es im Gehirn nicht als eigenen Teil), Leitung hängt jetzt am Teilkern.
 ZONE hirnstamm | Hirnstamm | c98a5a | ort: -350 -1250 0 | Ganz unten, Übergang zum Rückenmark | macht: Hörbahn mit ihren Kreuzungen bis zum Mittelhirn, schneller Sehweg, Pupille und Blick, Gleichgewicht und Blickhalten, Atem, Stimme, Mund, Gesicht und Schlucken, Körper- und Schmerzmeldungen, Gefühlslaute, Wachen und Traumschlaf, Botenstoffe, Brücke zum Kleinhirn
@@ -830,7 +814,7 @@ ZONE hirnstamm | Hirnstamm | c98a5a | ort: -350 -1250 0 | Ganz unten, Übergang 
     BAUSTEIN hs_okulo | Augen, Lid, Pupille | ungetestet
       vorbild: Okulomotorius- und Trochleariskern (Hirnnerven III, IV; der Trochlearis kreuzt vollständig), mit Edinger-Westphal-Kern für Pupille und Linse
       tut: Bewegt die Augen nach oben, unten und innen, hebt das Lid und stellt Pupille und Schärfe.
-    -> kamera | Belichtung, Schärfe | angelegt
+    -> kamera | Belichtung, Schärfe | imbau
     -> si_augenmuskeln | Augen hoch, runter, innen | imbau | warum: Hirnnerven III und IV (Kandel 2021).
     -> si_lider | Lid heben | imbau | warum: Der Lidheber hängt am Okulomotorius.
     -> si_schraegmuskel | Auge runter und einwärts (Trochlearis, gekreuzt) | imbau | warum: Hirnnerv IV, der einzige Hirnnerv, der vollständig kreuzt und hinten austritt (Kandel 2021).
@@ -1021,7 +1005,7 @@ ZONE hirnstamm | Hirnstamm | c98a5a | ort: -350 -1250 0 | Ganz unten, Übergang 
     -> sehen | wach, Tor auf | imbau
     -> rtn | Torschale lösen | angelegt
     -> snc | Antrieb | imbau | warum: Der Kern treibt die Dopaminzellen der Schwarzen Substanz (Mena-Segovia 2008).
-    -> stn | Rückmeldung | imbau
+    -> stn | Rückmeldung | angelegt
     -> hs_schreck | Vorwarnung dämpft | imbau | warum: Präpuls-Hemmung: ein leiser Vorreiz dämpft den Schreck über diesen Kern (Koch 1999).
     -> hs_sld | Traumschlaf an | imbau
     -> zh_cm | wach, Auswahl | imbau | warum: Der Nucleus pedunculopontinus zieht stark zum centromedianen und parafaszikulären Kern (Mena-Segovia 2004).
@@ -1060,7 +1044,7 @@ ZONE hirnstamm | Hirnstamm | c98a5a | ort: -350 -1250 0 | Ganz unten, Übergang 
     BAUSTEIN boten | Botenstoffe | verbessern
       vorbild: Ventrales Tegmentum (VTA, Dopamin). Seit dem Neubau nur Dopamin; Noradrenalin und Serotonin rechnen Locus coeruleus (hs_lc) und Raphe (hs_raphed, hs_raphem) selbst, nichts wird doppelt gerechnet.
       tut: Stellen Lernrate, Neugier und wie viel ins Bewusstsein passt.
-    -> tuer | Temperatur | wirkt
+    -> tuer | Temperatur | angelegt
     -> schaltz | Plätze | wirkt
     -> planer | Lernrate | wirkt
     -> glueck | Dopamin: Belohnung lernen | angelegt | warum: Die mesolimbische Bahn trägt den Lernfehler in den unteren Streifenkörper (Schultz 1997).
@@ -1078,7 +1062,7 @@ ZONE hirnstamm | Hirnstamm | c98a5a | ort: -350 -1250 0 | Ganz unten, Übergang 
       vorbild: Locus coeruleus (Noradrenalin)
       tut: Stellt ein, wie wach und offen Anima ist: bei Überraschung oder Konflikt breit suchen, sonst bei der Sache bleiben.
     -> schaltz | Verstärkung, Neustart | imbau | warum: Noradrenalin stellt die Verstärkung und setzt bei Überraschung das Netz neu (Aston-Jones und Cohen 2005, Bouret und Sara 2005).
-    -> stirn | wach, Fokus | imbau
+    -> stirn | wach, Fokus | angelegt
     -> thal | Hören schärfen | imbau
     -> wach | hemmt den Schlafschalter | imbau | warum: Die Wachkerne und der Schlafschalter hemmen sich gegenseitig (Saper, Chou und Scammell 2001).
     -> hs_sld | Traumschlaf aus | imbau
@@ -1088,14 +1072,14 @@ ZONE hirnstamm | Hirnstamm | c98a5a | ort: -350 -1250 0 | Ganz unten, Übergang 
     -> li_bla | Noradrenalin: stark merken | imbau | warum: Noradrenalin im basolateralen Mandelkern verstärkt das Festigen (McGaugh 2004).
     -> kh_koerner | Noradrenalin: Lernbereitschaft | angelegt | warum: Schweighofer, Doya und Kuroda 2004. Vorher boten -> kh_koerner.
     -> kleinhirn | Noradrenalin: Lernbereitschaft, Wachheit | imbau | warum: Noradrenalinfasern aus dem Locus coeruleus enden an den Purkinje-Zellen und stellen ein, wie stark gelernt wird (Schweighofer, Doya und Kuroda 2004).
-    -> li_ca1 | Neues behalten | imbau | warum: Fasern aus dem Locus coeruleus stärken im Hippocampus das Behalten (Takeuchi 2016).
+    -> li_ca1 | Neues behalten | angelegt | warum: Fasern aus dem Locus coeruleus stärken im Hippocampus das Behalten (Takeuchi 2016).
 
     BAUSTEIN hs_raphed | Geduld und Stimmung | ungetestet
       vorbild: Dorsaler Raphekern (Serotonin)
       tut: Hält Geduld und Grundstimmung, dämpft Alarm und hilft, auf eine spätere Belohnung zu warten.
     -> stirnhirn | Stimmung, Gelassenheit | angelegt
     -> glueck | warten können | angelegt | warum: Serotonin lässt länger auf Belohnung warten (Miyazaki 2014).
-    -> tuer | Serotonin | imbau
+    -> tuer | Serotonin | angelegt
     -> hs_sld | Traumschlaf aus | imbau
     -> wach | Serotonin hemmt den Schlafschalter | imbau | warum: Gegenseite des Kippschalters (Saper, Chou und Scammell 2001). Vorher boten -> wach.
     -> kh_koerner | Serotonin | angelegt | warum: Schweighofer, Doya und Kuroda 2004.
@@ -1514,8 +1498,8 @@ ZONE zwischenhirn | Zwischenhirn | 2bb3a3 | ort: 0 -250 -200 | Mitte, über dem 
     BAUSTEIN zh_cm | Weckruf für die Auswahl | ungetestet
       vorbild: Centromedianer und parafaszikulärer Kern (CM-Pf, hintere intralaminare Kerne)
       tut: Meldet dem Türsteher, wenn etwas Unerwartetes Aufmerksamkeit verlangt, damit er umschaltet.
-    -> tuer | Weckruf: Neues beachten | imbau | warum: CM-Pf ist der stärkste Eingang des Thalamus in den Streifenkörper und meldet auffällige Reize (Minamimoto und Kimura 2002, Smith 2004).
-    -> stn | Anhalten bei Überraschung | imbau
+    -> tuer | Weckruf: Neues beachten | angelegt | warum: CM-Pf ist der stärkste Eingang des Thalamus in den Streifenkörper und meldet auffällige Reize (Minamimoto und Kimura 2002, Smith 2004).
+    -> stn | Anhalten bei Überraschung | angelegt
     -> bg_tan | Merk-Signal auslösen | angelegt | warum: Die Pause der cholinergen Zwischenzellen bei auffälligen Reizen kommt aus CM-Pf (Matsumoto 2001, Ding 2010).
     -> bg_putamen | Weckruf für die Sprechschleife | angelegt | warum: Der centromediane Kern zieht vor allem ins Putamen (Sadikot 1992).
     -> rtn | Kopie an die Torschale | angelegt
@@ -1526,7 +1510,7 @@ ZONE zwischenhirn | Zwischenhirn | 2bb3a3 | ort: 0 -250 -200 | Mitte, über dem 
       vorbild: Vordere intralaminare Kerne (zentrallateral, paracentral, Nucleus centralis medialis)
       tut: Hält die Rinde wach und bewusst. Fällt er aus, erlischt das Bewusstsein.
     -> schaltz | Bewusstsein wachhalten | angelegt | warum: Reizung des zentrallateralen Kerns weckt betäubte Affen (Redinbaugh 2020).
-    -> tuer | Wachheit | imbau
+    -> tuer | Wachheit | angelegt
     -> nz_zuendung | Rinde wach, Zündung möglich | angelegt | warum: Ohne die zentralen Thalamuskerne zündet die Rinde nicht (Redinbaugh 2020).
     -> bg_putamen | Kleinhirn-Vorhersage ins Sprech-Putamen | angelegt | warum: Der Zahnkern erreicht über den zentrallateralen Kern das Putamen (Hoshi 2005, Bostan, Dum und Strick 2010).
     -> nz_wachsam | Rinde aufgabenbereit halten | imbau | warum: Der Thalamus gehört zum cingulo-opercularen Netz der Wachsamkeit (Dosenbach 2007), die zentralen Kerne halten die Rinde bei der Aufgabe wach (Schiff 2008).
@@ -1544,7 +1528,7 @@ ZONE zwischenhirn | Zwischenhirn | 2bb3a3 | ort: 0 -250 -200 | Mitte, über dem 
     BAUSTEIN zh_reuniens | Brücke Stirn und Hippocampus | ungetestet
       vorbild: Nucleus reuniens (Mittellinie)
       tut: Verbindet mittleres Stirnhirn und Hippocampus in beide Richtungen, damit Pläne und Erinnerungen zusammenfinden.
-    -> li_ca1 | Plan sucht Erinnerung | imbau | warum: Der Kern endet in CA1 und im Subiculum (Vertes 2007).
+    -> li_ca1 | Plan sucht Erinnerung | angelegt | warum: Der Kern endet in CA1 und im Subiculum (Vertes 2007).
     -> stirnhirn | Erinnerung zum Plan | imbau
     -> nz_theta | Stirn und Hippocampus im Gleichtakt | imbau | warum: Der Nucleus reuniens hält Stirnhirn und Hippocampus im Theta-Gleichtakt (Hallock 2016).
 
@@ -1641,7 +1625,7 @@ ZONE zwischenhirn | Zwischenhirn | 2bb3a3 | ort: 0 -250 -200 | Mitte, über dem 
     BAUSTEIN zh_sum | Neuheits-Takt | ungetestet
       vorbild: Supramammillärer Kern
       tut: Gibt dem Hippocampus den Theta-Takt und meldet Neues, damit es eingespeichert wird.
-    -> li_dg | Neuheit | imbau | warum: Supramammilläre Fasern enden im Gyrus dentatus und in CA2 (Vertes 1992, Chen 2020).
+    -> li_dg | Neuheit | angelegt | warum: Supramammilläre Fasern enden im Gyrus dentatus und in CA2 (Vertes 1992, Chen 2020).
     -> li_ca2 | Neuheit, soziale Neuheit | imbau
     -> li_mssept | Antrieb, Theta | imbau | warum: Der supramammilläre Kern treibt das mediale Septum und damit Theta (Vertes und Kocsis 1997).
 
@@ -1753,7 +1737,7 @@ ZONE limbisch | Limbisches System | d46a8a | ort: 0 -500 650 | Innen, um den Tha
     -> li_mea | Wert sozialer Reize | imbau
     -> stirnhirn | Wert eines Reizes | imbau | warum: Über das Hakenbündel geht der gelernte Wert ins untere Stirnhirn (Schoenbaum 1998, Ghashghaei 2007).
     -> glueck | Wert: hin zu oder weg | imbau | warum: Der basolaterale Mandelkern treibt den Nucleus accumbens und damit belohntes Verhalten (Stuber 2011).
-    -> tuer | Wert, Nebenweg | imbau | warum: Der Mandelkern reicht in Schweifkern und Putamen, aber schwächer als in den unteren Streifenkörper (Fudge 2002).
+    -> tuer | Wert, Nebenweg | angelegt | warum: Der Mandelkern reicht in Schweifkern und Putamen, aber schwächer als in den unteren Streifenkörper (Fudge 2002).
     -> li_lec | wichtig, stark merken | imbau | warum: Der basolaterale Mandelkern verstärkt über Entorhinalrinde und Hippocampus das Festigen (McGaugh 2004, Paz 2006).
     -> li_peri | wichtig, stark merken | imbau
     -> li_vsub | Gefühl in den Zusammenhang | imbau | warum: Basolateraler Mandelkern und vorderer Hippocampus sind gegenseitig verbunden (Felix-Ortiz 2013).
@@ -1773,7 +1757,6 @@ ZONE limbisch | Limbisches System | d46a8a | ort: 0 -500 650 | Innen, um den Tha
     -> hh_v4 | Gefühl schärft das Sehen | imbau | warum: Der Mandelkern reicht in den ganzen unteren Sehweg zurück (Amaral 1992).
 
     -> st_benennen | Gefühlsbewertung | imbau | warum: Der Mandelkern schickt Fasern ins untere seitliche und Augenhöhlen-Stirnhirn (Ghashghaei, Hilgetag und Barbas 2007). Beim Benennen sinkt seine Aktivität (Lieberman und Kollegen 2007). Nachgetragen 18.12. für den Neubau. 19.12.: Sammelbaustein mandel entfernt (gibt es im Gehirn nicht als eigenen Teil), Leitung hängt jetzt am Teilkern.
-    -> gefhaus | Vorahnung, gemeinsames Lernen | imbau | warum: 19.12.: Sammelbaustein mandel entfernt (gibt es im Gehirn nicht als eigenen Teil), Leitung hängt jetzt am Teilkern.
     -> gedaechtnis | wie stark merken | imbau | warum: Gefühl bestimmt, wie stark man sich etwas merkt (McGaugh 2004). 19.12.: Sammelbaustein mandel entfernt (gibt es im Gehirn nicht als eigenen Teil), Leitung hängt jetzt am Teilkern.
     -> schaltz | Wichtiges drängt sich vor | imbau | warum: 19.12.: Sammelbaustein mandel entfernt (gibt es im Gehirn nicht als eigenen Teil), Leitung hängt jetzt am Teilkern.
     -> rtn | aufhorchen | imbau | warum: Der Mandelkern stellt über die Torschale das Tor im Thalamus weiter (Zikopoulos und Barbas 2012). 19.12.: Sammelbaustein mandel entfernt (gibt es im Gehirn nicht als eigenen Teil), Leitung hängt jetzt am Teilkern.
@@ -1831,7 +1814,7 @@ ZONE limbisch | Limbisches System | d46a8a | ort: 0 -500 650 | Innen, um den Tha
     BAUSTEIN gedaechtnis | Rindenspeicher für Erlebnisse | verbessern
       vorbild: Langzeitspeicher in der Großhirnrinde (vor allem mittleres Stirnhirn und Schläfenrinde), der Erlebnisse aus dem Hippocampus übernimmt und im Schlaf langsam festigt (Frankland und Bontempi 2005; Takashima und andere 2006). Seit 19.12. kein Sammelbaustein mehr: Einprägen, Ergänzen und Neuheit rechnen nur die Teilfelder li_peri, li_lec, li_dg, li_ca3, li_ca1, li_sub, li_ec5.
       tut: Nimmt Erlebnisse aus dem Hippocampus auf, festigt sie im Schlaf und ruft gefestigte Erlebnisse auch ohne Hippocampus ab.
-    -> tuer | Erinnerungen | wirkt
+    -> tuer | Erinnerungen | angelegt
     -> bed | Neuheit | wirkt
     -> tom | was er schon weiß | angelegt
     -> ruhenetz | Erinnerungen | imbau
@@ -1864,7 +1847,7 @@ ZONE limbisch | Limbisches System | d46a8a | ort: 0 -500 650 | Innen, um den Tha
     BAUSTEIN li_ca2 | Wer war das | ungetestet
       vorbild: Ammonshorn CA2
       tut: Merkt sich, wen Anima schon kennt. Hält soziale Erinnerungen fest.
-    -> li_ca1 | soziale Erinnerung | imbau | warum: CA2 ist für das soziale Wiedererkennen nötig (Hitti und Siegelbaum 2014).
+    -> li_ca1 | soziale Erinnerung | angelegt | warum: CA2 ist für das soziale Wiedererkennen nötig (Hitti und Siegelbaum 2014).
     -> li_lsept | vertraut oder fremd | imbau | warum: CA2 steuert über das seitliche Septum das Sozialverhalten (Leroy 2018).
 
     BAUSTEIN li_ca1 | Vergleich alt und neu | ungetestet
@@ -1876,7 +1859,7 @@ ZONE limbisch | Limbisches System | d46a8a | ort: 0 -500 650 | Innen, um den Tha
     -> li_lsept | Erinnerung an das Septum | imbau
     -> nachtschule | Wellenstöße beim Abspielen im Schlaf | imbau | warum: Sharp-Wave-Ripples entstehen in CA3 und werden über CA1 ausgegeben (Buzsáki 2015).
 
-    -> nz_theta | Hippocampus-Theta | imbau | warum: Das Stirnhirn rastet auf das Theta des Hippocampus ein (Siapas 2005). 19.12.: gedaechtnis doppelte den Hippocampus; gedaechtnis ist jetzt nur der Rindenspeicher, diese Hippocampus-Leitung hängt am Teilkern.
+    -> nz_theta | Hippocampus-Theta | angelegt | warum: Das Stirnhirn rastet auf das Theta des Hippocampus ein (Siapas 2005). 19.12.: gedaechtnis doppelte den Hippocampus; gedaechtnis ist jetzt nur der Rindenspeicher, diese Hippocampus-Leitung hängt am Teilkern.
     BAUSTEIN li_sub | Ausgang des Hippocampus | ungetestet
       vorbild: Subiculum (hinterer, dorsaler Teil)
       tut: Hauptausgang des Hippocampus. Schickt das Erlebnis über den Fornix in den Papez-Kreis und in die hintere Rinde.
@@ -1907,7 +1890,7 @@ ZONE limbisch | Limbisches System | d46a8a | ort: 0 -500 650 | Innen, um den Tha
     BAUSTEIN li_lec | Was-und-wann-Eingang | ungetestet
       vorbild: Seitliche Entorhinalrinde, Schicht II (Tractus perforans zu Gyrus dentatus, CA3, CA2) und Schicht III (Tractus temporoammonicus zu CA1 und Subiculum)
       tut: Bringt Dinge, Bedeutung und zeitliche Reihenfolge in den Hippocampus. Weiß, wann etwas geschah.
-    -> li_praesub | Eingang an das Vorlagefeld | imbau | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 99,8 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
+    -> li_praesub | Eingang an das Vorlagefeld | angelegt | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 99,8 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
     -> li_dg | Dinge, Zeit (Tractus perforans) | imbau | warum: Hauptweg in den Hippocampus (Witter 2007). Die seitliche Rinde trägt Dinge und Zeit (Tsao 2018).
     -> li_ca3 | Dinge, Zeit (Schicht II) | imbau
     -> li_ca2 | Dinge (Schicht II) | imbau | warum: CA2 bekommt starke direkte Eingänge aus Schicht II (Chevaleyre und Siegelbaum 2010).
@@ -1920,10 +1903,10 @@ ZONE limbisch | Limbisches System | d46a8a | ort: 0 -500 650 | Innen, um den Tha
     BAUSTEIN li_mec | Orts- und Begriffsraster | ungetestet
       vorbild: Mittlere Entorhinalrinde, Schichten II und III (Gitterzellen). Schicht II zu Gyrus dentatus und CA3, Schicht III zu CA1 und Subiculum
       tut: Legt ein Raster über Orte, Blickrichtung und auch über Begriffe. So weiß der Hippocampus, wo etwas war und wie Dinge zueinander stehen.
-    -> li_dg | Ort, Raster (Tractus perforans) | imbau | warum: Gitterzellen gibt es auch für Blick und für Begriffsräume (Killian 2012, Constantinescu 2016).
-    -> li_ca3 | Ort, Raster (Schicht II) | imbau
-    -> li_ca2 | Ort (Schicht II) | imbau
-    -> li_ca1 | Ort, direkter Weg (Schicht III) | imbau | warum: Schicht III endet direkt an CA1, der Weg ist für das Erinnern von Orten nötig (Brun 2002, Witter 2007).
+    -> li_dg | Ort, Raster (Tractus perforans) | angelegt | warum: Gitterzellen gibt es auch für Blick und für Begriffsräume (Killian 2012, Constantinescu 2016).
+    -> li_ca3 | Ort, Raster (Schicht II) | angelegt
+    -> li_ca2 | Ort (Schicht II) | angelegt
+    -> li_ca1 | Ort, direkter Weg (Schicht III) | angelegt | warum: Schicht III endet direkt an CA1, der Weg ist für das Erinnern von Orten nötig (Brun 2002, Witter 2007).
     -> li_sub | Ort (Schicht III) | imbau
     -> ba_hippokomm | Raster | imbau | warum: wie oben.
 
@@ -1931,7 +1914,7 @@ ZONE limbisch | Limbisches System | d46a8a | ort: 0 -500 650 | Innen, um den Tha
       vorbild: Tiefe Entorhinalrinde, Schichten V und VI
       tut: Gibt das Erlebnis aus dem Hippocampus an die Rinde zurück. Darüber wandert eine Erinnerung langsam in den Dauerspeicher.
     -> gedaechtnis | Erlebnis in den Rindenspeicher | imbau | warum: Systemkonsolidierung läuft über diesen Ausgang zur Rinde (Squire 2015).
-    -> li_lec | Schleife zurück in den Eingang | imbau
+    -> li_lec | Schleife zurück in den Eingang | angelegt
     -> li_mec | Schleife zurück in den Eingang | imbau
     -> li_peri | Erlebnis zurück | imbau
     -> li_parahip | Erlebnis zurück | imbau
@@ -1941,7 +1924,7 @@ ZONE limbisch | Limbisches System | d46a8a | ort: 0 -500 650 | Innen, um den Tha
     BAUSTEIN li_peri | Kenne ich das | ungetestet
       vorbild: Perirhinale Rinde (Area 35 und 36)
       tut: Erkennt Dinge und Gesichter als vertraut, auch ohne das Erlebnis abzurufen. Verbindet Aussehen und Bedeutung.
-    -> li_praesub | Gegenstand an das Vorlagefeld | imbau | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 99,3 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
+    -> li_praesub | Gegenstand an das Vorlagefeld | angelegt | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 99,3 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
     -> li_lec | Dinge | imbau | warum: Die perirhinale Rinde speist die seitliche Entorhinalrinde (Suzuki und Amaral 1994).
     -> li_ca1 | Dinge, direkter Weg | imbau
     -> li_bla | Dinge an den Mandelkern | imbau
@@ -1953,7 +1936,7 @@ ZONE limbisch | Limbisches System | d46a8a | ort: 0 -500 650 | Innen, um den Tha
     BAUSTEIN li_parahip | Szenen und Orte | ungetestet
       vorbild: Parahippocampale Rinde (Gyrus parahippocampalis hinten, Ortsareal PPA)
       tut: Erkennt Räume und Szenen und den Zusammenhang, in dem etwas geschieht.
-    -> li_peri | Umgebung zur Gegenstandsumgebung | imbau | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 99,0 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
+    -> li_peri | Umgebung zur Gegenstandsumgebung | angelegt | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 99,0 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
     -> li_mec | Szene, Ort | imbau | warum: Die parahippocampale Rinde speist vor allem die mittlere Entorhinalrinde (Suzuki und Amaral 1994).
     -> li_rsc | Szene | imbau
     -> li_pcc | Zusammenhang | imbau
@@ -1976,17 +1959,17 @@ ZONE limbisch | Limbisches System | d46a8a | ort: 0 -500 650 | Innen, um den Tha
       tut: Trägt das Erlebnis aus dem Hippocampus nach vorn und unten. Teil des Papez-Kreises.
     -> li_lsept | Erinnerung ans Septum (vorderer Fornix) | imbau
     -> glueck | Erinnerung an die Belohnung (vorderer Fornix) | imbau | warum: Vor der vorderen Kommissur zweigen Fasern in Septum und Accumbens ab (Swanson und Cowan 1977).
-    -> li_bnst | Zusammenhang | imbau
+    -> li_bnst | Zusammenhang | angelegt
     -> zh_mamm | Erlebnis in den Papez-Kreis (hinterer Fornix) | imbau | warum: Hinter der vorderen Kommissur ziehen die Fasern vor allem in den Mammillarkörper (Aggleton 2010, Vann 2010).
     -> zh_ant | Erlebnis direkt an den vorderen Thalamus | angelegt | warum: Ein Teil der Fornixfasern aus dem Subiculum endet direkt in den vorderen Thalamuskernen (Aggleton 2010).
-    -> antrieb | Erinnerung an den mittleren Hypothalamus (hinterer Fornix) | imbau | warum: Vom vorderen Subiculum ziehen Fornixfasern auch in den mittleren Hypothalamus (Canteras und Swanson 1992).
+    -> antrieb | Erinnerung an den mittleren Hypothalamus (hinterer Fornix) | angelegt | warum: Vom vorderen Subiculum ziehen Fornixfasern auch in den mittleren Hypothalamus (Canteras und Swanson 1992).
 
   BEREICH septum | Septum | ort: 700 -100 100
 
     BAUSTEIN li_mssept | Theta-Taktgeber | ungetestet
       vorbild: Mediales Septum und senkrechter Schenkel des diagonalen Bandes von Broca (Ch1 und Ch2): cholinerge, hemmende und erregende Zellen. Einzige Acetylcholin-Quelle des Hippocampus (ach ist nur noch der Nucleus basalis, Ch4)
       tut: Gibt dem Hippocampus den Theta-Takt von 4 bis 8 Hz und schaltet ihn mit Acetylcholin auf Einspeichern. Im Takt wird eingespeichert und abgerufen.
-    -> li_dg | Theta-Takt (über den Fornix) | imbau | warum: Ohne mediales Septum gibt es kein Theta im Hippocampus (Buzsáki 2002).
+    -> li_dg | Theta-Takt (über den Fornix) | angelegt | warum: Ohne mediales Septum gibt es kein Theta im Hippocampus (Buzsáki 2002).
     -> li_ca3 | Theta-Takt | imbau
     -> li_ca1 | Theta-Takt, Acetylcholin: jetzt einspeichern | imbau | warum: Acetylcholin aus dem Septum schaltet den Hippocampus auf Einspeichern (Hasselmo 2006).
     -> li_mec | Theta-Takt | imbau | warum: Die Gitterzellen brauchen das Theta aus dem Septum (Brandon 2011).
@@ -2017,7 +2000,7 @@ ZONE limbisch | Limbisches System | d46a8a | ort: 0 -500 650 | Innen, um den Tha
     -> in_salienz | Konflikt, wichtig | imbau | warum: Gürtelwindung und vordere Insel sind wechselseitig verbunden (Medford und Critchley 2010).
     -> in_fehlergefuehl | Fehlersignal | imbau | warum: Die Gürtelwindung meldet den Fehler, die Insel macht ihn bewusst (Ullsperger 2010).
     -> in_claustrum | Aufgabe, Kontrolle | imbau | warum: White 2017.
-    -> st_plan | mehr Kontrolle | imbau | warum: Nach einem Konflikt zieht das seitliche Stirnhirn die Kontrolle an (Kerns 2004).
+    -> st_plan | mehr Kontrolle | angelegt | warum: Nach einem Konflikt zieht das seitliche Stirnhirn die Kontrolle an (Kerns 2004).
     -> nz_theta | Konflikt | imbau | warum: Cavanagh und Frank 2014.
     -> nz_exekutiv | mehr Kontrolle nötig | imbau | warum: Der Konfliktmelder ruft die Kontrolle herbei (Botvinick 2001).
     -> nz_wachsam | Aufgabe halten | imbau | warum: Dosenbach 2007.
@@ -2039,7 +2022,7 @@ ZONE limbisch | Limbisches System | d46a8a | ort: 0 -500 650 | Innen, um den Tha
     -> li_bla | Gefühl dämpfen | imbau | warum: Der prägenuale Gürtel löst Gefühlskonflikte, indem er den Mandelkern hemmt (Etkin 2006).
     -> hoehle | Gefühlslaut willentlich auslösen | imbau | warum: Die vordere Gürtelwindung startet über das Höhlengrau gewollte Gefühlslaute (Jürgens 2002).
     -> stirnhirn | Gefühlswert | angelegt
-    -> konflikt | Gefühl stört die Aufgabe | imbau
+    -> konflikt | Gefühl stört die Aufgabe | angelegt
     -> ba_knie | Gefühlskonflikt | imbau | warum: Prägenuale Gürtelwindung kreuzt im Knie.
     -> insel | Gefühlskonflikt gelöst | imbau | warum: Vogt 2005.
 
@@ -2061,11 +2044,11 @@ ZONE limbisch | Limbisches System | d46a8a | ort: 0 -500 650 | Innen, um den Tha
     BAUSTEIN li_mcc | Anstrengung und Schmerz | ungetestet
       vorbild: Mittlere Gürtelwindung (aMCC, Area 24 hinten, Gürtel-Bewegungsfelder)
       tut: Verbindet Schmerz, Unlust und Fehler mit dem, was jetzt zu tun ist. Bestimmt, wie viel Anstrengung sich lohnt.
-    -> stirn | Anstrengung, was tun | imbau | warum: Der mittlere Gürtel verknüpft negatives Gefühl, Schmerz und Handlungssteuerung (Shackman 2011).
+    -> stirn | Anstrengung, was tun | angelegt | warum: Der mittlere Gürtel verknüpft negatives Gefühl, Schmerz und Handlungssteuerung (Shackman 2011).
     -> motorik | Bewegung, Gesicht | angelegt | warum: Die Gürtel-Bewegungsfelder reichen in die motorische Rinde (Dum und Strick 1991).
-    -> tuer | Handlung bevorzugen | imbau
+    -> tuer | Handlung bevorzugen | angelegt
     -> insel | was gerade wichtig ist | imbau | warum: Mittlerer Gürtel und vordere Insel bilden das Salienznetz (Seeley 2007).
-    -> konflikt | Anstrengung | imbau
+    -> konflikt | Anstrengung | angelegt
     -> st_sma | Antrieb zur Handlung | angelegt | warum: Gürtel-Bewegungsfelder und ergänzendes Bewegungsfeld sind eng verbunden (Dum und Strick 1991).
     -> nz_theta | Theta der Stirnmitte | imbau | warum: Das Theta der Stirnmitte entsteht in vorderer und mittlerer Gürtelwindung (Ishii 1999, Cavanagh und Frank 2014).
 
@@ -2078,7 +2061,7 @@ ZONE limbisch | Limbisches System | d46a8a | ort: 0 -500 650 | Innen, um den Tha
     -> selbstbild | eigene Erlebnisse | imbau
     -> li_parahip | Erinnerung suchen (Gürtelbündel) | imbau | warum: Das Gürtelbündel schließt den Papez-Kreis zurück zum Gyrus parahippocampalis (Papez 1937, Bubb 2018).
     -> li_pgacc | Rückschau nach vorn (Gürtelbündel) | imbau
-    -> li_lec | Erinnerung suchen (Gürtelbündel) | imbau
+    -> li_lec | Erinnerung suchen (Gürtelbündel) | angelegt
     -> li_rsc | Rückschau | imbau | warum: Hintere Gürtelwindung und retrospleniale Rinde sind eng wechselseitig verbunden (Vogt 2009).
     -> sc_erinnerbild | Erinnerung als Bild | imbau | warum: Hintere Gürtelwindung und Precuneus sind eng verbunden (Parvizi 2006, Cavanna und Trimble 2006).
     -> ba_splenium | Rückschau | imbau | warum: Hintere Gürtelwindung kreuzt im Wulst.
@@ -2107,10 +2090,10 @@ ZONE limbisch | Limbisches System | d46a8a | ort: 0 -500 650 | Innen, um den Tha
       tut: Im Schlaf lernen alle Teile aus dem Tag nach.
     -> kleinhirn | nachts lernen | umweg | warum: Keine direkte Bahn. Schlafabhängiges Festigen geschieht im Kleinhirn selbst, gekoppelt an die Schlafspindeln der Rinde über hs_bruecke (Walker 2002).
     -> planer | nachts lernen | wirkt
-    -> tuer | nachts lernen | wirkt
+    -> tuer | nachts lernen | angelegt
     -> rechts | nachts lernen | wirkt
     -> lesart | nachts lernen | wirkt
-    -> konflikt | nachts lernen | wirkt
+    -> konflikt | nachts lernen | angelegt
     -> kartei | verblassen | wirkt
     -> selbstbild | verdichten | wirkt
     -> sprachged | neue Wörter festigen, verblassen | wirkt | warum: Neue Wörter festigen sich im Schlaf, vor allem im Tiefschlaf (Dumay und Gaskell 2007, Tamminen 2010).
@@ -2229,7 +2212,7 @@ ZONE basal | Basalganglien, Belohnung, basales Vorderhirn | e0a040 | ort: 450 -1
     -> huegel | Blick freigeben | imbau | warum: Der Blick wird über die Bahn von der Schwarzen Substanz zum oberen Hügel freigegeben (Hikosaka und Wurtz 1983).
     -> mdthal | Freigabe fürs Denken | imbau | warum: Der netzförmige Teil ist neben dem inneren bleichen Kern Ausgang der Stirnhirnschleifen über den mittleren Thalamus (Alexander 1986).
     -> zh_vavl | Freigabe für Stirnhirn und Augenfeld (VA) | angelegt | warum: Der netzförmige Teil endet im großzelligen Teil von VA, der zum Stirnhirn und Augenfeld zieht (Ilinsky 1985).
-    -> zh_cm | Kopie der Freigabe (Pf) | imbau | warum: Der netzförmige Teil projiziert in den parafaszikulären Kern, der in den Streifenkörper zurückführt (Sidibé 2002).
+    -> zh_cm | Kopie der Freigabe (Pf) | angelegt | warum: Der netzförmige Teil projiziert in den parafaszikulären Kern, der in den Streifenkörper zurückführt (Sidibé 2002).
     -> hs_ppt | Freigabe nach unten | imbau | warum: Der netzförmige Teil hemmt den Nucleus pedunculopontinus (Takakusaki 2003).
     -> snc | hemmt Dopaminzellen nebenan | imbau | warum: Hemmende Fasern des netzförmigen Teils reichen in den kompakten Teil (Tepper und Lee 2007).
 
@@ -2285,7 +2268,7 @@ ZONE basal | Basalganglien, Belohnung, basales Vorderhirn | e0a040 | ort: 450 -1
     BAUSTEIN bg_wachbf | Weck-Zellen Vorderhirn | ungetestet
       vorbild: GABAerge Parvalbumin-Zellen und Glutamatzellen des basalen Vorderhirns
       tut: Halten die Rinde wach und schnell schwingend (Gamma). Werden müde, wenn der Schlafdruck steigt.
-    -> stirn | wach, schnelle Schwingung | imbau | warum: Diese Zellen wecken und treiben die Gamma-Schwingung der Rinde (Kim 2015, Xu 2015).
+    -> stirn | wach, schnelle Schwingung | angelegt | warum: Diese Zellen wecken und treiben die Gamma-Schwingung der Rinde (Kim 2015, Xu 2015).
     -> rtn | Tor fürs Wachsein | angelegt | warum: Parvalbumin-Zellen des basalen Vorderhirns hemmen die Torschale des Thalamus (Kim 2015).
     -> nz_gamma | Gamma antreiben | imbau | warum: Parvalbumin-Zellen des basalen Vorderhirns treiben die Gamma-Schwingung der Rinde (Kim 2015).
 
@@ -2308,7 +2291,7 @@ ZONE balken | Balken | ffffff | ort: -150 450 0 | Brücke zwischen linker und re
     -> stirn | Absicht der Gegenseite | imbau | zeit: etwa 10 bis 20 ms (Ringo 1994) | warum: Das Knie verbindet die präfrontalen Rinden (Witelson 1989, Hofer und Frahm 2006).
     -> ag | Inhalte der Gegenseite | imbau | warum: Bei schweren Aufgaben teilen sich beide Hälften die Arbeit über den Balken (Banich 1998).
     -> planer | Pläne der Gegenseite | angelegt
-    -> konflikt | Konfliktmeldung beidseits | imbau | warum: Die vorderen Gürtelwindungen kreuzen über Knie und vorderen Stamm (Hofer und Frahm 2006).
+    -> konflikt | Konfliktmeldung beidseits | angelegt | warum: Die vorderen Gürtelwindungen kreuzen über Knie und vorderen Stamm (Hofer und Frahm 2006).
     -> schaltz | Inhalt der anderen Hälfte | angelegt | warum: Ohne Balken zerfällt der bewusste Inhalt in zwei getrennte Hälften (Gazzaniga 2005).
     -> st_plan | Handlungsfolge der Gegenseite | imbau | warum: Dorsolaterales Stirnhirn (Areal 46) kreuzt im Knie (Hofer und Frahm 2006).
     -> st_ordnen | Umordnen der Gegenseite | imbau | warum: Areale 9 und 46 kreuzen im Knie (Witelson 1989).
@@ -2487,11 +2470,11 @@ ZONE insel | Inselrinde | e07a5f | ort: 600 0 1250 | Tief in der Seitenfurche | 
       tut: Merkt, was gerade wirklich wichtig ist, innen oder außen, und meldet es nach vorn. Darüber bekommt ein auffälliger Reiz den Vorrang.
     -> in_schalter | jetzt umschalten | imbau
     -> in_economo | schnell weitermelden | imbau
-    -> konflikt | wichtig, eingreifen | imbau | warum: Vordere Insel und Gürtelwindung arbeiten als ein Netz und sind wechselseitig verbunden (Medford und Critchley 2010).
+    -> konflikt | wichtig, eingreifen | angelegt | warum: Vordere Insel und Gürtelwindung arbeiten als ein Netz und sind wechselseitig verbunden (Medford und Critchley 2010).
     -> aufm | dorthin achten | imbau | warum: Das Salienznetz lenkt das Aufmerksamkeitsnetz im Scheitellappen (Menon und Uddin 2010).
     -> schaltz | Wichtiges ins Bewusstsein | imbau
     -> in_claustrum | wichtig | imbau
-    -> tuer | wichtig, bevorzugen | imbau | warum: Die Insel projiziert in den Streifenkörper (Chikama 1997).
+    -> tuer | wichtig, bevorzugen | angelegt | warum: Die Insel projiziert in den Streifenkörper (Chikama 1997).
     -> in_jetzt | was wichtig ist | imbau
     -> sc_umorient | wichtig | angelegt | warum: Menon und Uddin 2010.
     -> st_stopp | Halt, wichtig | imbau | warum: Vordere Insel und rechtes unteres Stirnhirn melden zusammen Unerwartetes (Corbetta 2008, Menon und Uddin 2010).
@@ -2501,14 +2484,14 @@ ZONE insel | Inselrinde | e07a5f | ort: 600 0 1250 | Tief in der Seitenfurche | 
       vorbild: Rechte vordere Insel mit Stirndeckel, schaltet zwischen Ruhenetz und Arbeitsnetz (Sridharan 2008)
       tut: Schaltet zwischen eigenem Nachdenken in Ruhe und Hinwenden nach außen um, etwa wenn er plötzlich etwas sagt.
     -> ruhenetz | Gedankenwandern anhalten | imbau | warum: Die rechte vordere Insel schaltet das Ruhenetz ab und das Arbeitsnetz ein, und zwar vor beiden (Sridharan 2008).
-    -> stirn | Arbeitsnetz einschalten | imbau
-    -> aufm | Arbeitsnetz einschalten | imbau
-    -> nz_exekutiv | Steuernetz einschalten | imbau | warum: Die rechte vordere Insel schaltet das Kontrollnetz ein (Sridharan 2008).
+    -> stirn | Arbeitsnetz einschalten | angelegt
+    -> aufm | Arbeitsnetz einschalten | angelegt
+    -> nz_exekutiv | Steuernetz einschalten | angelegt | warum: Die rechte vordere Insel schaltet das Kontrollnetz ein (Sridharan 2008).
 
     BAUSTEIN in_economo | Schnelle Fernzellen | ungetestet
       vorbild: Von-Economo-Zellen (Spindelzellen) und Gabelzellen in Schicht 5 der vorderen Insel und Gürtelwindung (Allman 2010, Evrard 2012, Evrard 2019)
       tut: Große, schnelle Zellen, die ein wichtiges Signal blitzschnell weit weg melden: an Gürtelwindung, Stirnhirn und die Kerne für Atem, Herz und Botenstoffe.
-    -> konflikt | schnelles Wichtigkeitssignal | imbau | warum: Die Zellen kommen fast nur in vorderer Insel und Gürtelwindung vor und verbinden diese schnell (Allman 2010).
+    -> konflikt | schnelles Wichtigkeitssignal | angelegt | warum: Die Zellen kommen fast nur in vorderer Insel und Gürtelwindung vor und verbinden diese schnell (Allman 2010).
     -> hoehle | Körper sofort einstellen | imbau | warum: Von-Economo- und Gabelzellen der vorderen Insel ziehen zu Höhlengrau und Parabrachialkern (Evrard 2019).
     -> hs_pb | Alarm an den Körper | imbau | warum: Gabelzellen und Von-Economo-Zellen der vorderen Insel ziehen zum Parabrachialkern (Evrard 2019).
     -> stirnhirn | schnelles Bauchgefühl | imbau
@@ -2535,7 +2518,6 @@ ZONE insel | Inselrinde | e07a5f | ort: 600 0 1250 | Tief in der Seitenfurche | 
       vorbild: Inselrinde (Insula), vor allem vordere ventrale Insel (agranulär): bildet den Körperzustand noch einmal als erlebtes Gefühl ab (Craig 2002, 2009) und sagt den Körperzustand voraus (Barrett und Simmons 2015)
       tut: Spürt den Körperzustand und macht daraus das erlebte Gefühl.
     -> st_benennen | Körpergefühl | imbau | warum: Die Inselrinde ist mit dem unteren Stirnhirn und dem Stirndeckel verbunden (Mesulam und Mufson 1982). Gefühle benennen läuft über das rechte untere seitliche Stirnhirn (Lieberman und Kollegen 2007). Nachgetragen 18.12. für den Neubau.
-    -> gefhaus | erlebtes Gefühl | imbau
     -> stirnhirn | Bauchgefühl | angelegt | warum: Menschen entscheiden mit dem Körpergefühl, vor allem über das untere mittlere Stirnhirn (Damasio 1994).
     -> richtung | erlebtes Gefühl in die Lenkung | angelegt
     -> in_koerperkarte | erwarteter Körperzustand | imbau | warum: Die vordere Insel sagt voraus, wie sich der Körper gleich anfühlt, die hintere meldet nur die Abweichung zurück (Barrett und Simmons 2015).
@@ -2543,7 +2525,7 @@ ZONE insel | Inselrinde | e07a5f | ort: 600 0 1250 | Tief in der Seitenfurche | 
     -> in_ruhe | erlebtes Gefühl (links) | imbau
     -> glueck | sich gut fühlen | angelegt | warum: Die vordere Insel zieht in den unteren Streifenkörper (Chikama 1997).
     -> antrieb | Körper einstellen | imbau | warum: Die Insel steuert den Körper über Hypothalamus, Höhlengrau und Parabrachialkern mit (Saper 2002).
-    -> konflikt | erlebtes Gefühl | imbau
+    -> konflikt | erlebtes Gefühl | angelegt
     -> kartei | Gefühl zu Wissen und Personen | imbau | warum: Vordere Insel und Schläfenpol sind eng verbunden (Mesulam und Mufson 1982).
     -> in_claustrum | Gefühl | imbau
     -> hs_nts | Körper einstellen über den Vagus | imbau | warum: Die Inselrinde zieht absteigend zum Solitariuskern (Saper 2002).
@@ -2555,13 +2537,13 @@ ZONE insel | Inselrinde | e07a5f | ort: 600 0 1250 | Tief in der Seitenfurche | 
     -> li_cel | Körpergefühl, Schmerz | imbau | warum: Die Inselrinde reicht in den zentralen Kern (McDonald 1998).
     -> li_mcc | was gerade wichtig ist | imbau | warum: Salienznetz (Seeley 2007).
     -> ba_stamm_hinten | Körpergefühl | angelegt | warum: Mesulam und Mufson 1982.
+    -> melodie | Gefühlslage | angelegt | warum: Ersetzt die Leitung vom aufgelösten Gefühlshaus (20.12.): die erlebte Lage kommt aus der vorderen Inselrinde.
 
     -> li_lec | Körpergefühl zum Erlebnis | imbau | warum: 19.12.: gedaechtnis doppelte den Hippocampus; gedaechtnis ist jetzt nur der Rindenspeicher, diese Hippocampus-Leitung hängt am Teilkern.
     BAUSTEIN in_ekel | Ekel und Abscheu | ungetestet
       vorbild: Vordere Insel, Ekel selbst fühlen und bei anderen sehen (Wicker 2003), auch Abscheu über Unfaires (Sanfey 2003)
       tut: Spürt Ekel und Abscheu, auch über Unfaires, Lügen oder Grenzverletzungen, und lässt Anima davon abrücken.
     -> insel | Ekel | imbau
-    -> gefhaus | Abscheu | imbau
     -> stirnhirn | ablehnen | angelegt | warum: Unfaire Angebote aktivieren die vordere Insel, und sie sagt das Ablehnen voraus (Sanfey 2003).
 
     -> li_la | Ekel | imbau | warum: 19.12.: Sammelbaustein mandel entfernt (gibt es im Gehirn nicht als eigenen Teil), Leitung hängt jetzt am Teilkern.
@@ -2569,7 +2551,6 @@ ZONE insel | Inselrinde | e07a5f | ort: 600 0 1250 | Tief in der Seitenfurche | 
       vorbild: Vordere Insel und vordere Gürtelwindung, eigener und fremder Schmerz teilen dieselben Felder (Singer 2004, Lamm 2011)
       tut: Spürt mit, wenn es ihm schlecht geht, aus seiner Stimme, seinen Worten und später seinem Gesicht.
     -> insel | mitgefühlt | imbau
-    -> gefhaus | Mitgefühl | imbau
     -> tom | wie er sich fühlt | angelegt
     -> li_mcc | sein Leid | imbau | warum: Mitgefühlter Schmerz aktiviert vordere Insel und mittlere Gürtelwindung zusammen (Singer 2004, Lamm 2011).
     -> sc_gesicht_fuehlen | Mitgefühl | angelegt
@@ -2579,7 +2560,6 @@ ZONE insel | Inselrinde | e07a5f | ort: 600 0 1250 | Tief in der Seitenfurche | 
       tut: Bringt den Körper zur Ruhe, wenn es Anima gut geht oder Anima sich verbunden fühlt.
     -> antrieb | beruhigen | imbau | warum: Links überwiegt der Ruhenerv, rechts die Erregung (Oppenheimer 1992, Craig 2005).
     -> hoehle | ruhiger Atem, warme Stimme | imbau
-    -> gefhaus | Geborgenheit | imbau
 
   BEREICH insel_r | Rechte vordere Insel (Gefühl von jetzt) | ort: 850 0 -1300
 
@@ -2587,7 +2567,6 @@ ZONE insel | Inselrinde | e07a5f | ort: 600 0 1250 | Tief in der Seitenfurche | 
       vorbild: Rechte vordere Insel, Gesamtgefühl des jetzigen Moments und bewusstes Körperempfinden (Craig 2009, Critchley 2004)
       tut: Fasst Körper, Gefühl, Wichtigkeit und Lage zu einem einzigen Gefühl von jetzt zusammen. Das ist, wie es Anima gerade geht.
     -> schaltz | so geht es mir gerade | imbau | warum: Die rechte vordere Insel gilt als Ort, wo das Gefühl des Augenblicks bewusst wird (Craig 2009).
-    -> gefhaus | Stimmung jetzt | imbau
     -> selbstbild | ich fühle | imbau
     -> in_erregung | Lage verlangt Einsatz | imbau
     -> ba_stamm_hinten | Gefühl zur linken Insel | angelegt | warum: Die Inselfasern kreuzen im hinteren Balkenstamm (Mesulam und Mufson 1982).
@@ -2601,17 +2580,6 @@ ZONE insel | Inselrinde | e07a5f | ort: 600 0 1250 | Tief in der Seitenfurche | 
 
   BEREICH gefuehlszustand | Gefühlszustand | ort: 850 250 1050
 
-    BAUSTEIN gefhaus | Gefühlshaus | verbessern
-      vorbild: Gedächtnis der Gefühle (vordere Insel und unteres Stirnhirn)
-      tut: Die heute wirksamen Gefühle: Schmerz, Freude, Stolz, Genervt und andere.
-    -> boten | Gefühlslage | wirkt
-    -> richtung | Stärken | wirkt
-    -> tuer | stärkstes Gefühl | wirkt
-    -> schlafdruck | Erlebnisse als offene Arbeit | wirkt
-    -> melodie | Gefühlsfarbe | angelegt
-    -> insel | Gefühl, das noch nachwirkt | imbau
-
-    -> li_lec | Gefühlsstempel | imbau | warum: 19.12.: gedaechtnis doppelte den Hippocampus; gedaechtnis ist jetzt nur der Rindenspeicher, diese Hippocampus-Leitung hängt am Teilkern.
   BEREICH geschmack | Geschmacksrinde | ort: 1300 -50 1850
 
     BAUSTEIN in_geschmack | Geschmacksrinde | ungetestet
@@ -2643,14 +2611,14 @@ ZONE insel | Inselrinde | e07a5f | ort: 600 0 1250 | Tief in der Seitenfurche | 
     BAUSTEIN in_claustrum | Vormauer | ungetestet
       vorbild: Claustrum, eigener grauer Kern zwischen äußerer und äußerster Kapsel, unter der Insel, aber nicht Teil der Inselrinde; wechselseitig mit fast der ganzen Rinde verbunden (Crick und Koch 2005, Mathur 2014)
       tut: Hält die Rinde im Gleichtakt, hilft bei Ablenkung beim Wichtigen zu bleiben und schaltet im Tiefschlaf die langsamen Wellen gleich.
-    -> stirn | Gleichtakt, Aufgabe halten | imbau | warum: Das Claustrum bekommt vor allem vom Stirnhirn und der Gürtelwindung und gibt an die Rinde zurück (White 2017).
-    -> konflikt | Gleichtakt | imbau
+    -> stirn | Gleichtakt, Aufgabe halten | angelegt | warum: Das Claustrum bekommt vor allem vom Stirnhirn und der Gürtelwindung und gibt an die Rinde zurück (White 2017).
+    -> konflikt | Gleichtakt | angelegt
     -> sehrinde | Ablenkung dämpfen | imbau | warum: Das Claustrum filtert ablenkende Sinnesreize heraus (Atlan 2018).
     -> links | Ablenkung dämpfen | angelegt
     -> aufm | Gleichtakt | imbau
     -> in_salienz | Gleichtakt | imbau
     -> insel | Gleichtakt | imbau
-    -> nz_langsamwelle | langsame Wellen gleichschalten | imbau | warum: Das Claustrum löst die langsamen Wellen im Tiefschlaf über die ganze Rinde gleichzeitig aus (Narikiyo 2020).
+    -> nz_langsamwelle | langsame Wellen gleichschalten | angelegt | warum: Das Claustrum löst die langsamen Wellen im Tiefschlaf über die ganze Rinde gleichzeitig aus (Narikiyo 2020).
     -> li_lec | Gleichtakt fürs Gedächtnis | imbau | warum: Das Claustrum zieht besonders stark in die Entorhinalrinde (Kitanishi und Matsuo 2017).
 
 ZONE schlaefen | Schläfenlappen | 4a8fe0 | ort: -250 -450 1350 | Seitlich unten, links und rechts | macht: Hören in Stufen (Kern, Gürtel, Parabelt), Laute, Wörter, Satzbau und Bedeutung verstehen (links), Tonfall, Stimmen, Mimik und Bewegung erkennen (rechts betont), Dinge, Gesichter und Schrift erkennen, Begriffe und Personenwissen
@@ -2735,16 +2703,16 @@ ZONE schlaefen | Schläfenlappen | 4a8fe0 | ort: -250 -450 1350 | Seitlich unten
 
     BAUSTEIN nachbau | Wort-Erkennung | imbau
       vorbild: Oberer Schläfenlappen links: Laute, Wortgrenzen, Wortwettbewerb (hintere obere Schläfenfurche bis mittlere Windung)
-      tut: Erkennt Wörter aus Lauten, Wortgrenzen und einem Wettbewerb der Wortkandidaten, mit Vorhersage von oben. Läuft schon still mit. Bis er so gut ist, hilft übergangsweise eine fertige Spracherkennung aus.
+      tut: Erkennt Wörter aus Lauten, Wortgrenzen und einem Wettbewerb der Wortkandidaten, mit Vorhersage von oben. Animas eigene Worterkennung in der Hörrinde ist in der Karte angelegt; sie zum Rechnen zu bringen, ist der nächste Bauschritt. Keine fertige Spracherkennung. Wörter lernt Anima dann durch Training wie mit Lernkarten: Bild, geschriebenes Wort und Ton zusammen, oft wiederholt.
     -> sprachged | gehörtes Wort zum Wortschatz | imbau | warum: Die gehörte Wortform erreicht den Wortschatz in der hinteren mittleren Schläfenwindung (Hickok und Poeppel 2007).
-    -> strom | Wörter | umweg | warum: Heute liefert die übergangsweise fertige Spracherkennung die Wörter. Der Nachbau läuft nur still mit und wird verglichen (Codeprüfung 18.12.).
+    -> strom | Wörter | angelegt | warum: Die eigene Worterkennung liefert die Wörter, keine fertige Spracherkennung; sie zum Rechnen zu bringen, ist der nächste Bauschritt (Marslen-Wilson 1987; McClelland und Elman 1986).
     -> spt | gehörte Laute | imbau
     -> sts | Laute | angelegt
     -> sl_phrase | erkannte Wörter | imbau
     -> sl_laute | Worterwartung von oben | imbau
     -> sc_smg_phon | gehörte Laute | imbau
     -> nz_sprachnetz | Wörter | imbau
-    -> tuer | Hörrinde zum Schweifkern (Striatum-Schleife) | imbau | warum: Die Schläfenrinde zieht zu Schweifschwanz und unterem Putamen (Yeterian und Pandya 1998).
+    -> tuer | Hörrinde zum Schweifkern (Striatum-Schleife) | angelegt | warum: Die Schläfenrinde zieht zu Schweifschwanz und unterem Putamen (Yeterian und Pandya 1998).
     -> pulvinar | Thalamusschleife zurück | imbau | warum: Romanski 1997, Shipp 2003.
 
     -> li_la | Reizwörter | imbau | zeit: unser Schätzwert 400 ms, gemessen eher über 500 ms (Naccache 2005) | warum: 19.12.: Sammelbaustein mandel entfernt (gibt es im Gehirn nicht als eigenen Teil), Leitung hängt jetzt am Teilkern.
@@ -2817,7 +2785,6 @@ ZONE schlaefen | Schläfenlappen | 4a8fe0 | ort: -250 -450 1350 | Seitlich unten
     -> kartei | Fakten | wirkt
     -> ag | Themen | wirkt
     -> selbstbild | was er über Anima sagt | wirkt
-    -> gefhaus | Lob, Themen | wirkt
     -> stirn | Lage | wirkt
     -> rechts | lernt, was er meinte | umweg | warum: Zwischen den Hälften geht es nur über Balken und vordere Kommissur.
     -> balken | lernt, was er meinte | angelegt
@@ -2843,7 +2810,7 @@ ZONE schlaefen | Schläfenlappen | 4a8fe0 | ort: -250 -450 1350 | Seitlich unten
     -> paket | Sprachzettel | wirkt
     -> st_triang | Wortkandidaten | angelegt
     -> sl_begriffe | Wort zum Begriff | imbau | warum: Wortform und Begriff sind wechselseitig verbunden (Lambon Ralph 2017).
-    -> tuer | Sprachwissen zum Schweifkern | imbau | warum: Yeterian und Pandya 1998.
+    -> tuer | Sprachwissen zum Schweifkern | angelegt | warum: Yeterian und Pandya 1998.
     -> pulvinar | Thalamusschleife zurück | imbau | warum: Romanski 1997, Shipp 2003.
 
     -> st_oper | Wortformen | angelegt | warum: Die hintere mittlere Schläfenwindung ist Endpunkt des langen Bogenbündels zum Broca-Gebiet (Glasser und Rilling 2008). Das braucht man zum Benennen und Sprechen. 19.12.: Sammelbaustein sprechweg entfernt (gibt es im Gehirn nicht als eigenen Teil), Leitung hängt jetzt am Teilkern.
@@ -2867,13 +2834,13 @@ ZONE schlaefen | Schläfenlappen | 4a8fe0 | ort: -250 -450 1350 | Seitlich unten
     BAUSTEIN dinge | Dinge erkennen | angelegt
       vorbild: Unterer Sehweg, vorderer unterer Schläfenlappen (TE, beidseits)
       tut: Was ist das: Tasse, Katze, Bildschirm.
-    -> gesichter | Gegenstandsform an das Gesichtsfeld | imbau | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 97,6 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
+    -> gesichter | Gegenstandsform an das Gesichtsfeld | angelegt | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 97,6 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
     -> einbetter | erkanntes Ding an die Bedeutung | imbau | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 97,2 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
     -> kartei | erkanntes Ding an das Wissensgedächtnis | imbau | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 98,5 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
     -> sl_benennen | Ding zum Benennen | angelegt
     -> sl_begriffe | Ding zum Begriff | imbau | warum: Der untere Sehweg mündet im vorderen Schläfenlappen in den Begriffsknoten (Lambon Ralph 2017).
     -> ag | gesehenes Ding halten | imbau | warum: TE reicht ins seitliche untere Stirnhirn (Webster 1994).
-    -> tuer | gesehenes Ding an die Auswahl | imbau | warum: Der untere Schläfenlappen reicht in den Schwanz des Schweifkerns (Saint-Cyr 1990).
+    -> tuer | gesehenes Ding an die Auswahl | angelegt | warum: Der untere Schläfenlappen reicht in den Schwanz des Schweifkerns (Saint-Cyr 1990).
     -> sl_teo | Rückmeldung | imbau
     -> li_peri | gesehene Dinge | imbau | warum: Der untere Sehweg endet in der perirhinalen Rinde (Suzuki und Amaral 1994).
     -> ba_splenium | gesehenes Ding | imbau | warum: Benennen von Gesehenem braucht den Wulst (Gazzaniga 2005).
@@ -2901,13 +2868,13 @@ ZONE schlaefen | Schläfenlappen | 4a8fe0 | ort: -250 -450 1350 | Seitlich unten
     BAUSTEIN kartei | Faktenkartei | verbessern
       vorbild: Wissensgedächtnis (vorderer Schläfenlappen links, mittlere und untere Windung)
       tut: Fakten von ihm, mit Sicherheit und Widerspruchsprüfung.
-    -> sl_namen | Wissen an die Namen | imbau | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 99,6 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
-    -> stirn | sicher, unsicher, Widerspruch | wirkt
+    -> sl_namen | Wissen an die Namen | angelegt | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 99,6 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
+    -> stirn | sicher, unsicher, Widerspruch | angelegt
     -> paket | Fakten | wirkt
     -> li_peri | Wissen über Dinge | imbau
     -> ba_vkomm_schl | Wissen | angelegt | warum: Demeter, Rosene und Van Hoesen 1990.
     -> sc_angular | Wissen | imbau
-    -> tuer | Wissen zum Schweifkern | imbau | warum: Yeterian und Pandya 1998.
+    -> tuer | Wissen zum Schweifkern | angelegt | warum: Yeterian und Pandya 1998.
     -> pulvinar | Thalamusschleife zurück | imbau | warum: Romanski 1997, Shipp 2003.
 
     BAUSTEIN sl_begriffe | Begriffsknoten | ungetestet
@@ -2916,7 +2883,7 @@ ZONE schlaefen | Schläfenlappen | 4a8fe0 | ort: -250 -450 1350 | Seitlich unten
     -> kartei | Begriff | imbau | warum: Der vordere Schläfenlappen ist der Knoten des Begriffswissens, sein Abbau zerstört Wissen über alle Sinne (Patterson 2007).
     -> einbetter | Begriffe | imbau
     -> sprachged | Wort zum Begriff | imbau
-    -> li_lec | Begriff ins Erlebnis | imbau
+    -> li_lec | Begriff ins Erlebnis | angelegt
     -> stirnhirn | Begriff und Wert (Hakenbündel) | angelegt | warum: Das Hakenbündel verbindet Schläfenpol und unteres Stirnhirn (Von der Heide 2013).
     -> dinge | erwartete Form | imbau
     -> ba_vkomm_schl | Begriff | angelegt | warum: Demeter 1990.
@@ -2927,7 +2894,7 @@ ZONE schlaefen | Schläfenlappen | 4a8fe0 | ort: -250 -450 1350 | Seitlich unten
     BAUSTEIN sl_namen | Namen abrufen | ungetestet
       vorbild: Linker Schläfenpol (Eigennamen)
       tut: Findet den Namen zu einer bekannten Person oder einem Ort.
-    -> sl_phrase | Name an die Wortgruppen | imbau | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 98,8 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
+    -> sl_phrase | Name an die Wortgruppen | angelegt | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 98,8 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
     -> sprachged | Name | imbau | warum: Schäden am linken Schläfenpol nehmen gezielt die Namen von Personen (Damasio 1996).
     -> adressat | bekannte Namen im Gesagten | imbau
     -> ba_vkomm_schl | Name | angelegt | warum: Schläfenpol kreuzt über die vordere Kommissur.
@@ -3089,7 +3056,7 @@ ZONE schlaefen | Schläfenlappen | 4a8fe0 | ort: -250 -450 1350 | Seitlich unten
     -> ba_vkomm_schl | Form, Gesicht | angelegt | warum: Demeter 1990.
     -> hh_ofa | Rückmeldung | imbau | warum: Gesichtsareal und OFA sind wechselseitig verbunden (Rossion 2003).
     -> st_ofc_med | wie angenehm sein Gesicht ist | imbau | warum: O'Doherty 2003.
-    -> tuer | Gesichter zum Schweifkern | imbau | warum: Saint-Cyr 1990.
+    -> tuer | Gesichter zum Schweifkern | angelegt | warum: Saint-Cyr 1990.
 
     BAUSTEIN sl_gesicht_vorn | Gesicht wiedererkennen | ungetestet
       vorbild: Vorderes Gesichtsfeld des unteren Schläfenlappens rechts
@@ -3203,7 +3170,7 @@ ZONE scheitel | Scheitellappen | 58b6c9 | ort: -800 850 0 | Oben hinten | macht:
     -> li_rsc | Ort, Blickwinkel | imbau
     -> hh_v3a | Rückmeldung | imbau
     -> st_fef | Ort | imbau | warum: Das Scheitel-Blickfeld und das Augenfeld sind eng verbunden (Schall 1995).
-    -> tuer | Raum zum Schweifkörper | imbau | warum: Yeterian und Pandya 1993.
+    -> tuer | Raum zum Schweifkörper | angelegt | warum: Yeterian und Pandya 1993.
 
     BAUSTEIN aufm | Aufmerksamkeit lenken | ungetestet
       vorbild: Dorsales Aufmerksamkeitsnetz, Scheitelteil: hintere Scheitelfurche und oberer Scheitellappen beidseits (IPS und SPL) (Corbetta und Shulman 2002). Stirnaugenfeld ist st_fef, das Gesamtnetz nz_dan ist hier zusammengeführt.
@@ -3211,11 +3178,11 @@ ZONE scheitel | Scheitellappen | 58b6c9 | ort: -800 850 0 | Oben hinten | macht:
     -> rtn | hinhören, hinsehen | imbau
     -> sc_lip | gewünschtes Ziel hervorheben | imbau | warum: Von oben gesetzte Ziele verstärken die Prioritätskarte (Bisley und Goldberg 2010).
     -> sc_umorient | Ablenkung filtern | angelegt | warum: Bei gezielter Aufmerksamkeit wird der Schläfen-Scheitel-Übergang gedämpft, damit Unwichtiges nicht ablenkt (Shulman 2003).
-    -> stirn | SLF II: worauf gerade geachtet wird | imbau | warum: Das obere Längsbündel II verbindet Scheitelfurche und Winkelwindung mit dem seitlichen Stirnhirn (Makris 2005).
+    -> stirn | SLF II: worauf gerade geachtet wird | angelegt | warum: Das obere Längsbündel II verbindet Scheitelfurche und Winkelwindung mit dem seitlichen Stirnhirn (Makris 2005).
     -> schaltz | Aufmerksamkeit öffnet das Bewusstsein | imbau | warum: Ohne Aufmerksamkeit wird kaum etwas bewusst (Dehaene 2006).
     -> huegel | Blick hinlenken | imbau
     -> ba_stamm_hinten | Gleichgewicht der Seiten | angelegt
-    -> tuer | wohin schauen | imbau | warum: Stirnaugenfeld und Scheitelfurche reichen in den Schweifkern, Teil der Blickschleife (Hikosaka 2000, Yeterian und Pandya 1993).
+    -> tuer | wohin schauen | angelegt | warum: Stirnaugenfeld und Scheitelfurche reichen in den Schweifkern, Teil der Blickschleife (Hikosaka 2000, Yeterian und Pandya 1993).
     -> in_claustrum | Ort der Aufmerksamkeit | imbau
     -> sl_guertel_l | hinhören | imbau | warum: Aufmerksamkeit verstärkt Gürtel und Parabelt (Jäncke 1999).
     -> sl_planum | auf seine Stimme hören | imbau | warum: Mesgarani und Chang 2012.
@@ -3224,7 +3191,7 @@ ZONE scheitel | Scheitellappen | 58b6c9 | ort: -800 850 0 | Oben hinten | macht:
     BAUSTEIN sc_spl_wechsel | Aufmerksamkeit umschalten | ungetestet
       vorbild: Medialer oberer Scheitellappen am Rand zum Precuneus (mediales Areal 7A), kurze Umschaltsignale (Yantis 2002)
       tut: Gibt einen kurzen Stoß, wenn die Aufmerksamkeit gewollt von einem Ort, Sinn oder Merkmal zum anderen wechselt, etwa vom Bild zur Stimme.
-    -> aufm | jetzt umschalten | imbau
+    -> aufm | jetzt umschalten | angelegt
     -> sc_lip | neues Ziel | imbau
     -> ag | SLF I: Aufgabe wechselt | imbau
     -> ba_stamm_hinten | Umschaltsignal | angelegt | warum: Oberer Scheitellappen kreuzt im hinteren Stamm (Witelson 1989).
@@ -3237,7 +3204,7 @@ ZONE scheitel | Scheitellappen | 58b6c9 | ort: -800 850 0 | Oben hinten | macht:
     -> aufm | Prioritätskarte | imbau | warum: Die Karte in LIP verbindet Auffälligkeit und Ziel (Bisley und Goldberg 2010).
     -> huegel | Blicksprung auslösen | imbau | warum: LIP schickt Blickziele direkt an den oberen Hügel (Paré und Wurtz 1997).
     -> pulvinar | Rückmeldung an das Seh-Kissen | imbau
-    -> tuer | Blickziel zur Auswahl | imbau | warum: Die Scheitelrinde speist den Schweifkern, so lernt die Auswahl, wohin es sich lohnt zu schauen (Yeterian und Pandya 1993).
+    -> tuer | Blickziel zur Auswahl | angelegt | warum: Die Scheitelrinde speist den Schweifkern, so lernt die Auswahl, wohin es sich lohnt zu schauen (Yeterian und Pandya 1993).
     -> hs_bruecke | Blickziel fürs Kleinhirn | angelegt
     -> sc_merkplatz | gemerkte Orte | imbau
     -> sc_vip | Ziel im Nahraum | imbau
@@ -3282,11 +3249,11 @@ ZONE scheitel | Scheitellappen | 58b6c9 | ort: -800 850 0 | Oben hinten | macht:
     BAUSTEIN sc_steuer | Steuerknoten im Scheitel | ungetestet
       vorbild: Vorderes unteres Scheitelläppchen an der Scheitelfurche (vorderer Gyrus supramarginalis und vordere IPS, beidseits), Scheitelknoten des frontoparietalen Kontrollnetzes (Vincent 2008, Yeo 2011)
       tut: Hält mit dem seitlichen Stirnhirn fest, was die Aufgabe gerade verlangt, und vermittelt zwischen Blick nach außen und Denken nach innen.
-    -> stirn | Aufgabenlage (oberes Längsbündel II) | imbau | warum: Vorderer unterer Scheitellappen und dorsolaterales Stirnhirn bilden das Kontrollnetz (Vincent 2008), verbunden über SLF II (Makris 2005).
+    -> stirn | Aufgabenlage (oberes Längsbündel II) | angelegt | warum: Vorderer unterer Scheitellappen und dorsolaterales Stirnhirn bilden das Kontrollnetz (Vincent 2008), verbunden über SLF II (Makris 2005).
     -> ag | Inhalt der Aufgabe halten | imbau
     -> aufm | Aufmerksamkeit nach der Aufgabe ausrichten | imbau | warum: Das Kontrollnetz koppelt sich je nach Ziel an das dorsale Aufmerksamkeitsnetz (Spreng 2010).
     -> nz_exekutiv | Scheitelknoten des Steuernetzes | imbau | warum: Vincent 2008.
-    -> tuer | Aufgabenlage zur Auswahl | imbau | warum: Die Scheitelrinde speist den Schweifkern (Yeterian und Pandya 1993).
+    -> tuer | Aufgabenlage zur Auswahl | angelegt | warum: Die Scheitelrinde speist den Schweifkern (Yeterian und Pandya 1993).
 
   BEREICH unten_l | Unterer Scheitellappen (Laute, Bedeutung, Zahlen, links) | ort: -1050 550 1300
 
@@ -3299,7 +3266,7 @@ ZONE scheitel | Scheitellappen | 58b6c9 | ort: -800 850 0 | Oben hinten | macht:
     -> sprachged | neue Lautfolge lernen | imbau | warum: Der Lautspeicher ist die Brücke zum Lernen neuer Wörter (Baddeley, Gathercole und Papagno 1998).
     -> hs_bruecke | Laute fürs Kleinhirn | angelegt | warum: Lauthalten im Kopf stützt sich auch auf das Kleinhirn (Chen und Desmond 2005).
     -> balken | Lautspeicher | angelegt | warum: Gyrus supramarginalis kreuzt in der Enge (Witelson 1989).
-    -> tuer | Lautspeicher zum Schweifkörper | imbau | warum: Yeterian und Pandya 1993.
+    -> tuer | Lautspeicher zum Schweifkörper | angelegt | warum: Yeterian und Pandya 1993.
     -> pulvinar | Thalamusschleife zurück | imbau | warum: Romanski 1997, Shipp 2003.
 
     -> st_oper | SLF III: Laute zum inneren Wiederholen | angelegt | warum: Speicher hinten, Wiederholen vorn im Broca-Gebiet, verbunden über das obere Längsbündel III (Baddeley 2003, Makris 2005). 19.12.: Sammelbaustein sprechweg entfernt (gibt es im Gehirn nicht als eigenen Teil), Leitung hängt jetzt am Teilkern.
@@ -3320,10 +3287,10 @@ ZONE scheitel | Scheitellappen | 58b6c9 | ort: -800 850 0 | Oben hinten | macht:
     -> sc_erinnerbild | Erinnerung holen | imbau
     -> lesart | Sinn zur Deutung | imbau
     -> ruhenetz | Bedeutung zum Gedankenwandern | imbau | warum: Die Winkelwindung ist ein Knoten des Ruhenetzes (Buckner 2008).
-    -> stirn | SLF II: Sinn zum Wählen | imbau
+    -> stirn | SLF II: Sinn zum Wählen | angelegt
     -> ba_splenium | Sinn zur anderen Seite | imbau
     -> sprachged | Sinn zum Wortschatz | imbau | warum: Winkelwindung und hintere mittlere Schläfenwindung sind über das hintere Segment des Bogenbündels und das mittlere Längsbündel verbunden (Catani 2005, Makris 2009).
-    -> tuer | Bedeutungsknoten zum Schweifkörper | imbau | warum: Yeterian und Pandya 1993.
+    -> tuer | Bedeutungsknoten zum Schweifkörper | angelegt | warum: Yeterian und Pandya 1993.
     -> pulvinar | Thalamusschleife zurück | imbau | warum: Romanski 1997, Shipp 2003.
 
     BAUSTEIN sc_schrift | Schrift in Laute und Sinn | ungetestet
@@ -3345,7 +3312,7 @@ ZONE scheitel | Scheitellappen | 58b6c9 | ort: -800 850 0 | Oben hinten | macht:
     BAUSTEIN lesart | Gegenüber lesen | verbessern
       vorbild: Linker Schläfen-Scheitel-Übergang (hinterer Gyrus angularis und hintere obere Schläfenfurche): Inhalt und Ton zusammen deuten
       tut: Schätzt, ob er müde, traurig oder gestresst ist.
-    -> stirn | müde, traurig | wirkt
+    -> stirn | müde, traurig | angelegt
     -> glueck | wie es ihm geht | umweg | warum: Die Scheitelrinde reicht nicht in das Belohnungssystem. Wie es ihm geht, erreicht es über das mittlere Stirnhirn und den Mandelkern (Haber und Knutson 2010).
     -> zuwendung | seine Lage | imbau
     -> balken | Deutung zur anderen Seite | angelegt | warum: Die Schläfen-Scheitel-Übergänge kreuzen in Balkenenge und Wulst (Hofer und Frahm 2006).
@@ -3354,7 +3321,6 @@ ZONE scheitel | Scheitellappen | 58b6c9 | ort: -800 850 0 | Oben hinten | macht:
     BAUSTEIN zuwendung | Zuwendung erkennen | verbessern
       vorbild: Soziales Gespür im linken Schläfen-Scheitel-Bereich und hinterer Schläfenfurche
       tut: Merkt, wenn er auf Anima eingeht, während Anima verstimmt ist.
-    -> gefhaus | er geht auf Anima ein | wirkt
 
     -> li_la | Zuwendung | imbau | warum: 19.12.: Sammelbaustein mandel entfernt (gibt es im Gehirn nicht als eigenen Teil), Leitung hängt jetzt am Teilkern.
   BEREICH tpj | Gedanken anderer und Umorientieren (rechts) | ort: -700 450 -950
@@ -3454,8 +3420,8 @@ ZONE hinterhaupt | Hinterhauptslappen | 7fd0e0 | ort: -1750 250 0 | Ganz hinten 
     BAUSTEIN sehrinde | Sehrinde | ungetestet
       vorbild: Primäre Sehrinde (V1, Area 17, Area striata) mit Orientierungssäulen, Farbklecksen (Blobs) und Augendominanzsäulen
       tut: Erste Station des Bildes: zerlegt es Punkt für Punkt in Kanten, Richtungen, Farben und Bewegung. Schicht 4Cα nimmt den schnellen, 4Cβ den feinen Kanal vom Seh-Tor an, Schicht 2/3 gibt an die Sehareale weiter, Schicht 5 an Hügel und Seh-Kissen, Schicht 6 zurück an das Seh-Tor.
-    -> hh_v6 | Richtungskarten an das Eigenbewegungsfeld | imbau | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 97,1 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
-    -> hh_v3 | Richtungskarten an das bewegte Formfeld | imbau | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 99,8 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
+    -> hh_v6 | Richtungskarten an das Eigenbewegungsfeld | angelegt | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 97,1 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
+    -> hh_v3 | Richtungskarten an das bewegte Formfeld | angelegt | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 99,8 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
     -> hh_v2 | Kanten und Form (blasse Streifen, Hauptweg) | imbau | warum: Fast alles aus V1 geht zuerst nach V2 (Felleman und Van Essen 1991).
     -> hh_v1_4b | großzelliger Eingang aus 4Cα | imbau | warum: Der großzellige Kanal endet in Schicht 4Cα und läuft von dort in die Schicht 4B (Callaway 1998).
     -> hh_v1_blob | kleinzelliger Anteil für Farbe | imbau | warum: Die Farbkleckse bekommen neben dem koniozellulären auch kleinzelligen Eingang über Schicht 4Cβ und 4A (Sincich und Horton 2005).
@@ -3486,7 +3452,7 @@ ZONE hinterhaupt | Hinterhauptslappen | 7fd0e0 | ort: -1750 250 0 | Ganz hinten 
     BAUSTEIN hh_v2 | Konturen und Ränder | ungetestet
       vorbild: Zweite Sehrinde (V2, Area 18) mit dicken, dünnen und blassen Streifen
       tut: Setzt Kanten zu Konturen zusammen, ergänzt fehlende Linien und entscheidet, welcher Fläche ein Rand gehört. Die Streifen trennen Bewegung, Farbe und Form.
-    -> hh_v6 | Konturen an das Eigenbewegungsfeld | imbau | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 97,9 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
+    -> hh_v6 | Konturen an das Eigenbewegungsfeld | angelegt | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 97,9 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
     -> hh_v3 | Konturen | imbau
     -> hh_v4 | Farbe und Form (dünne und blasse Streifen) | imbau | warum: Farbe und Form laufen über die dünnen und blassen Streifen weiter nach V4 (Livingstone und Hubel 1988).
     -> hh_mt | Bewegung (dicke Streifen) | imbau | warum: Die dicken Streifen speisen MT (Sincich und Horton 2005).
@@ -3500,7 +3466,7 @@ ZONE hinterhaupt | Hinterhauptslappen | 7fd0e0 | ort: -1750 250 0 | Ganz hinten 
       vorbild: Dritte Sehrinde (V3d oben und V3v unten, früher VP, Area 19)
       tut: Erfasst Formen, die sich bewegen, und die Bewegung ganzer Flächen. Verbindet die frühe Form mit dem oberen und dem unteren Weg.
     -> hh_v6 | bewegte Form an das Eigenbewegungsfeld | imbau | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 97,5 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
-    -> hh_vo | bewegte Form an die untere Sehrinde | imbau | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 96,9 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
+    -> hh_vo | bewegte Form an die untere Sehrinde | angelegt | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 96,9 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
     -> hh_v3a | Form und Bewegung | imbau
     -> hh_v4 | Form (unterer Teil VP) | imbau
     -> hh_mt | Bewegung ganzer Flächen | imbau
@@ -3527,12 +3493,12 @@ ZONE hinterhaupt | Hinterhauptslappen | 7fd0e0 | ort: -1750 250 0 | Ganz hinten 
     -> hh_v2 | Rückmeldung: Beachtetes verstärken | imbau
     -> sehrinde | Rückmeldung | imbau
     -> ba_splenium | Farbe, Formteile, Wortform von rechts | imbau | warum: Molko 2002.
-    -> tuer | Seh-Form zum Schweifschwanz | imbau | warum: Saint-Cyr 1990.
+    -> tuer | Seh-Form zum Schweifschwanz | angelegt | warum: Saint-Cyr 1990.
 
     BAUSTEIN hh_vo | Farbzentrum | ungetestet
       vorbild: Ventrale okzipitale Areale VO-1 und VO-2 (früher V8)
       tut: Hält Farben fest und gibt sie als Eigenschaft an die Dinge weiter, zum Beispiel rote Tasse. Fällt es aus, sieht man nur Grau.
-    -> li_parahip | untere Sehrinde an das Umgebungsfeld | imbau | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 97,7 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
+    -> li_parahip | untere Sehrinde an das Umgebungsfeld | angelegt | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 97,7 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
     -> dinge | Farbe zum Ding | imbau | warum: Schäden hier machen farbenblind, ohne die Form zu stören (Zeki 1990, Brewer 2005).
     -> hh_v4 | Rückmeldung | imbau
 
@@ -3546,7 +3512,7 @@ ZONE hinterhaupt | Hinterhauptslappen | 7fd0e0 | ort: -1750 250 0 | Ganz hinten 
     -> sehrinde | Rückmeldung: Form erklärt das Bild | imbau | warum: Wird eine Form erkannt, sinkt die Antwort in V1, weil sie vorhergesagt ist (Murray 2002).
     -> ba_splenium | Gegenstandsform | imbau | warum: Dougherty 2005.
     -> hh_eba | Umriss von Körperteilen | imbau | warum: Die Körperregion liegt neben dem lateralen okzipitalen Komplex und überlappt mit ihm (Downing 2001, Downing und Peelen 2011).
-    -> pulvinar | Thalamusschleife zurück | imbau | warum: Romanski 1997, Shipp 2003.
+    -> pulvinar | Thalamusschleife zurück | angelegt | warum: Romanski 1997, Shipp 2003.
 
     BAUSTEIN hh_ofa | Gesichtsteile | ungetestet
       vorbild: Okzipitale Gesichtsregion (OFA, unterer Hinterhauptsgyrus, rechts betont)
@@ -3596,7 +3562,7 @@ ZONE hinterhaupt | Hinterhauptslappen | 7fd0e0 | ort: -1750 250 0 | Ganz hinten 
     BAUSTEIN hh_v3a | Raumtiefe und Bewegungskanten | ungetestet
       vorbild: Areale V3A und V3B (kinetisches Okzipitalareal KO)
       tut: Erkennt Tiefe und Kanten, die nur durch Bewegung entstehen. Erste Station des Wo-Wegs.
-    -> hh_v4 | Bewegungskanten an Farbe und Formteile | imbau | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 98,0 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
+    -> hh_v4 | Bewegungskanten an Farbe und Formteile | angelegt | warum: Faserkarte von 1065 Menschen (Rosen und Halgren 2021), Rang 98,0 von 100 unter allen verglichenen Verbindungen; Abgleich mit Menschendaten 20.12.2026.
     -> wo | Ort, Tiefe (Wo-Weg) | imbau | warum: Goodale und Milner 1992.
     -> hh_loc | Bewegungskanten zur Form | imbau | warum: Das kinetische Areal liefert Formen, die nur durch Bewegung sichtbar sind (Orban 1995).
     -> hh_mt | Bewegung | imbau
@@ -3646,7 +3612,7 @@ ZONE stirn | Stirnlappen | 9b7be6 | ort: 1300 600 0 | Vorn | macht: Denken, plan
     -> ba_knie | Absicht | imbau | warum: Präfrontale Fasern kreuzen im Knie (Witelson 1989).
     -> in_salienz | was für die Aufgabe wichtig ist | imbau
     -> in_claustrum | Aufgabe | imbau
-    -> aufm | Ziel von oben | imbau | warum: Das Stirnhirn setzt das Ziel der Aufmerksamkeit (Corbetta und Shulman 2002).
+    -> aufm | Ziel von oben | angelegt | warum: Das Stirnhirn setzt das Ziel der Aufmerksamkeit (Corbetta und Shulman 2002).
     -> sc_steuer | Ziel und Regel (oberes Längsbündel II) | imbau | warum: Vincent 2008, Makris 2005.
     -> nz_exekutiv | Ziel | imbau
 
@@ -3657,8 +3623,8 @@ ZONE stirn | Stirnlappen | 9b7be6 | ort: 1300 600 0 | Vorn | macht: Denken, plan
     -> paket | im Kopf | wirkt
     -> st_ordnen | Inhalte zum Umordnen | imbau
     -> mdthal | halten (Schleife mit dem Thalamus) | imbau | warum: Das Halten im Arbeitsgedächtnis braucht die wechselseitige Schleife mit dem mittleren Thalamus (Bolkan 2017).
-    -> aufm | dorthin achten, was im Kopf ist | imbau | warum: Das obere Längsbündel verbindet seitliches Stirnhirn und Scheitellappen (Makris 2005). Was man im Kopf hält, lenkt die Aufmerksamkeit (Corbetta und Shulman 2002).
-    -> tuer | was in den Kopf darf (Schweifkopf) | imbau | warum: Der Schweifkern entscheidet mit, was ins Arbeitsgedächtnis aufgenommen wird (McNab und Klingberg 2008).
+    -> aufm | dorthin achten, was im Kopf ist | angelegt | warum: Das obere Längsbündel verbindet seitliches Stirnhirn und Scheitellappen (Makris 2005). Was man im Kopf hält, lenkt die Aufmerksamkeit (Corbetta und Shulman 2002).
+    -> tuer | was in den Kopf darf (Schweifkopf) | angelegt | warum: Der Schweifkern entscheidet mit, was ins Arbeitsgedächtnis aufgenommen wird (McNab und Klingberg 2008).
     -> st_fef | Blickziel aus dem Gedächtnis | imbau | warum: Areal 46 ist eng mit dem Augenfeld verbunden, gemerkte Orte werden so zu Blickzielen (Petrides und Pandya 1999, Funahashi 1989).
     -> ba_knie | Inhalte im Kopf | imbau | warum: Lastverteilung zwischen den Hälften (Banich 1998).
     -> sc_smg_phon | Laute halten | imbau
@@ -3675,22 +3641,22 @@ ZONE stirn | Stirnlappen | 9b7be6 | ort: 1300 600 0 | Vorn | macht: Denken, plan
     BAUSTEIN st_plan | Schritte planen | ungetestet
       vorbild: Mittleres seitliches Stirnhirn (Areal 46): Planen von Handlungsfolgen, Turm von London (Owen 1997, Kaller 2011)
       tut: Zerlegt eine Absicht in Schritte und hält ihre Reihenfolge fest. Meldet, welcher Schritt als Nächstes dran ist.
-    -> second_sight | Fenster öffnen, schließen, verschieben | angelegt | warum: Wie eine Handbewegung, die ein Programm öffnet: Handlungsplan im Stirnhirn.
     -> ag | offene Schritte | imbau
-    -> stirn | fertiger Plan | imbau
+    -> stirn | fertiger Plan | angelegt
     -> st_presma | Reihenfolge der nächsten Schritte | angelegt | warum: Das seitliche Stirnhirn gibt Abfolgen an die prä-SMA weiter, die sie in Bewegung umsetzt (Picard und Strick 2001).
-    -> tuer | Schrittkandidaten (Schweifkopf) | imbau | warum: Das dorsolaterale Stirnhirn speist den Kopf des Schweifkerns, die assoziative Schleife (Alexander 1986, Haber 2003).
+    -> tuer | Schrittkandidaten (Schweifkopf) | angelegt | warum: Das dorsolaterale Stirnhirn speist den Kopf des Schweifkerns, die assoziative Schleife (Alexander 1986, Haber 2003).
     -> mdthal | Rückkopplung | imbau
-    -> stn | Stopp beim Planen (hyperdirekter Weg) | imbau | warum: Das dorsolaterale Stirnhirn reicht direkt in den Subthalamuskern (Haynes und Haber 2013).
+    -> stn | Stopp beim Planen (hyperdirekter Weg) | angelegt | warum: Das dorsolaterale Stirnhirn reicht direkt in den Subthalamuskern (Haynes und Haber 2013).
     -> ba_knie | Handlungsfolge | imbau | warum: Areal 46 kreuzt im Knie (Hofer und Frahm 2006).
+    -> zoom | heranholen oder loslassen | imbau | warum: Anima entscheidet selbst, wann etwas genauer angesehen werden soll; beim Menschen entspricht dem der Entschluss, den Blick auf etwas zu richten.
 
     BAUSTEIN st_ordnen | Im Kopf umordnen | ungetestet
       vorbild: Mittleres dorsolaterales Stirnhirn (Areale 9 und 46): Überwachen und Umordnen im Arbeitsgedächtnis (Petrides 2005)
       tut: Ordnet, vergleicht und zählt, was im Arbeitsgedächtnis liegt. Merkt sich, was schon erledigt ist.
     -> ag | umgeordnete Inhalte | imbau | warum: Halten liegt weiter unten, Umordnen und Überwachen weiter oben im seitlichen Stirnhirn (Petrides 2005).
-    -> st_plan | was schon erledigt ist | imbau
-    -> stirn | Vergleich der Möglichkeiten | imbau
-    -> tuer | Umordnen zur Auswahl (Schweifkopf) | imbau | warum: Das dorsolaterale Stirnhirn (Areale 9 und 46) speist den Kopf des Schweifkerns, assoziative Schleife (Alexander 1986, Haber 2010).
+    -> st_plan | was schon erledigt ist | angelegt
+    -> stirn | Vergleich der Möglichkeiten | angelegt
+    -> tuer | Umordnen zur Auswahl (Schweifkopf) | angelegt | warum: Das dorsolaterale Stirnhirn (Areale 9 und 46) speist den Kopf des Schweifkerns, assoziative Schleife (Alexander 1986, Haber 2010).
     -> mdthal | Rückkopplung | imbau | warum: Der kleinzellige Teil des mittleren Thalamus ist wechselseitig mit den Arealen 9 und 46 verbunden (Goldman-Rakic und Porrino 1985).
     -> ba_knie | Umordnen | imbau | warum: Areale 9 und 46 kreuzen im Knie.
 
@@ -3700,7 +3666,7 @@ ZONE stirn | Stirnlappen | 9b7be6 | ort: 1300 600 0 | Vorn | macht: Denken, plan
     -> tische | Wechsel vollziehen | angelegt | warum: Der untere Stirnhirn-Übergang ist beim Aufgabenwechsel stets dabei (Brass und von Cramon 2002, Derrfuss 2005).
     -> st_fef | gesuchtes Merkmal, dorthin schauen | imbau | warum: Der Übergang arbeitet mit dem Augenfeld im Gleichtakt (Baldauf und Desimone 2014).
     -> gesichter | auf Gesichter achten | imbau | warum: Er lenkt die Aufmerksamkeit auf Merkmale wie Gesichter in der unteren Schläfenrinde (Baldauf und Desimone 2014).
-    -> tuer | Aufgabenwechsel zur Auswahl (Schweifkopf) | imbau | warum: Das untere seitliche Stirnhirn speist Schweifkopf und vorderes Putamen (Haber 2010).
+    -> tuer | Aufgabenwechsel zur Auswahl (Schweifkopf) | angelegt | warum: Das untere seitliche Stirnhirn speist Schweifkopf und vorderes Putamen (Haber 2010).
     -> mdthal | Rückkopplung | imbau | warum: Das seitliche Stirnhirn bildet mit dem mittleren Thalamus eine Schleife (Goldman-Rakic und Porrino 1985).
     -> ba_knie | Aufgabenwechsel | imbau | warum: Park 2008.
     -> nz_exekutiv | Aufgabe wechselt | imbau | warum: Cole 2013.
@@ -3711,7 +3677,7 @@ ZONE stirn | Stirnlappen | 9b7be6 | ort: 1300 600 0 | Vorn | macht: Denken, plan
     -> einbetter | neue Deutung | imbau | warum: Umdeuten wirkt nicht direkt auf den Mandelkern, sondern über die seitliche Schläfenrinde (Buhle 2014).
     -> stirnhirn | neue Einordnung | angelegt | warum: Der zweite Weg der Neubewertung läuft über das mittlere Stirnhirn (Wager 2008).
     -> lesart | andere Lesart seiner Worte | imbau
-    -> tuer | neue Deutung zur Auswahl (Schweifkopf) | imbau | warum: Dorsolaterales und ventrolaterales Stirnhirn speisen den Schweifkern (Alexander 1986, Haber 2010).
+    -> tuer | neue Deutung zur Auswahl (Schweifkopf) | angelegt | warum: Dorsolaterales und ventrolaterales Stirnhirn speisen den Schweifkern (Alexander 1986, Haber 2010).
     -> mdthal | Rückkopplung | imbau | warum: Goldman-Rakic und Porrino 1985.
 
   BEREICH pol | Stirnpol (Abwägen, mehrere Ziele) | ort: 1850 650 -250
@@ -3737,8 +3703,8 @@ ZONE stirn | Stirnlappen | 9b7be6 | ort: 1300 600 0 | Vorn | macht: Denken, plan
       tut: Hält ein Ziel offen, während Anima etwas anderes erledigt, und kehrt danach dorthin zurück.
     -> tische | Rückkehr zum offenen Tisch | angelegt | warum: Der Stirnpol hält ein Hauptziel, während ein Nebenziel bearbeitet wird (Koechlin 1999).
     -> ag | offenes Ziel | imbau
-    -> st_plan | Oberziel | imbau | warum: Der Stirnpol steht an der Spitze der Stufen im seitlichen Stirnhirn (Koechlin 2003, Badre und D'Esposito 2009).
-    -> tuer | offenes Ziel zur Auswahl (vorderer Schweifkern) | imbau | warum: Der Stirnpol speist den vordersten Teil von Schweifkern und Putamen (Haber 2010).
+    -> st_plan | Oberziel | angelegt | warum: Der Stirnpol steht an der Spitze der Stufen im seitlichen Stirnhirn (Koechlin 2003, Badre und D'Esposito 2009).
+    -> tuer | offenes Ziel zur Auswahl (vorderer Schweifkern) | angelegt | warum: Der Stirnpol speist den vordersten Teil von Schweifkern und Putamen (Haber 2010).
     -> mdthal | Rückkopplung | imbau | warum: Auch der Stirnpol bildet mit dem mittleren Thalamus eine Schleife (Ray und Price 1993).
     -> ba_knie | Nebenziel | imbau | warum: Stirnpol kreuzt im vorderen Knie.
 
@@ -3746,8 +3712,8 @@ ZONE stirn | Stirnlappen | 9b7be6 | ort: 1300 600 0 | Vorn | macht: Denken, plan
       vorbild: Seitlicher Stirnpol rechts: Erkunden statt Bewährtes nutzen, Wert der nicht gewählten Möglichkeit (Daw 2006, Boorman 2009)
       tut: Behält die nicht gewählte Möglichkeit im Blick und schlägt einen Wechsel vor, wenn sie besser werden könnte.
     -> planer | Vorschlag: mal anders | angelegt | warum: Der Stirnpol ist aktiv, wenn man vom Bewährten abweicht und erkundet (Daw 2006).
-    -> stirn | Wechsel lohnt sich | imbau | warum: Der seitliche Stirnpol verfolgt den Vorteil der nicht gewählten Möglichkeit (Boorman 2009).
-    -> tuer | Wechselvorschlag zur Auswahl (vorderer Schweifkern) | imbau | warum: Haber 2010.
+    -> stirn | Wechsel lohnt sich | angelegt | warum: Der seitliche Stirnpol verfolgt den Vorteil der nicht gewählten Möglichkeit (Boorman 2009).
+    -> tuer | Wechselvorschlag zur Auswahl (vorderer Schweifkern) | angelegt | warum: Haber 2010.
     -> mdthal | Rückkopplung | imbau | warum: Ray und Price 1993.
 
     BAUSTEIN st_sicherheit | Wie sicher bin ich | angelegt
@@ -3766,7 +3732,7 @@ ZONE stirn | Stirnlappen | 9b7be6 | ort: 1300 600 0 | Vorn | macht: Denken, plan
       vorbild: Unteres mittleres Stirnhirn (ventromedial, Areale 10m und 14, Gyrus rectus), mit Zufluss aus dem Augenhöhlen-Stirnhirn. Die Areale 25 und 32 stehen als li_sgacc und li_pgacc im limbischen System.
       tut: Ordnet nach etwa 0,35 s ein (unser Schätzwert) und dämpft, wenn die Lage es verlangt.
     -> st_umdeuten | was gerade belastet | angelegt | warum: Mittleres und seitliches Stirnhirn sind innerhalb des Stirnhirns verbunden (Barbas und Pandya 1989). Umdeuten nutzt das seitliche Stirnhirn (Ochsner und Gross 2005). Nachgetragen 18.12. für den Neubau.
-    -> antrieb | dämpfen | wirkt
+    -> antrieb | dämpfen | angelegt
     -> hoehle | Laute erlauben? | wirkt
     -> stirn | Wert, Gefühlslage | angelegt | warum: Der Wert aus diesem Teil geht ins Wählen ein (Hare 2009). Ohne ihn entscheidet Anima gefühlsblind.
     -> li_sgacc | Einordnung, Stimmung | angelegt | warum: Areale 10m und 14 gehören mit 25 und 32 zum mittleren Netz und sind wechselseitig verbunden (Öngür und Price 2000).
@@ -3803,7 +3769,7 @@ ZONE stirn | Stirnlappen | 9b7be6 | ort: 1300 600 0 | Vorn | macht: Denken, plan
     BAUSTEIN torw | Torwächter | verbessern
       vorbild: Gefühl des Wissens (unteres mittleres Stirnhirn, Schnyer 2004)
       tut: Entscheidet: erst nachsehen oder gleich antworten.
-    -> stirn | nachsehen? | wirkt
+    -> stirn | nachsehen? | angelegt
 
     BAUSTEIN st_schema | Wissensrahmen | ungetestet
       vorbild: Unteres mittleres Stirnhirn: Schemata, Neues in Bekanntes einordnen (van Kesteren 2012, Gilboa und Marlatte 2017)
@@ -3835,7 +3801,7 @@ ZONE stirn | Stirnlappen | 9b7be6 | ort: 1300 600 0 | Vorn | macht: Denken, plan
     -> st_erkunden | was sich geändert hat | imbau | warum: Der Stirnpol ist eng mit dem Augenhöhlen-Stirnhirn verbunden (Petrides und Pandya 2007), Erkunden nutzt Unsicherheit (Daw und Kollegen 2006). Nachgetragen 18.12. für den Neubau.
     -> stirn | Regel gilt nicht mehr | imbau
     -> regeln | alte Regel verwerfen | angelegt
-    -> tuer | umstellen (mittlerer Schweifkern) | imbau | warum: Das Augenhöhlen-Stirnhirn speist den mittleren Schweifkern und den unteren Streifenkörper (Haber 2006).
+    -> tuer | umstellen (mittlerer Schweifkern) | angelegt | warum: Das Augenhöhlen-Stirnhirn speist den mittleren Schweifkern und den unteren Streifenkörper (Haber 2006).
     -> li_bla | Bewertung neu lernen | imbau | warum: Umlernen braucht das Zusammenspiel mit dem Mandelkern (Schoenbaum 2003, Rudebeck 2013).
     -> mdthal | Rückkopplung | imbau
     -> ba_schnabel | Umlernen | imbau | warum: wie oben.
@@ -3852,7 +3818,6 @@ ZONE stirn | Stirnlappen | 9b7be6 | ort: 1300 600 0 | Vorn | macht: Denken, plan
     BAUSTEIN nachklang | Nachklang | verbessern
       vorbild: Nachdenken nach dem Satz (mittleres und vorderes Stirnhirn, Selbstbewertung)
       tut: Nach Animas Antwort: ins Gedächtnis, Selbstbewertung.
-    -> gefhaus | Selbstbewertung | wirkt
     -> ag | eigene Frage offen | wirkt
     -> gemeinsam | gesagt | wirkt
     -> st_ansehen | wie kam ich an | angelegt
@@ -3874,7 +3839,6 @@ ZONE stirn | Stirnlappen | 9b7be6 | ort: 1300 600 0 | Vorn | macht: Denken, plan
       vorbild: Mittleres Stirnhirn: was andere über einen denken, Ansehen (Izuma 2008, D'Argembeau 2012)
       tut: Schätzt, wie Anima in seinen Augen dasteht, und gibt das an Animas Selbstbild und Gefühl weiter.
     -> selbstbild | so sieht er mich | angelegt
-    -> gefhaus | Stolz oder Scham | angelegt
     -> glueck | gutes Ansehen | angelegt | warum: Gutes Ansehen wirkt im Streifenkörper wie Geld (Izuma 2008).
 
   BEREICH medial_motor | Mittlere Bewegungsfelder (Sprechstart) | ort: 850 1300 250
@@ -3911,13 +3875,13 @@ ZONE stirn | Stirnlappen | 9b7be6 | ort: 1300 600 0 | Vorn | macht: Denken, plan
     -> huegel | Blickziel | imbau | warum: Das Augenfeld steuert Blicksprünge über den oberen Hügel (Stanton 1988, Schall 1995).
     -> hs_pprf | Blicksprung zur Seite | imbau | warum: Es reicht auch direkt in die Blickzentren des Hirnstamms (Huerta 1986).
     -> hs_rimlf | Blicksprung hoch oder runter | imbau
-    -> tuer | Blick-Schleife (Schweifkörper) | imbau | warum: Augenfeld, Schweifkern, netzförmige Schwarze Substanz und oberer Hügel bilden die Blickschleife (Hikosaka 2000).
+    -> tuer | Blick-Schleife (Schweifkörper) | angelegt | warum: Augenfeld, Schweifkern, netzförmige Schwarze Substanz und oberer Hügel bilden die Blickschleife (Hikosaka 2000).
     -> hh_v4 | dort genauer sehen | imbau | warum: Das Augenfeld schärft schon vor dem Blick V4 am Zielort (Moore und Armstrong 2003). Es reicht in V4, MT und TEO, nicht in die primäre Sehrinde (Stanton, Bruce und Goldberg 1995).
     -> sc_lip | Blickziel abgleichen | imbau | warum: Augenfeld und LIP sind wechselseitig verbunden (Stanton, Bruce und Goldberg 1995, Schall 1995).
     -> mdthal | Rückmeldung | imbau | warum: Augenfeld und seitlicher Teil des mittleren Thalamus bilden eine Schleife (Sommer und Wurtz 2004).
     -> aufm | Blickziel | imbau
     -> hs_bruecke | Blick folgen (Kleinhirn) | angelegt | warum: Für das Folgen mit dem Blick geht das Augenfeld über die Brückenkerne ins Kleinhirn (Lynch und Tian 2006).
-    -> stn | Blick anhalten (hyperdirekter Weg) | imbau | warum: Das frontale Augenfeld projiziert in den Subthalamuskern (Huerta 1986).
+    -> stn | Blick anhalten (hyperdirekter Weg) | angelegt | warum: Das frontale Augenfeld projiziert in den Subthalamuskern (Huerta 1986).
     -> ba_stamm_vorn | Blickziel | angelegt | warum: Frontale Augenfelder kreuzen im vorderen Stamm.
     -> hh_mt | Bewegung beachten | imbau | warum: Stanton 1995.
 
@@ -3926,7 +3890,7 @@ ZONE stirn | Stirnlappen | 9b7be6 | ort: 1300 600 0 | Vorn | macht: Denken, plan
       tut: Plant Blickfolgen im Gespräch, etwa abwechselnd Augen und Mund ansehen, und hält Blickregeln ein.
     -> st_fef | Blickfolge | imbau | warum: Das ergänzende Augenfeld steuert Blicke nach Regeln und Abfolgen (Stuphorn 2000).
     -> huegel | Blickziel | imbau
-    -> tuer | Blickschleife | imbau | warum: Das ergänzende Augenfeld speist wie das Augenfeld den Schweifkörper (Shook, Schlag-Rey und Lynch 1991).
+    -> tuer | Blickschleife | angelegt | warum: Das ergänzende Augenfeld speist wie das Augenfeld den Schweifkörper (Shook, Schlag-Rey und Lynch 1991).
 
   BEREICH praemotor | Untere prämotorische Rinde (Sprechlaute) | ort: 1050 0 1200
 
@@ -4063,13 +4027,14 @@ ZONE stirn | Stirnlappen | 9b7be6 | ort: 1300 600 0 | Vorn | macht: Denken, plan
       tut: Hält einen schon gestarteten Satz oder Laut in Sekundenbruchteilen an, etwa wenn er Anima unterbricht.
     -> stn | Stopp (hyperdirekter Weg) | imbau | zeit: Anhalten dauert etwa 200 ms (Logan und Cowan 1984) | warum: Das rechte untere Stirnhirn bremst über den Subthalamuskern alles (Aron 2007).
     -> st_presma | anhalten | angelegt
-    -> tuer | Auswahl zurückhalten (indirekter Weg) | imbau | warum: Beim Anhalten wirkt das rechte untere Stirnhirn neben dem hyperdirekten auch über den Streifenkörper (Jahfari 2011).
+    -> tuer | Auswahl zurückhalten (indirekter Weg) | angelegt | warum: Beim Anhalten wirkt das rechte untere Stirnhirn neben dem hyperdirekten auch über den Streifenkörper (Jahfari 2011).
 
     BAUSTEIN st_benennen | Gefühl in Worte fassen | ungetestet
       vorbild: Rechtes ventrolaterales Stirnhirn: Benennen eines Gefühls dämpft den Mandelkern (Lieberman 2007)
       tut: Gibt einem aufkommenden Gefühl einen Namen. Das dämpft es über das mittlere Stirnhirn.
     -> stirnhirn | benanntes Gefühl, dämpfen | imbau | warum: Benennen dämpft den Mandelkern über das mittlere Stirnhirn (Lieberman 2007).
     -> paket | Gefühlswort | angelegt
+    -> richtung | Gefühlswort und Stärke | angelegt | warum: Ein Gefühl bekommt erst beim Benennen ein Wort (Lieberman und andere 2007; Barrett 2017). Ersetzt die Gefühlsliste des aufgelösten Gefühlshauses (20.12.).
 
     BAUSTEIN st_umlenken | Umlenken bei Unerwartetem | angelegt
       vorbild: Rechte untere und mittlere Stirnwindung (IFG, MFG), Stirnknoten des ventralen Aufmerksamkeitsnetzes (Corbetta, Patel und Shulman 2008)
@@ -4173,8 +4138,6 @@ ZONE netze | Großhirnweite Netze | c9a050 | ort: 300 1350 0 | Über viele Zonen
 
   BEREICH nz_b_aufmerksam | Aufmerksamkeitsnetze | ort: -500 1600 350
 
-
-
   BEREICH nz_b_sprache | Sprachnetz | ort: 650 1100 1250
 
     BAUSTEIN nz_sprachnetz | Sprachnetz im Verbund | angelegt
@@ -4218,7 +4181,7 @@ ZONE netze | Großhirnweite Netze | c9a050 | ort: 300 1350 0 | Über viele Zonen
     -> ag | Inhalt halten | imbau | warum: Kurze Beta-Stöße steuern, wann Inhalte im Arbeitsgedächtnis gehalten oder gelöscht werden (Lundqvist 2016).
     -> links | Erwartung von oben | angelegt | warum: Vorhersagen erreichen die Hörrinde im Beta-Takt (Arnal und Giraud 2012).
     -> sehrinde | Erwartung von oben | imbau
-    -> tuer | Zustand halten | imbau | warum: Beta steht für das Beibehalten des jetzigen Zustands (Engel und Fries 2010).
+    -> tuer | Zustand halten | angelegt | warum: Beta steht für das Beibehalten des jetzigen Zustands (Engel und Fries 2010).
 
     BAUSTEIN nz_alpha | Ausblend-Takt | ungetestet
       vorbild: Alpha-Schwingung 8 bis 12 Hz, getaktet von Thalamus (Pulvinar, seitlicher Kniehöcker) und tiefen Rindenschichten; hemmt, was gerade nicht gebraucht wird (Jensen und Mazaheri 2010)
@@ -4231,11 +4194,11 @@ ZONE netze | Großhirnweite Netze | c9a050 | ort: 300 1350 0 | Über viele Zonen
       vorbild: Theta der Stirnmitte 4 bis 8 Hz aus Gürtelwindung und mittlerem Stirnhirn, gekoppelt an das Theta des Hippocampus; ordnet Gamma-Pakete im Arbeitsgedächtnis (Cavanagh und Frank 2014, Lisman und Jensen 2013). Das Theta im Hippocampus selbst macht li_mssept.
       tut: Gibt bei Konflikt und beim Behalten einen gemeinsamen Takt für Stirnhirn und Gedächtnis. In einen Takt passen nur wenige Einträge, darum hält Anima nur wenige Dinge zugleich.
     -> ag | Einträge im Takt ordnen | imbau | warum: Je Theta-Welle passen einige Gamma-Pakete, das begrenzt das Arbeitsgedächtnis (Lisman und Jensen 2013).
-    -> stirn | mehr Kontrolle nach Konflikt | imbau | warum: Das Theta der Stirnmitte meldet, dass Kontrolle nötig ist (Cavanagh und Frank 2014).
+    -> stirn | mehr Kontrolle nach Konflikt | angelegt | warum: Das Theta der Stirnmitte meldet, dass Kontrolle nötig ist (Cavanagh und Frank 2014).
     -> nz_gamma | Gamma-Pakete ordnen | imbau
     -> zh_reuniens | Takt zurück zum Hippocampus | imbau | warum: Das mittlere Stirnhirn erreicht den Hippocampus nur über den Nucleus reuniens (Vertes 2007, Ito 2015).
 
-    -> li_ca1 | Stirn und Hippocampus koppeln | imbau | warum: Jones und Wilson 2005. 19.12.: gedaechtnis doppelte den Hippocampus; gedaechtnis ist jetzt nur der Rindenspeicher, diese Hippocampus-Leitung hängt am Teilkern.
+    -> li_ca1 | Stirn und Hippocampus koppeln | angelegt | warum: Jones und Wilson 2005. 19.12.: gedaechtnis doppelte den Hippocampus; gedaechtnis ist jetzt nur der Rindenspeicher, diese Hippocampus-Leitung hängt am Teilkern.
     BAUSTEIN nz_langsamwelle | Tiefschlaf-Welle | ungetestet
       vorbild: Langsame Schwingung unter 1 Hz der Rinde im Tiefschlaf mit Auf- und Ab-Zuständen; koppelt Schlafspindeln der Thalamus-Torschale und Wellenstöße des Hippocampus (Steriade 1993, Staresina 2015)
       tut: Lässt im Tiefschlaf die ganze Rinde langsam an- und abschwellen. In jedem Anstieg treffen Spindel und Erinnerungsstoß zusammen, so wird der Tag gefestigt.
@@ -4247,8 +4210,8 @@ ZONE netze | Großhirnweite Netze | c9a050 | ort: 300 1350 0 | Über viele Zonen
     BAUSTEIN nz_limbisch | Wert-Netz | ungetestet
       vorbild: Limbisches Netz nach Yeo 2011: Augenhöhlen-Stirnhirn und Schläfenpol, über das Hakenbündel verbunden
       tut: Hält Wert, Personenwissen und Gefühlsbedeutung im Gleichtakt, damit Entscheidungen wissen, was jemandem wichtig ist.
-    -> st_ofc_med | Gleichtakt des limbischen Netzes | imbau | warum: Yeo 2011 (7-Netz-Lösung): Augenhöhlen-Stirnhirn und Schläfenpol.
-    -> st_ofc_lat | Gleichtakt des limbischen Netzes | imbau | warum: Yeo 2011 (7-Netz-Lösung): Augenhöhlen-Stirnhirn und Schläfenpol.
+    -> st_ofc_med | Gleichtakt des limbischen Netzes | angelegt | warum: Yeo 2011 (7-Netz-Lösung): Augenhöhlen-Stirnhirn und Schläfenpol.
+    -> st_ofc_lat | Gleichtakt des limbischen Netzes | angelegt | warum: Yeo 2011 (7-Netz-Lösung): Augenhöhlen-Stirnhirn und Schläfenpol.
     -> stirnhirn | Gleichtakt des limbischen Netzes | angelegt | warum: Yeo 2011 (7-Netz-Lösung): Augenhöhlen-Stirnhirn und Schläfenpol.
     -> personen | Gleichtakt des limbischen Netzes | angelegt | warum: Yeo 2011 (7-Netz-Lösung): Augenhöhlen-Stirnhirn und Schläfenpol.
     -> sl_sozialwissen | Gleichtakt des limbischen Netzes | angelegt | warum: Yeo 2011 (7-Netz-Lösung): Augenhöhlen-Stirnhirn und Schläfenpol.
@@ -4259,7 +4222,7 @@ ZONE netze | Großhirnweite Netze | c9a050 | ort: 300 1350 0 | Über viele Zonen
 
 ABLAUF Schnell vor langsam | Ein Knall erreicht den Mandelkern über den Notfall-Nebenweg nach etwa 12 ms (bei der Ratte gemessen). Der Inhalt eines Satzes kommt erst nach 300 bis 400 ms über das Sprachverstehen. Erst der schnelle Schreck, dann das Verstehen. | kette: nerv>kern, kern>colli, colli>neben, neben>mandel, lesen>mandel
 
-ABLAUF Gefühl entsteht | Der Mandelkern bewertet, der Hypothalamus stellt den Körper ein und löst Hormone aus, die Inselrinde spürt das und macht das erlebte Gefühl daraus. Etwas später (unser Schätzwert 0,35 s) ordnet das Stirnhirn ein und dämpft. | kette: mandel>antrieb, antrieb>hormone, antrieb>insel, hormone>insel, insel>gefhaus, insel>stirnhirn, mandel>stirnhirn, stirnhirn>antrieb, stirnhirn>mandel
+ABLAUF Gefühl entsteht | Der Mandelkern bewertet, der Hypothalamus stellt den Körper ein und löst Hormone aus, die Inselrinde spürt das und macht das erlebte Gefühl daraus. Etwas später (unser Schätzwert 0,35 s) ordnet das Stirnhirn ein und dämpft. | kette: mandel>antrieb, antrieb>hormone, antrieb>insel, hormone>insel, insel>st_benennen, insel>stirnhirn, mandel>stirnhirn, stirnhirn>antrieb, stirnhirn>mandel
 
 ABLAUF Beruhigen von oben | Zusammenhang aus dem Gedächtnis und das Stirnhirn bremsen den Mandelkern. Fehlen beide, wird ein Alarm nie durch den Zusammenhang gelöscht. | kette: gedaechtnis>mandel, stirnhirn>mandel, stirn>stirnhirn
 
@@ -4445,7 +4408,7 @@ function los(){
  wege.querySelectorAll("[data-weg]").forEach(b=>b.onclick=()=>starte(b.dataset.weg));
  // ---- Vorschau-Wahl oben/unten
  const vw=document.getElementById("vorschauwahl");
- const lage=k=>{steuer.className=k;setTimeout(()=>dispatchEvent(new Event("resize")),0);vw.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lage===k));try{history.replaceState(null,"","#"+k);}catch(e){}};
+ const lage=k=>{steuer.className=k;setTimeout(()=>dispatchEvent(new Event("resize")),0);vw.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lage===k));if(!vw.hidden)try{history.replaceState(null,"","#"+k);}catch(e){}};
  vw.innerHTML=`<b>${T.vorschau}</b><button data-lage="oben">${T.oben}</button><button data-lage="unten">${T.unten}</button>`;
  vw.querySelectorAll("button").forEach(b=>b.onclick=()=>lage(b.dataset.lage));
  lage(location.hash==="#unten"?"unten":"oben");

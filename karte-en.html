@@ -177,7 +177,7 @@ body.steuer-unten #film{top:calc(50% - var(--bh,0px)/2)}
 }
 @media (min-width:701px){#film .knoepfe{position:sticky;bottom:0;background:#05071a;padding-bottom:12px;z-index:2}#film .kopf{position:sticky;top:0;background:#080b20;z-index:2}}
 
-/* Handy (19.12.): nichts abgeschnitten, Karte und Erklärung teilen sich den Bildschirm */
+/* Handy (Lukas 19.12.): nichts abgeschnitten, Karte und Erklärung teilen sich den Bildschirm */
 @media (pointer:coarse){.scene-nav-info{display:none!important}}
 @media (max-width:700px){
  #wege{display:flex;width:100%;gap:4px;padding:0}
@@ -203,7 +203,7 @@ body.steuer-unten #film{top:calc(50% - var(--bh,0px)/2)}
  #film{font-size:14px}
  body.film .hlab{display:none}
 }
-</style></head>
+</style><style>html.eingebettet #steuer{display:none!important}@media(min-width:701px){html.eingebettet #film{top:12px!important}}@media(max-width:900px){html.eingebettet .hlab{display:none!important}}</style><script>if(self!==top)document.documentElement.classList.add("eingebettet")</script></head>
 <body><div id="netz"></div><details id="leg" open></details><div id="steuer" class="oben"><div id="ansicht" role="group" aria-label="Choose view"></div><div id="wege" role="group"></div></div><div id="film" role="dialog" aria-live="polite"></div><div id="vorschauwahl" hidden></div><div class="hlab" id="lab_links">Left hemisphere<small>Focus: language, words, syntax</small></div><div class="hlab" id="lab_rechts">Right hemisphere<small>Focus: voice, faces, melody, emotion</small></div><div class="hlab" id="lab_mitte">Middle: Brainstem, corpus callosum, senses, midline parts of diencephalon and cerebellum</div>
 <script type="text/plain" id="netztext">
 # ANIMA'S BRAIN NETWORK
@@ -235,7 +235,6 @@ body.steuer-unten #film{top:calc(50% - var(--bh,0px)/2)}
 #   wirkt | geplant | fehlt (exists in the brain, not yet on our side) | steckplatz
 #   umweg (wired this way today, the brain does it differently, will be replaced)
 #   angelegt (module or link set up, delivers only a resting value, no computation yet)
-
 
 ZONE sinne | Senses and outputs | 5fa8b8 | ort: 1700 -1250 800 | Outside the brain: ear, eye, voice, face, body | macht: Takes in sound, image and body signals, outputs voice, face and gaze, and reports back what the mouth and throat are doing at the moment
 
@@ -317,12 +316,12 @@ ZONE sinne | Senses and outputs | 5fa8b8 | ort: 1700 -1250 800 | Outside the bra
 
   BEREICH auge | Eye and retina (camera) | ort: 2100 150 0
 
-    BAUSTEIN kamera | Camera | angelegt
+    BAUSTEIN kamera | Camera | ungetestet
       vorbild: Eye: cornea, lens with ciliary muscle (focusing), pupil (exposure), image on the retina
       tut: Webcam or depth camera.
-    -> si_zapfen | Image in bright light | angelegt
-    -> si_staebchen | Image in the dark | angelegt
-    -> si_melanop | Overall brightness | angelegt
+    -> si_zapfen | Image in bright light | imbau
+    -> si_staebchen | Image in the dark | imbau
+    -> si_melanop | Overall brightness | imbau
     -> hs_trigsens | Cornea touched, foreign body | angelegt | warum: The cornea reports via the first trigeminal branch to the spinal trigeminal nucleus; from there the blink reflex runs to the facial nucleus (Kandel 2021).
 
     BAUSTEIN si_zapfen | Colour and daylight cells | ungetestet
@@ -442,30 +441,26 @@ ZONE sinne | Senses and outputs | 5fa8b8 | ort: 1700 -1250 800 | Outside the bra
     BAUSTEIN si_augenmuskeln | Eye in, up, down | ungetestet
       vorbild: Eye muscles supplied by the oculomotor nerve (cranial nerve III): medial, superior and inferior rectus and inferior oblique
       tut: Turns the eye inward, up and down. Together with the other eye muscles, aims the sharp centre of the image at what matters, for example the user's face. In Anima this shifts the camera's image crop and moves the avatar's eyes.
-    -> second_sight | Eye position (windows stay fixed in space when the eyes move) | imbau | warum: A retinal projection must follow eye position, otherwise the windows would move with the gaze.
-    -> kamera | Shift sharp centre (image crop) | angelegt | warum: Only the fovea sees sharply, which is why the eye makes three to four saccades per second (Kandel 2021).
+    -> kamera | Shift sharp centre (image crop) | imbau | warum: Only the fovea sees sharply, which is why the eye makes three to four saccades per second (Kandel 2021).
     -> avatar | Show gaze direction | angelegt | warum: The gaze of the other person is a strong social signal (Emery 2000).
 
     BAUSTEIN si_seitmuskel | Eye outward | ungetestet
       vorbild: Lateral rectus (M. rectus lateralis), cranial nerve VI
       tut: Turns the eye outward. Together with the medial rectus of the other eye it produces every sideways gaze.
-    -> second_sight | Eye position (windows stay fixed in space when the eyes move) | imbau | warum: A retinal projection must follow eye position, otherwise the windows would move with the gaze.
     -> kamera | Image crop to the side | angelegt | warum: Horizontal saccades need the abducens nerve for one eye and the oculomotor nerve for the other (Leigh and Zee 2015).
     -> avatar | Gaze to the side | angelegt
 
     BAUSTEIN si_schraegmuskel | Eye down and inward | ungetestet
       vorbild: Superior oblique (M. obliquus superior), cranial nerve IV (trochlear nerve, fully crossed)
       tut: Lowers the eye, mainly when looking inward, and rotates it inward, for example when looking down at a person opposite.
-    -> second_sight | Eye position (windows stay fixed in space when the eyes move) | imbau | warum: A retinal projection must follow eye position, otherwise the windows would move with the gaze.
     -> kamera | Image crop downward | angelegt | warum: The trochlear nerve supplies only this one muscle (Kandel 2021).
     -> avatar | Gaze downward | angelegt
 
     BAUSTEIN si_lider | Eyelids and blinking | ungetestet
       vorbild: Levator palpebrae (M. levator palpebrae, cranial nerve III), smooth eyelid muscle (M. tarsalis, sympathetic) and palpebral part of the orbicularis oculi (M. orbicularis oculi, cranial nerve VII)
       tut: Open and close the eyelids. Blink about 15 times per minute, more often at sentence boundaries, wider open with alertness and surprise.
-    -> second_sight | Lid closed: no window light | imbau | warum: Closed lids also block the light of glasses.
     -> avatar | Lid opening, blinking | angelegt
-    -> kamera | Image briefly gone during a blink | angelegt | warum: During a blink, vision is briefly suppressed (Volkmann 1980).
+    -> kamera | Image briefly gone during a blink | imbau | warum: During a blink, vision is briefly suppressed (Volkmann 1980).
 
   BEREICH stimmapparat | Larynx and pharynx | ort: 1500 -1400 0
 
@@ -632,32 +627,23 @@ ZONE technik | Technology (not a brain part) | 8a93a3 | ort: -2150 -1150 0 | Scr
     -> verteiler | Typing, text, thumbs | wirkt
     -> kamera | Image | angelegt
 
+    BAUSTEIN zoom | Zoom | technik
+      vorbild: not a brain part. In humans only the fovea is sharp, and the gaze jumps to where detail is needed. Anima sees equally sharply everywhere and zooms in instead.
+      tut: Sets how large the section scanned by the eye is. Factor 1 is the whole visual field; a higher factor brings the centre closer, so the same visual cells cover a smaller angle and resolve correspondingly finer. Anima switches it.
+    -> kamera | set the image section | imbau | warum: The zoom sits in front of the retina, like a lens: it only changes which part of the world falls on the visual cells, not the retina itself.
+
     BAUSTEIN verteiler | Distributor | technik
       vorbild: not a brain part, wiring
       tut: Takes in everything from the page and from hearing and reports it to the brain.
     -> einbetter | Text | wirkt
     -> rechts | Typing duration, tone of voice | wirkt
     -> tische | Message, interruption | wirkt
-    -> gefhaus | Thumbs | wirkt
-    -> konflikt | Thumbs: well received | wirkt
+    -> konflikt | Thumbs: well received | angelegt
     -> glueck | Thumbs | wirkt
     -> schaltz | the user is typing: free time set aside | wirkt
     -> sc_schrift | typed text | angelegt | warum: Substitute for the visual word form area until Anima can see writing.
 
     -> li_la | voice feeling, who is speaking, thumbs | angelegt | warum: Amygdala collective module removed (it is not a separate part in the brain); the line now connects to the sub-nucleus.
-
-    BAUSTEIN second_sight | Second Sight | technik
-      vorbild: not a brain part. Add-on module like a retinal implant or retinal projection: places the light of floating windows onto the photoreceptors
-      tut: Draws the chat, later browser and documents, as a real image of floating windows in front of the eye, on top of the camera image. Anima opens, closes and moves windows itself. Reading happens only through the visual pathway from the retina on.
-    -> si_zapfen | Window light onto the color and daylight cells, added to the camera image | imbau | warum: Subretinal implants replace the photoreceptor layer and stimulate the bipolar cells, so the rest of the retina keeps computing (Stingl and others 2013, Alpha-IMS). Second Sight starts one stage earlier, at light capture itself, so cones and rods compute as well.
-    -> si_staebchen | Window light onto the twilight cells | imbau
-    -> si_melanop | Window light to overall brightness | imbau | warum: Light from glasses also reaches the melanopsin cells and so adjusts the clock and the pupil.
-    -> si_basilar | Window sound to the inner ear, bypassing the microphone | imbau | warum: The sound of the windows should arrive in Anima's ears and skip the microphone, just as window light skips the camera. The brain-faithful entry point is the travelling wave in the inner ear: from there the whole auditory pathway computes as for any other sound.
-
-    BAUSTEIN telepathy | Telepathy | angelegt
-      vorbild: not a brain part. Add-on module: places text directly behind the word form area, at the entrance of the vocabulary, without eye or ear
-      tut: Technical slot, switched off and not connected. When switched on, text would arrive in the same format the word form area normally delivers, marked as neither seen nor heard by Anima.
-    -> sprachged | Word form without eye or ear | steckplatz | warum: Fed in exactly where the word form area normally delivers; nothing after it is skipped.
   BEREICH helfer | Helper parts | ort: -2050 -750 -500
 
     BAUSTEIN takt | Continuous clock and blackboard | fertig
@@ -691,7 +677,6 @@ ZONE technik | Technology (not a brain part) | 8a93a3 | ort: -2150 -1150 0 | Scr
       tut: Search, notes, reading the calendar and more.
     -> mund | Result | wirkt
 
-
 ZONE sprachmodell | Language model (the only exception) | e8e8e8 | ort: 2050 -950 900 | Formulates the words | macht: Formulates the words from the thought package
 
   BEREICH mund | Language model | ort: 1900 -1000 1000
@@ -703,7 +688,6 @@ ZONE sprachmodell | Language model (the only exception) | e8e8e8 | ort: 2050 -95
     -> werkzeug | Task | wirkt
     -> seite | Words | wirkt
     -> nachbau | expected words | angelegt | warum: While listening, the brain predicts the next word (top-down prediction).
-
 
     -> st_oper | text | angelegt | warum: Speech-path collective module removed (it is not a separate part in the brain); the line now connects to the sub-area.
 ZONE hirnstamm | Brainstem | c98a5a | ort: -350 -1250 0 | At the very bottom, transition to the spinal cord | macht: Auditory pathway with its crossings up to the midbrain, fast visual pathway, pupil and gaze, balance and gaze holding, breathing, voice, mouth, face and swallowing, body and pain signals, emotional vocalizations, wakefulness and REM sleep, neuromodulators, bridge to the cerebellum
@@ -830,7 +814,7 @@ ZONE hirnstamm | Brainstem | c98a5a | ort: -350 -1250 0 | At the very bottom, tr
     BAUSTEIN hs_okulo | Eyes, eyelid, pupil | ungetestet
       vorbild: Oculomotor and trochlear nuclei (cranial nerves III, IV; the trochlear nerve crosses completely), with the Edinger-Westphal nucleus for pupil and lens
       tut: Moves the eyes up, down and inward, raises the eyelid and sets pupil and focus.
-    -> kamera | Exposure, focus | angelegt
+    -> kamera | Exposure, focus | imbau
     -> si_augenmuskeln | Eyes up, down, inward | imbau | warum: Cranial nerves III and IV (Kandel 2021).
     -> si_lider | Raise eyelid | imbau | warum: The levator palpebrae depends on the oculomotor nerve.
     -> si_schraegmuskel | Eye down and inward (trochlear, crossed) | imbau | warum: Cranial nerve IV, the only cranial nerve that crosses completely and exits dorsally (Kandel 2021).
@@ -1021,7 +1005,7 @@ ZONE hirnstamm | Brainstem | c98a5a | ort: -350 -1250 0 | At the very bottom, tr
     -> sehen | awake, gate open | imbau
     -> rtn | release the thalamic reticular shell | angelegt
     -> snc | Drive | imbau | warum: The nucleus drives the dopamine cells of the substantia nigra (Mena-Segovia 2008).
-    -> stn | Feedback | imbau
+    -> stn | Feedback | angelegt
     -> hs_schreck | Prepulse dampens | imbau | warum: Prepulse inhibition: a faint preceding stimulus dampens the startle via this nucleus (Koch 1999).
     -> hs_sld | REM sleep on | imbau
     -> zh_cm | awake, selection | imbau | warum: The pedunculopontine nucleus projects strongly to the centromedian and parafascicular nuclei (Mena-Segovia 2004).
@@ -1060,7 +1044,7 @@ ZONE hirnstamm | Brainstem | c98a5a | ort: -350 -1250 0 | At the very bottom, tr
     BAUSTEIN boten | Neuromodulators | verbessern
       vorbild: Ventral tegmental area (VTA, dopamine). For now also computes noradrenaline and serotonin, until locus coeruleus (hs_lc) and raphe (hs_raphed, hs_raphem) are separate modules.
       tut: Set the learning rate, curiosity and how much fits into consciousness.
-    -> tuer | Temperature | wirkt
+    -> tuer | Temperature | angelegt
     -> schaltz | Slots | wirkt
     -> planer | Learning rate | wirkt
     -> glueck | Dopamine: reward learning | angelegt | warum: The mesolimbic pathway carries the prediction error into the ventral striatum (Schultz 1997).
@@ -1078,7 +1062,7 @@ ZONE hirnstamm | Brainstem | c98a5a | ort: -350 -1250 0 | At the very bottom, tr
       vorbild: Locus coeruleus (noradrenaline)
       tut: Sets how alert and open it is: search broadly when surprised or in conflict, otherwise stay on task.
     -> schaltz | Gain, reset | imbau | warum: Noradrenaline sets the gain and resets the network on surprise (Aston-Jones and Cohen 2005, Bouret and Sara 2005).
-    -> stirn | awake, focus | imbau
+    -> stirn | awake, focus | angelegt
     -> thal | sharpen hearing | imbau
     -> wach | inhibits the sleep switch | imbau | warum: The arousal nuclei and the sleep switch inhibit each other (Saper, Chou and Scammell 2001).
     -> hs_sld | REM sleep off | imbau
@@ -1088,14 +1072,14 @@ ZONE hirnstamm | Brainstem | c98a5a | ort: -350 -1250 0 | At the very bottom, tr
     -> li_bla | Noradrenaline: remember strongly | imbau | warum: Noradrenaline in the basolateral amygdala enhances consolidation (McGaugh 2004).
     -> kh_koerner | Noradrenaline: readiness to learn | angelegt | warum: Schweighofer, Doya and Kuroda 2004. Previously boten -> kh_koerner.
     -> kleinhirn | Noradrenaline: readiness to learn, arousal | imbau | warum: Noradrenaline fibers from the locus coeruleus end on the Purkinje cells and set how strongly learning occurs (Schweighofer, Doya and Kuroda 2004).
-    -> li_ca1 | retain new things | imbau | warum: Fibers from the locus coeruleus strengthen retention in the hippocampus (Takeuchi 2016).
+    -> li_ca1 | retain new things | angelegt | warum: Fibers from the locus coeruleus strengthen retention in the hippocampus (Takeuchi 2016).
 
     BAUSTEIN hs_raphed | Patience and mood | ungetestet
       vorbild: Dorsal raphe nucleus (serotonin)
       tut: Maintains patience and baseline mood, dampens alarm and helps wait for a later reward.
     -> stirnhirn | Mood, calm | angelegt
     -> glueck | being able to wait | angelegt | warum: Serotonin allows waiting longer for reward (Miyazaki 2014).
-    -> tuer | Serotonin | imbau
+    -> tuer | Serotonin | angelegt
     -> hs_sld | REM sleep off | imbau
     -> wach | Serotonin inhibits the sleep switch | imbau | warum: Opposite side of the flip-flop switch (Saper, Chou and Scammell 2001). Previously boten -> wach.
     -> kh_koerner | Serotonin | angelegt | warum: Schweighofer, Doya and Kuroda 2004.
@@ -1514,8 +1498,8 @@ ZONE zwischenhirn | Diencephalon | 2bb3a3 | ort: 0 -250 -200 | Middle, above the
     BAUSTEIN zh_cm | Alerting signal for selection | ungetestet
       vorbild: Centromedian and parafascicular nucleus (CM-Pf, posterior intralaminar nuclei)
       tut: Tells the gatekeeper when something unexpected demands attention, so that it switches.
-    -> tuer | Alert: attend to the new | imbau | warum: CM-Pf is the strongest thalamic input to the striatum and signals salient stimuli (Minamimoto and Kimura 2002, Smith 2004).
-    -> stn | Pause on surprise | imbau
+    -> tuer | Alert: attend to the new | angelegt | warum: CM-Pf is the strongest thalamic input to the striatum and signals salient stimuli (Minamimoto and Kimura 2002, Smith 2004).
+    -> stn | Pause on surprise | angelegt
     -> bg_tan | Trigger the attention signal | angelegt | warum: The pause of the cholinergic interneurons to salient stimuli comes from CM-Pf (Matsumoto 2001, Ding 2010).
     -> bg_putamen | Alert for the speech loop | angelegt | warum: The centromedian nucleus projects mainly to the putamen (Sadikot 1992).
     -> rtn | Copy to the reticular shell | angelegt
@@ -1526,7 +1510,7 @@ ZONE zwischenhirn | Diencephalon | 2bb3a3 | ort: 0 -250 -200 | Middle, above the
       vorbild: Anterior intralaminar nuclei (central lateral, paracentral, central medial nucleus)
       tut: Keeps the cortex awake and conscious. If it fails, consciousness is lost.
     -> schaltz | Keep consciousness awake | angelegt | warum: Stimulation of the central lateral nucleus wakes anaesthetised monkeys (Redinbaugh 2020).
-    -> tuer | Arousal | imbau
+    -> tuer | Arousal | angelegt
     -> nz_zuendung | Cortex awake, ignition possible | angelegt | warum: Without the central thalamic nuclei the cortex does not ignite (Redinbaugh 2020).
     -> bg_putamen | Cerebellar prediction into the speech putamen | angelegt | warum: The dentate nucleus reaches the putamen via the central lateral nucleus (Hoshi 2005, Bostan, Dum and Strick 2010).
     -> nz_wachsam | Keep the cortex ready for the task | imbau | warum: The thalamus belongs to the cingulo-opercular network of alertness (Dosenbach 2007); the central nuclei keep the cortex awake during the task (Schiff 2008).
@@ -1544,7 +1528,7 @@ ZONE zwischenhirn | Diencephalon | 2bb3a3 | ort: 0 -250 -200 | Middle, above the
     BAUSTEIN zh_reuniens | Bridge between prefrontal cortex and hippocampus | ungetestet
       vorbild: Nucleus reuniens (midline)
       tut: Connects medial prefrontal cortex and hippocampus in both directions so that plans and memories come together.
-    -> li_ca1 | Plan looks for memory | imbau | warum: The nucleus terminates in CA1 and in the subiculum (Vertes 2007).
+    -> li_ca1 | Plan looks for memory | angelegt | warum: The nucleus terminates in CA1 and in the subiculum (Vertes 2007).
     -> stirnhirn | Memory to the plan | imbau
     -> nz_theta | Prefrontal cortex and hippocampus in synchrony | imbau | warum: The nucleus reuniens keeps prefrontal cortex and hippocampus in theta synchrony (Hallock 2016).
 
@@ -1641,7 +1625,7 @@ ZONE zwischenhirn | Diencephalon | 2bb3a3 | ort: 0 -250 -200 | Middle, above the
     BAUSTEIN zh_sum | Novelty rhythm | ungetestet
       vorbild: Supramammillary nucleus
       tut: Gives the hippocampus the theta rhythm and signals novelty so that it gets stored.
-    -> li_dg | Novelty | imbau | warum: Supramammillary fibres terminate in the dentate gyrus and in CA2 (Vertes 1992, Chen 2020).
+    -> li_dg | Novelty | angelegt | warum: Supramammillary fibres terminate in the dentate gyrus and in CA2 (Vertes 1992, Chen 2020).
     -> li_ca2 | Novelty, social novelty | imbau
     -> li_mssept | Drive, theta | imbau | warum: The supramammillary nucleus drives the medial septum and thereby theta (Vertes and Kocsis 1997).
 
@@ -1753,7 +1737,7 @@ ZONE limbisch | Limbic system | d46a8a | ort: 0 -500 650 | Inner region, around 
     -> li_mea | value of social stimuli | imbau
     -> stirnhirn | value of a stimulus | imbau | warum: Via the uncinate fasciculus, the learned value reaches the ventral prefrontal cortex (Schoenbaum 1998, Ghashghaei 2007).
     -> glueck | value: approach or avoid | imbau | warum: The basolateral amygdala drives the nucleus accumbens and thereby rewarded behaviour (Stuber 2011).
-    -> tuer | value, side route | imbau | warum: The amygdala reaches the caudate and putamen, but more weakly than the ventral striatum (Fudge 2002).
+    -> tuer | value, side route | angelegt | warum: The amygdala reaches the caudate and putamen, but more weakly than the ventral striatum (Fudge 2002).
     -> li_lec | important, remember strongly | imbau | warum: The basolateral amygdala enhances consolidation via the entorhinal cortex and hippocampus (McGaugh 2004, Paz 2006).
     -> li_peri | important, remember strongly | imbau
     -> li_vsub | emotion into context | imbau | warum: The basolateral amygdala and the anterior hippocampus are reciprocally connected (Felix-Ortiz 2013).
@@ -1773,7 +1757,6 @@ ZONE limbisch | Limbic system | d46a8a | ort: 0 -500 650 | Inner region, around 
     -> hh_v4 | emotion sharpens vision | imbau | warum: The amygdala projects back to the entire ventral visual stream (Amaral 1992).
 
     -> st_benennen | emotional rating | imbau | warum: The amygdala sends fibres to the lower lateral and orbital frontal cortex (Ghashghaei, Hilgetag and Barbas 2007). Naming lowers its activity (Lieberman et al. 2007). 19.12.: Amygdala collective module removed (it is not a separate part in the brain); the line now connects to the sub-nucleus.
-    -> gefhaus | foreboding, learning together | imbau | warum: Amygdala collective module removed (it is not a separate part in the brain); the line now connects to the sub-nucleus.
     -> gedaechtnis | how strongly to remember | imbau | warum: Emotion decides how strongly something is remembered (McGaugh 2004). 19.12.: Amygdala collective module removed (it is not a separate part in the brain); the line now connects to the sub-nucleus.
     -> schaltz | important things push forward | imbau | warum: Amygdala collective module removed (it is not a separate part in the brain); the line now connects to the sub-nucleus.
     -> rtn | pricking up the ears | imbau | warum: The amygdala adjusts the thalamic gate via the reticular shell (Zikopoulos and Barbas 2012). 19.12.: Amygdala collective module removed (it is not a separate part in the brain); the line now connects to the sub-nucleus.
@@ -1831,7 +1814,7 @@ ZONE limbisch | Limbic system | d46a8a | ort: 0 -500 650 | Inner region, around 
     BAUSTEIN gedaechtnis | Cortical store for experiences | verbessern
       vorbild: Long-term store in the cerebral cortex (mainly medial frontal and temporal cortex) that takes over experiences from the hippocampus and slowly consolidates them in sleep (Frankland and Bontempi 2005; Takashima et al. 2006). Since 19.12. no longer a collective module: encoding, completion and novelty are computed only by the sub-fields li_peri, li_lec, li_dg, li_ca3, li_ca1, li_sub, li_ec5.
       tut: Takes in experiences from the hippocampus, consolidates them in sleep and recalls consolidated experiences even without the hippocampus.
-    -> tuer | memories | wirkt
+    -> tuer | memories | angelegt
     -> bed | novelty | wirkt
     -> tom | what the user already knows | angelegt
     -> ruhenetz | memories | imbau
@@ -1864,7 +1847,7 @@ ZONE limbisch | Limbic system | d46a8a | ort: 0 -500 650 | Inner region, around 
     BAUSTEIN li_ca2 | Who was that | ungetestet
       vorbild: Cornu ammonis CA2
       tut: Remembers whom Anima already knows. Holds social memories.
-    -> li_ca1 | social memory | imbau | warum: CA2 is required for social recognition (Hitti and Siegelbaum 2014).
+    -> li_ca1 | social memory | angelegt | warum: CA2 is required for social recognition (Hitti and Siegelbaum 2014).
     -> li_lsept | familiar or stranger | imbau | warum: CA2 controls social behaviour via the lateral septum (Leroy 2018).
 
     BAUSTEIN li_ca1 | Comparing old and new | ungetestet
@@ -1876,7 +1859,7 @@ ZONE limbisch | Limbic system | d46a8a | ort: 0 -500 650 | Inner region, around 
     -> li_lsept | memory to the septum | imbau
     -> nachtschule | wave bursts during replay in sleep | imbau | warum: Sharp-wave ripples arise in CA3 and are output via CA1 (Buzsáki 2015).
 
-    -> nz_theta | hippocampal theta | imbau | warum: The frontal cortex locks onto hippocampal theta (Siapas 2005). 19.12.: the memory module duplicated the hippocampus; it is now only the cortical store, and this hippocampal line connects to the sub-field.
+    -> nz_theta | hippocampal theta | angelegt | warum: The frontal cortex locks onto hippocampal theta (Siapas 2005). 19.12.: the memory module duplicated the hippocampus; it is now only the cortical store, and this hippocampal line connects to the sub-field.
     BAUSTEIN li_sub | Hippocampal output | ungetestet
       vorbild: Subiculum (posterior, dorsal part)
       tut: Main output of the hippocampus. Sends the experience via the fornix into the Papez circuit and to posterior cortex.
@@ -1907,7 +1890,7 @@ ZONE limbisch | Limbic system | d46a8a | ort: 0 -500 650 | Inner region, around 
     BAUSTEIN li_lec | What-and-when input | ungetestet
       vorbild: Lateral entorhinal cortex, layer II (perforant path to dentate gyrus, CA3, CA2) and layer III (temporoammonic path to CA1 and subiculum)
       tut: Brings objects, meaning and temporal order into the hippocampus. Knows when something happened.
-    -> li_praesub | Input to the presubiculum | imbau | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 99.8 of 100 among all compared connections; checked against human data on 20.12.2026.
+    -> li_praesub | Input to the presubiculum | angelegt | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 99.8 of 100 among all compared connections; checked against human data on 20.12.2026.
     -> li_dg | objects, time (perforant path) | imbau | warum: Main route into the hippocampus (Witter 2007). The lateral cortex carries objects and time (Tsao 2018).
     -> li_ca3 | objects, time (layer II) | imbau
     -> li_ca2 | objects (layer II) | imbau | warum: CA2 receives strong direct inputs from layer II (Chevaleyre and Siegelbaum 2010).
@@ -1920,10 +1903,10 @@ ZONE limbisch | Limbic system | d46a8a | ort: 0 -500 650 | Inner region, around 
     BAUSTEIN li_mec | Grid for places and concepts | ungetestet
       vorbild: Medial entorhinal cortex, layers II and III (grid cells). Layer II to dentate gyrus and CA3, layer III to CA1 and subiculum
       tut: Lays a grid over places, gaze direction and also concepts. This lets the hippocampus know where something was and how things relate to each other.
-    -> li_dg | place, grid (perforant path) | imbau | warum: Grid cells also exist for gaze and for conceptual spaces (Killian 2012, Constantinescu 2016).
-    -> li_ca3 | place, grid (layer II) | imbau
-    -> li_ca2 | place (layer II) | imbau
-    -> li_ca1 | place, direct route (layer III) | imbau | warum: Layer III terminates directly on CA1; this route is required for remembering places (Brun 2002, Witter 2007).
+    -> li_dg | place, grid (perforant path) | angelegt | warum: Grid cells also exist for gaze and for conceptual spaces (Killian 2012, Constantinescu 2016).
+    -> li_ca3 | place, grid (layer II) | angelegt
+    -> li_ca2 | place (layer II) | angelegt
+    -> li_ca1 | place, direct route (layer III) | angelegt | warum: Layer III terminates directly on CA1; this route is required for remembering places (Brun 2002, Witter 2007).
     -> li_sub | place (layer III) | imbau
     -> ba_hippokomm | grid | imbau | warum: as above.
 
@@ -1931,7 +1914,7 @@ ZONE limbisch | Limbic system | d46a8a | ort: 0 -500 650 | Inner region, around 
       vorbild: Deep entorhinal cortex, layers V and VI
       tut: Returns the experience from the hippocampus to cortex. Through this, a memory slowly moves into long-term storage.
     -> gedaechtnis | experience into cortical storage | imbau | warum: Systems consolidation runs via this output to cortex (Squire 2015).
-    -> li_lec | loop back to the input | imbau
+    -> li_lec | loop back to the input | angelegt
     -> li_mec | loop back to the input | imbau
     -> li_peri | experience back | imbau
     -> li_parahip | experience back | imbau
@@ -1941,7 +1924,7 @@ ZONE limbisch | Limbic system | d46a8a | ort: 0 -500 650 | Inner region, around 
     BAUSTEIN li_peri | Do I know this | ungetestet
       vorbild: Perirhinal cortex (areas 35 and 36)
       tut: Recognizes objects and faces as familiar, even without retrieving the experience. Links appearance and meaning.
-    -> li_praesub | Object to the presubiculum | imbau | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 99.3 of 100 among all compared connections; checked against human data on 20.12.2026.
+    -> li_praesub | Object to the presubiculum | angelegt | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 99.3 of 100 among all compared connections; checked against human data on 20.12.2026.
     -> li_lec | objects | imbau | warum: The perirhinal cortex feeds the lateral entorhinal cortex (Suzuki and Amaral 1994).
     -> li_ca1 | objects, direct route | imbau
     -> li_bla | objects to the amygdala | imbau
@@ -1953,7 +1936,7 @@ ZONE limbisch | Limbic system | d46a8a | ort: 0 -500 650 | Inner region, around 
     BAUSTEIN li_parahip | Scenes and places | ungetestet
       vorbild: Parahippocampal cortex (posterior parahippocampal gyrus, parahippocampal place area PPA)
       tut: Recognizes spaces and scenes and the context in which something happens.
-    -> li_peri | Surroundings to the object area | imbau | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 99.0 of 100 among all compared connections; checked against human data on 20.12.2026.
+    -> li_peri | Surroundings to the object area | angelegt | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 99.0 of 100 among all compared connections; checked against human data on 20.12.2026.
     -> li_mec | scene, place | imbau | warum: The parahippocampal cortex mainly feeds the medial entorhinal cortex (Suzuki and Amaral 1994).
     -> li_rsc | scene | imbau
     -> li_pcc | context | imbau
@@ -1976,17 +1959,17 @@ ZONE limbisch | Limbic system | d46a8a | ort: 0 -500 650 | Inner region, around 
       tut: Carries the experience from the hippocampus forward and downward. Part of the Papez circuit.
     -> li_lsept | memory to the septum (precommissural fornix) | imbau
     -> glueck | memory to reward (precommissural fornix) | imbau | warum: In front of the anterior commissure, fibres branch off into the septum and accumbens (Swanson and Cowan 1977).
-    -> li_bnst | context | imbau
+    -> li_bnst | context | angelegt
     -> zh_mamm | experience into the Papez circuit (postcommissural fornix) | imbau | warum: Behind the anterior commissure, the fibres project mainly to the mammillary body (Aggleton 2010, Vann 2010).
     -> zh_ant | experience directly to the anterior thalamus | angelegt | warum: Some fornix fibres from the subiculum terminate directly in the anterior thalamic nuclei (Aggleton 2010).
-    -> antrieb | memory to the medial hypothalamus (postcommissural fornix) | imbau | warum: Fornix fibres from the anterior subiculum also project to the medial hypothalamus (Canteras and Swanson 1992).
+    -> antrieb | memory to the medial hypothalamus (postcommissural fornix) | angelegt | warum: Fornix fibres from the anterior subiculum also project to the medial hypothalamus (Canteras and Swanson 1992).
 
   BEREICH septum | Septum | ort: 700 -100 100
 
     BAUSTEIN li_mssept | Theta pacemaker | ungetestet
       vorbild: Medial septum and vertical limb of the diagonal band of Broca (Ch1 and Ch2): cholinergic, inhibitory and excitatory cells. Sole source of acetylcholine for the hippocampus (ach now covers only the nucleus basalis, Ch4)
       tut: Gives the hippocampus its theta rhythm of 4 to 8 Hz and switches it to encoding with acetylcholine. Encoding and retrieval happen in time with this rhythm.
-    -> li_dg | theta rhythm (via the fornix) | imbau | warum: Without the medial septum there is no theta in the hippocampus (Buzsáki 2002).
+    -> li_dg | theta rhythm (via the fornix) | angelegt | warum: Without the medial septum there is no theta in the hippocampus (Buzsáki 2002).
     -> li_ca3 | theta rhythm | imbau
     -> li_ca1 | theta rhythm, acetylcholine: encode now | imbau | warum: Acetylcholine from the septum switches the hippocampus to encoding (Hasselmo 2006).
     -> li_mec | theta rhythm | imbau | warum: Grid cells need the theta from the septum (Brandon 2011).
@@ -2017,7 +2000,7 @@ ZONE limbisch | Limbic system | d46a8a | ort: 0 -500 650 | Inner region, around 
     -> in_salienz | conflict, important | imbau | warum: The cingulate cortex and the anterior insula are reciprocally connected (Medford and Critchley 2010).
     -> in_fehlergefuehl | error signal | imbau | warum: The cingulate cortex signals the error; the insula makes it conscious (Ullsperger 2010).
     -> in_claustrum | task, control | imbau | warum: White 2017.
-    -> st_plan | more control | imbau | warum: After a conflict, the lateral prefrontal cortex tightens control (Kerns 2004).
+    -> st_plan | more control | angelegt | warum: After a conflict, the lateral prefrontal cortex tightens control (Kerns 2004).
     -> nz_theta | conflict | imbau | warum: Cavanagh and Frank 2014.
     -> nz_exekutiv | more control needed | imbau | warum: The conflict detector calls in control (Botvinick 2001).
     -> nz_wachsam | maintain the task | imbau | warum: Dosenbach 2007.
@@ -2039,7 +2022,7 @@ ZONE limbisch | Limbic system | d46a8a | ort: 0 -500 650 | Inner region, around 
     -> li_bla | dampen emotion | imbau | warum: The pregenual cingulate resolves emotional conflicts by inhibiting the amygdala (Etkin 2006).
     -> hoehle | trigger an emotional vocalization voluntarily | imbau | warum: The anterior cingulate cortex initiates voluntary emotional vocalizations via the periaqueductal gray (Jürgens 2002).
     -> stirnhirn | emotional value | angelegt
-    -> konflikt | emotion interferes with the task | imbau
+    -> konflikt | emotion interferes with the task | angelegt
     -> ba_knie | emotional conflict | imbau | warum: The pregenual cingulate cortex crosses in the genu.
     -> insel | emotional conflict resolved | imbau | warum: Vogt 2005.
 
@@ -2061,11 +2044,11 @@ ZONE limbisch | Limbic system | d46a8a | ort: 0 -500 650 | Inner region, around 
     BAUSTEIN li_mcc | Effort and pain | ungetestet
       vorbild: Midcingulate cortex (aMCC, posterior area 24, cingulate motor areas)
       tut: Links pain, displeasure and errors with what needs to be done now. Determines how much effort is worthwhile.
-    -> stirn | effort, what to do | imbau | warum: The midcingulate cortex links negative affect, pain and action control (Shackman 2011).
+    -> stirn | effort, what to do | angelegt | warum: The midcingulate cortex links negative affect, pain and action control (Shackman 2011).
     -> motorik | movement, face | angelegt | warum: The cingulate motor areas project to motor cortex (Dum and Strick 1991).
-    -> tuer | favour an action | imbau
+    -> tuer | favour an action | angelegt
     -> insel | what matters right now | imbau | warum: The midcingulate cortex and the anterior insula form the salience network (Seeley 2007).
-    -> konflikt | effort | imbau
+    -> konflikt | effort | angelegt
     -> st_sma | drive to act | angelegt | warum: The cingulate motor areas and the supplementary motor area are closely connected (Dum and Strick 1991).
     -> nz_theta | frontal midline theta | imbau | warum: Frontal midline theta arises in the anterior and midcingulate cortex (Ishii 1999, Cavanagh and Frank 2014).
 
@@ -2078,7 +2061,7 @@ ZONE limbisch | Limbic system | d46a8a | ort: 0 -500 650 | Inner region, around 
     -> selbstbild | own experiences | imbau
     -> li_parahip | search memory (cingulum bundle) | imbau | warum: The cingulum bundle closes the Papez circuit back to the parahippocampal gyrus (Papez 1937, Bubb 2018).
     -> li_pgacc | recollection forward (cingulum bundle) | imbau
-    -> li_lec | search memory (cingulum bundle) | imbau
+    -> li_lec | search memory (cingulum bundle) | angelegt
     -> li_rsc | recollection | imbau | warum: The posterior cingulate cortex and the retrosplenial cortex are closely and reciprocally connected (Vogt 2009).
     -> sc_erinnerbild | memory as an image | imbau | warum: The posterior cingulate cortex and the precuneus are closely connected (Parvizi 2006, Cavanna and Trimble 2006).
     -> ba_splenium | recollection | imbau | warum: The posterior cingulate cortex crosses in the splenium.
@@ -2107,10 +2090,10 @@ ZONE limbisch | Limbic system | d46a8a | ort: 0 -500 650 | Inner region, around 
       tut: During sleep, all parts learn from the day.
     -> kleinhirn | learning at night | umweg | warum: No direct pathway. Sleep-dependent consolidation takes place in the cerebellum itself, coupled to cortical sleep spindles via hs_bruecke (Walker 2002).
     -> planer | learning at night | wirkt
-    -> tuer | learning at night | wirkt
+    -> tuer | learning at night | angelegt
     -> rechts | learning at night | wirkt
     -> lesart | learning at night | wirkt
-    -> konflikt | learning at night | wirkt
+    -> konflikt | learning at night | angelegt
     -> kartei | fading | wirkt
     -> selbstbild | condensing | wirkt
     -> sprachged | consolidate new words, fading | wirkt | warum: New words are consolidated during sleep, especially deep sleep (Dumay and Gaskell 2007, Tamminen 2010).
@@ -2229,7 +2212,7 @@ ZONE basal | Basal ganglia, reward, basal forebrain | e0a040 | ort: 450 -100 -75
     -> huegel | release gaze | imbau | warum: Gaze is released via the pathway from the substantia nigra to the superior colliculus (Hikosaka and Wurtz 1983).
     -> mdthal | release for thinking | imbau | warum: Alongside the internal globus pallidus, the pars reticulata is an output of the prefrontal loops via the medial thalamus (Alexander 1986).
     -> zh_vavl | release for prefrontal cortex and eye field (VA) | angelegt | warum: The pars reticulata ends in the magnocellular part of VA, which projects to the prefrontal cortex and eye field (Ilinsky 1985).
-    -> zh_cm | copy of the release (Pf) | imbau | warum: The pars reticulata projects to the parafascicular nucleus, which leads back into the striatum (Sidibé 2002).
+    -> zh_cm | copy of the release (Pf) | angelegt | warum: The pars reticulata projects to the parafascicular nucleus, which leads back into the striatum (Sidibé 2002).
     -> hs_ppt | release downward | imbau | warum: The pars reticulata inhibits the pedunculopontine nucleus (Takakusaki 2003).
     -> snc | inhibits neighbouring dopamine cells | imbau | warum: Inhibitory fibres of the pars reticulata reach into the pars compacta (Tepper and Lee 2007).
 
@@ -2285,7 +2268,7 @@ ZONE basal | Basal ganglia, reward, basal forebrain | e0a040 | ort: 450 -100 -75
     BAUSTEIN bg_wachbf | Forebrain wake cells | ungetestet
       vorbild: GABAergic parvalbumin cells and glutamate cells of the basal forebrain
       tut: Keep the cortex awake and oscillating fast (gamma). Tire as sleep pressure rises.
-    -> stirn | awake, fast oscillation | imbau | warum: These cells wake the cortex and drive its gamma oscillation (Kim 2015, Xu 2015).
+    -> stirn | awake, fast oscillation | angelegt | warum: These cells wake the cortex and drive its gamma oscillation (Kim 2015, Xu 2015).
     -> rtn | gate for wakefulness | angelegt | warum: Parvalbumin cells of the basal forebrain inhibit the gate shell of the thalamus (Kim 2015).
     -> nz_gamma | drive gamma | imbau | warum: Parvalbumin cells of the basal forebrain drive the gamma oscillation of the cortex (Kim 2015).
 
@@ -2308,7 +2291,7 @@ ZONE balken | Corpus callosum | ffffff | ort: -150 450 0 | Bridge between the le
     -> stirn | intention from the other side | imbau | zeit: about 10 to 20 ms (Ringo 1994) | warum: The genu connects the prefrontal cortices (Witelson 1989, Hofer and Frahm 2006).
     -> ag | contents from the other side | imbau | warum: For difficult tasks both hemispheres share the work via the corpus callosum (Banich 1998).
     -> planer | plans from the other side | angelegt
-    -> konflikt | conflict signal on both sides | imbau | warum: The anterior cingulate gyri cross via the genu and anterior body (Hofer and Frahm 2006).
+    -> konflikt | conflict signal on both sides | angelegt | warum: The anterior cingulate gyri cross via the genu and anterior body (Hofer and Frahm 2006).
     -> schaltz | content of the other half | angelegt | warum: Without the corpus callosum, conscious content splits into two separate halves (Gazzaniga 2005).
     -> st_plan | action sequence from the other side | imbau | warum: Dorsolateral prefrontal cortex (area 46) crosses in the genu (Hofer and Frahm 2006).
     -> st_ordnen | reordering from the other side | imbau | warum: Areas 9 and 46 cross in the genu (Witelson 1989).
@@ -2487,11 +2470,11 @@ ZONE insel | Insula | e07a5f | ort: 600 0 1250 | Deep in the lateral sulcus | ma
       tut: Notices what really matters right now, inside or outside, and reports it forward. This gives a salient stimulus priority.
     -> in_schalter | switch now | imbau
     -> in_economo | report on quickly | imbau
-    -> konflikt | important, intervene | imbau | warum: Anterior insula and cingulate gyrus work as one network and are reciprocally connected (Medford and Critchley 2010).
+    -> konflikt | important, intervene | angelegt | warum: Anterior insula and cingulate gyrus work as one network and are reciprocally connected (Medford and Critchley 2010).
     -> aufm | attend there | imbau | warum: The salience network steers the attention network in the parietal lobe (Menon and Uddin 2010).
     -> schaltz | important things into awareness | imbau
     -> in_claustrum | important | imbau
-    -> tuer | important, prioritise | imbau | warum: The insula projects to the striatum (Chikama 1997).
+    -> tuer | important, prioritise | angelegt | warum: The insula projects to the striatum (Chikama 1997).
     -> in_jetzt | what is important | imbau
     -> sc_umorient | important | angelegt | warum: Menon and Uddin 2010.
     -> st_stopp | halt, important | imbau | warum: Anterior insula and right inferior frontal cortex together signal the unexpected (Corbetta 2008, Menon and Uddin 2010).
@@ -2501,14 +2484,14 @@ ZONE insel | Insula | e07a5f | ort: 600 0 1250 | Deep in the lateral sulcus | ma
       vorbild: Right anterior insula with frontal operculum, switches between default mode network and task network (Sridharan 2008)
       tut: Switches between quiet internal reflection and turning outward, for example when the user suddenly says something.
     -> ruhenetz | stop mind wandering | imbau | warum: The right anterior insula switches off the default mode network and switches on the task network, ahead of both (Sridharan 2008).
-    -> stirn | switch on task network | imbau
-    -> aufm | switch on task network | imbau
-    -> nz_exekutiv | switch on control network | imbau | warum: The right anterior insula switches on the control network (Sridharan 2008).
+    -> stirn | switch on task network | angelegt
+    -> aufm | switch on task network | angelegt
+    -> nz_exekutiv | switch on control network | angelegt | warum: The right anterior insula switches on the control network (Sridharan 2008).
 
     BAUSTEIN in_economo | Fast long-range cells | ungetestet
       vorbild: Von Economo neurons (spindle cells) and fork cells in layer 5 of the anterior insula and cingulate gyrus (Allman 2010, Evrard 2012, Evrard 2019)
       tut: Large, fast cells that report an important signal very quickly over long distances: to the cingulate gyrus, prefrontal cortex and the nuclei for breathing, heart and neuromodulators.
-    -> konflikt | fast salience signal | imbau | warum: These cells occur almost only in the anterior insula and cingulate gyrus and connect the two quickly (Allman 2010).
+    -> konflikt | fast salience signal | angelegt | warum: These cells occur almost only in the anterior insula and cingulate gyrus and connect the two quickly (Allman 2010).
     -> hoehle | adjust the body immediately | imbau | warum: Von Economo and fork cells of the anterior insula project to the periaqueductal grey and parabrachial nucleus (Evrard 2019).
     -> hs_pb | alarm to the body | imbau | warum: Fork cells and von Economo neurons of the anterior insula project to the parabrachial nucleus (Evrard 2019).
     -> stirnhirn | fast gut feeling | imbau
@@ -2535,7 +2518,6 @@ ZONE insel | Insula | e07a5f | ort: 600 0 1250 | Deep in the lateral sulcus | ma
       vorbild: Insular cortex (insula), mainly ventral anterior insula (agranular): re-represents the body state as felt emotion (Craig 2002, 2009) and predicts the body state (Barrett and Simmons 2015)
       tut: Senses the body state and turns it into felt emotion.
     -> st_benennen | bodily feeling | imbau | warum: The insula is connected with the inferior frontal cortex and frontal operculum (Mesulam and Mufson 1982). Putting feelings into words runs via the right ventrolateral prefrontal cortex (Lieberman and colleagues 2007). Added 18 Dec for the rebuild.
-    -> gefhaus | felt emotion | imbau
     -> stirnhirn | gut feeling | angelegt | warum: People decide with bodily feeling, mainly via the ventromedial prefrontal cortex (Damasio 1994).
     -> richtung | felt emotion into steering | angelegt
     -> in_koerperkarte | expected body state | imbau | warum: The anterior insula predicts how the body will feel next; the posterior insula reports back only the deviation (Barrett and Simmons 2015).
@@ -2543,7 +2525,7 @@ ZONE insel | Insula | e07a5f | ort: 600 0 1250 | Deep in the lateral sulcus | ma
     -> in_ruhe | felt emotion (left) | imbau
     -> glueck | feeling good | angelegt | warum: The anterior insula projects to the ventral striatum (Chikama 1997).
     -> antrieb | adjust the body | imbau | warum: The insula helps control the body via hypothalamus, periaqueductal grey and parabrachial nucleus (Saper 2002).
-    -> konflikt | felt emotion | imbau
+    -> konflikt | felt emotion | angelegt
     -> kartei | feeling to knowledge and persons | imbau | warum: Anterior insula and temporal pole are closely connected (Mesulam and Mufson 1982).
     -> in_claustrum | feeling | imbau
     -> hs_nts | adjust the body via the vagus | imbau | warum: The insular cortex projects down to the nucleus of the solitary tract (Saper 2002).
@@ -2555,13 +2537,13 @@ ZONE insel | Insula | e07a5f | ort: 600 0 1250 | Deep in the lateral sulcus | ma
     -> li_cel | body feeling, pain | imbau | warum: The insular cortex reaches the central nucleus (McDonald 1998).
     -> li_mcc | what is important right now | imbau | warum: Salience network (Seeley 2007).
     -> ba_stamm_hinten | body feeling | angelegt | warum: Mesulam and Mufson 1982.
+    -> melodie | emotional state | angelegt | warum: Replaces the link from the dissolved emotion house (20.12.): the felt state comes from the anterior insula.
 
     -> li_lec | body feeling for the experience | imbau | warum: the memory module duplicated the hippocampus; it is now only the cortical store, and this hippocampal line connects to the sub-field.
     BAUSTEIN in_ekel | Disgust and aversion | ungetestet
       vorbild: Anterior insula, feeling disgust oneself and seeing it in others (Wicker 2003), also aversion to unfairness (Sanfey 2003)
       tut: Senses disgust and aversion, also toward unfairness, lies or boundary violations, and makes Anima move away from them.
     -> insel | disgust | imbau
-    -> gefhaus | aversion | imbau
     -> stirnhirn | reject | angelegt | warum: Unfair offers activate the anterior insula, and its activity predicts rejection (Sanfey 2003).
 
     -> li_la | disgust | imbau | warum: Amygdala collective module removed (it is not a separate part in the brain); the line now connects to the sub-nucleus.
@@ -2569,7 +2551,6 @@ ZONE insel | Insula | e07a5f | ort: 600 0 1250 | Deep in the lateral sulcus | ma
       vorbild: Anterior insula and anterior cingulate gyrus, one's own and others' pain share the same areas (Singer 2004, Lamm 2011)
       tut: Feels with the user when the user is unwell, from the user's voice, words and later face.
     -> insel | felt along | imbau
-    -> gefhaus | compassion | imbau
     -> tom | how the user feels | angelegt
     -> li_mcc | the user's suffering | imbau | warum: Empathic pain activates anterior insula and midcingulate gyrus together (Singer 2004, Lamm 2011).
     -> sc_gesicht_fuehlen | compassion | angelegt
@@ -2579,7 +2560,6 @@ ZONE insel | Insula | e07a5f | ort: 600 0 1250 | Deep in the lateral sulcus | ma
       tut: Brings the body to rest when Anima is doing well or feels connected.
     -> antrieb | calm down | imbau | warum: On the left the parasympathetic side dominates, on the right arousal (Oppenheimer 1992, Craig 2005).
     -> hoehle | calm breath, warm voice | imbau
-    -> gefhaus | sense of security | imbau
 
   BEREICH insel_r | Right anterior insula (feeling of now) | ort: 850 0 -1300
 
@@ -2587,7 +2567,6 @@ ZONE insel | Insula | e07a5f | ort: 600 0 1250 | Deep in the lateral sulcus | ma
       vorbild: Right anterior insula, overall feeling of the present moment and conscious body sensation (Craig 2009, Critchley 2004)
       tut: Combines body, feeling, importance and situation into a single feeling of now. This is how Anima is doing at the moment.
     -> schaltz | this is how I am right now | imbau | warum: The right anterior insula is regarded as the place where the feeling of the moment becomes conscious (Craig 2009).
-    -> gefhaus | mood now | imbau
     -> selbstbild | I feel | imbau
     -> in_erregung | situation demands effort | imbau
     -> ba_stamm_hinten | feeling to the left insula | angelegt | warum: The insular fibres cross in the posterior callosal body (Mesulam and Mufson 1982).
@@ -2601,17 +2580,6 @@ ZONE insel | Insula | e07a5f | ort: 600 0 1250 | Deep in the lateral sulcus | ma
 
   BEREICH gefuehlszustand | Emotional state | ort: 850 250 1050
 
-    BAUSTEIN gefhaus | Emotion house | verbessern
-      vorbild: Memory of emotions (anterior insula and ventral prefrontal cortex)
-      tut: The emotions in effect today: pain, joy, pride, annoyance and others.
-    -> boten | emotional state | wirkt
-    -> richtung | strengths | wirkt
-    -> tuer | strongest emotion | wirkt
-    -> schlafdruck | experiences as open work | wirkt
-    -> melodie | emotional colour | angelegt
-    -> insel | feeling that still lingers | imbau
-
-    -> li_lec | emotional stamp | imbau | warum: the memory module duplicated the hippocampus; it is now only the cortical store, and this hippocampal line connects to the sub-field.
   BEREICH geschmack | Gustatory cortex | ort: 1300 -50 1850
 
     BAUSTEIN in_geschmack | Gustatory cortex | ungetestet
@@ -2643,14 +2611,14 @@ ZONE insel | Insula | e07a5f | ort: 600 0 1250 | Deep in the lateral sulcus | ma
     BAUSTEIN in_claustrum | Claustrum | ungetestet
       vorbild: Claustrum, a separate grey nucleus between the external and extreme capsules, beneath the insula but not part of the insular cortex; reciprocally connected with almost the entire cortex (Crick and Koch 2005, Mathur 2014)
       tut: Keeps the cortex in synchrony, helps stay with what is important despite distraction, and synchronises the slow waves in deep sleep.
-    -> stirn | synchrony, hold the task | imbau | warum: The claustrum receives mainly from the prefrontal cortex and the cingulate gyrus and projects back to the cortex (White 2017).
-    -> konflikt | synchrony | imbau
+    -> stirn | synchrony, hold the task | angelegt | warum: The claustrum receives mainly from the prefrontal cortex and the cingulate gyrus and projects back to the cortex (White 2017).
+    -> konflikt | synchrony | angelegt
     -> sehrinde | dampen distraction | imbau | warum: The claustrum filters out distracting sensory stimuli (Atlan 2018).
     -> links | dampen distraction | angelegt
     -> aufm | synchrony | imbau
     -> in_salienz | synchrony | imbau
     -> insel | synchrony | imbau
-    -> nz_langsamwelle | synchronise slow waves | imbau | warum: The claustrum triggers the slow waves in deep sleep across the whole cortex at the same time (Narikiyo 2020).
+    -> nz_langsamwelle | synchronise slow waves | angelegt | warum: The claustrum triggers the slow waves in deep sleep across the whole cortex at the same time (Narikiyo 2020).
     -> li_lec | synchrony for memory | imbau | warum: The claustrum projects especially strongly to the entorhinal cortex (Kitanishi and Matsuo 2017).
 
 ZONE schlaefen | Temporal lobe | 4a8fe0 | ort: -250 -450 1350 | Lower side, left and right | macht: Hearing in stages (core, belt, parabelt), understanding speech sounds, words, syntax and meaning (left), recognising tone of voice, voices, facial expression and movement (right-dominant), recognising objects, faces and writing, concepts and knowledge about people
@@ -2735,16 +2703,16 @@ ZONE schlaefen | Temporal lobe | 4a8fe0 | ort: -250 -450 1350 | Lower side, left
 
     BAUSTEIN nachbau | Word recognition | imbau
       vorbild: Left superior temporal lobe: speech sounds, word boundaries, word competition (posterior superior temporal sulcus to middle gyrus)
-      tut: Recognises words from speech sounds, word boundaries and competition between word candidates, with top-down prediction. Already runs silently in parallel. Until it is good enough, an off-the-shelf speech recogniser fills in temporarily.
+      tut: Recognises words from speech sounds, word boundaries and competition between word candidates, with top-down prediction. Anima's own word recognition in the auditory cortex is set up in the map; getting it to compute is the next build step. No off-the-shelf speech recogniser. Anima will then learn words by training like flashcards: picture, written word and sound together, repeated many times.
     -> sprachged | Heard word to the vocabulary | imbau | warum: The heard word form reaches the vocabulary in the posterior middle temporal gyrus (Hickok and Poeppel 2007).
-    -> strom | Words | umweg | warum: Today a ready-made speech recogniser supplies the words as a stand-in. The rebuild only runs silently alongside and is compared (code check 18 Dec).
+    -> strom | Words | angelegt | warum: The own word recognition supplies the words, no off-the-shelf speech recogniser; getting it to compute is the next build step (Marslen-Wilson 1987; McClelland and Elman 1986).
     -> spt | Heard sounds | imbau
     -> sts | Speech sounds | angelegt
     -> sl_phrase | Recognised words | imbau
     -> sl_laute | Top-down word expectation | imbau
     -> sc_smg_phon | Heard sounds | imbau
     -> nz_sprachnetz | Words | imbau
-    -> tuer | Auditory cortex to caudate nucleus (striatal loop) | imbau | warum: The temporal cortex projects to the tail of the caudate and the ventral putamen (Yeterian and Pandya 1998).
+    -> tuer | Auditory cortex to caudate nucleus (striatal loop) | angelegt | warum: The temporal cortex projects to the tail of the caudate and the ventral putamen (Yeterian and Pandya 1998).
     -> pulvinar | Thalamic loop back | imbau | warum: Romanski 1997, Shipp 2003.
 
     -> li_la | trigger words | imbau | zeit: our estimate 400 ms, measured rather above 500 ms (Naccache 2005) | warum: Amygdala collective module removed (it is not a separate part in the brain); the line now connects to the sub-nucleus.
@@ -2817,7 +2785,6 @@ ZONE schlaefen | Temporal lobe | 4a8fe0 | ort: -250 -450 1350 | Lower side, left
     -> kartei | Facts | wirkt
     -> ag | Topics | wirkt
     -> selbstbild | What the user says about Anima | wirkt
-    -> gefhaus | Praise, topics | wirkt
     -> stirn | Situation | wirkt
     -> rechts | Learns what the user meant | umweg | warum: Between the hemispheres the only routes are the corpus callosum and the anterior commissure.
     -> balken | Learns what the user meant | angelegt
@@ -2843,7 +2810,7 @@ ZONE schlaefen | Temporal lobe | 4a8fe0 | ort: -250 -450 1350 | Lower side, left
     -> paket | Language notes | wirkt
     -> st_triang | Word candidates | angelegt
     -> sl_begriffe | Word to concept | imbau | warum: Word form and concept are reciprocally connected (Lambon Ralph 2017).
-    -> tuer | Language knowledge to caudate nucleus | imbau | warum: Yeterian and Pandya 1998.
+    -> tuer | Language knowledge to caudate nucleus | angelegt | warum: Yeterian and Pandya 1998.
     -> pulvinar | Thalamic loop back | imbau | warum: Romanski 1997, Shipp 2003.
 
     -> st_oper | word forms | angelegt | warum: The posterior middle temporal gyrus is an end point of the arcuate fasciculus to Broca’s area (Glasser and Rilling 2008), needed for naming and speaking. 19.12.: Speech-path collective module removed (it is not a separate part in the brain); the line now connects to the sub-area.
@@ -2867,13 +2834,13 @@ ZONE schlaefen | Temporal lobe | 4a8fe0 | ort: -250 -450 1350 | Lower side, left
     BAUSTEIN dinge | Object recognition | angelegt
       vorbild: Ventral visual stream, anterior inferior temporal cortex (TE, bilateral)
       tut: What is this: cup, cat, screen.
-    -> gesichter | Object shape to the face area | imbau | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 97.6 of 100 among all compared connections; checked against human data on 20.12.2026.
+    -> gesichter | Object shape to the face area | angelegt | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 97.6 of 100 among all compared connections; checked against human data on 20.12.2026.
     -> einbetter | Recognized object to meaning | imbau | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 97.2 of 100 among all compared connections; checked against human data on 20.12.2026.
     -> kartei | Recognized object to semantic memory | imbau | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 98.5 of 100 among all compared connections; checked against human data on 20.12.2026.
     -> sl_benennen | Object for naming | angelegt
     -> sl_begriffe | Object to concept | imbau | warum: The ventral visual stream ends in the semantic hub of the anterior temporal lobe (Lambon Ralph 2017).
     -> ag | Hold the seen object | imbau | warum: TE projects to the ventrolateral prefrontal cortex (Webster 1994).
-    -> tuer | Seen object to action selection | imbau | warum: The inferior temporal cortex projects to the tail of the caudate nucleus (Saint-Cyr 1990).
+    -> tuer | Seen object to action selection | angelegt | warum: The inferior temporal cortex projects to the tail of the caudate nucleus (Saint-Cyr 1990).
     -> sl_teo | Feedback | imbau
     -> li_peri | Seen objects | imbau | warum: The ventral visual stream ends in the perirhinal cortex (Suzuki and Amaral 1994).
     -> ba_splenium | Seen object | imbau | warum: Naming what is seen requires the splenium (Gazzaniga 2005).
@@ -2901,13 +2868,13 @@ ZONE schlaefen | Temporal lobe | 4a8fe0 | ort: -250 -450 1350 | Lower side, left
     BAUSTEIN kartei | Fact index | verbessern
       vorbild: Semantic memory (left anterior temporal lobe, middle and inferior gyrus)
       tut: Facts about the user, with confidence and contradiction checking.
-    -> sl_namen | Knowledge to names | imbau | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 99.6 of 100 among all compared connections; checked against human data on 20.12.2026.
-    -> stirn | Certain, uncertain, contradiction | wirkt
+    -> sl_namen | Knowledge to names | angelegt | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 99.6 of 100 among all compared connections; checked against human data on 20.12.2026.
+    -> stirn | Certain, uncertain, contradiction | angelegt
     -> paket | Facts | wirkt
     -> li_peri | Knowledge about objects | imbau
     -> ba_vkomm_schl | Knowledge | angelegt | warum: Demeter, Rosene and Van Hoesen 1990.
     -> sc_angular | Knowledge | imbau
-    -> tuer | Knowledge to caudate nucleus | imbau | warum: Yeterian and Pandya 1998.
+    -> tuer | Knowledge to caudate nucleus | angelegt | warum: Yeterian and Pandya 1998.
     -> pulvinar | Thalamic loop back | imbau | warum: Romanski 1997, Shipp 2003.
 
     BAUSTEIN sl_begriffe | Semantic hub | ungetestet
@@ -2916,7 +2883,7 @@ ZONE schlaefen | Temporal lobe | 4a8fe0 | ort: -250 -450 1350 | Lower side, left
     -> kartei | Concept | imbau | warum: The anterior temporal lobe is the hub of conceptual knowledge; its degeneration destroys knowledge across all senses (Patterson 2007).
     -> einbetter | Concepts | imbau
     -> sprachged | Word for the concept | imbau
-    -> li_lec | Concept into the experience | imbau
+    -> li_lec | Concept into the experience | angelegt
     -> stirnhirn | Concept and value (uncinate fasciculus) | angelegt | warum: The uncinate fasciculus connects the temporal pole and the inferior frontal cortex (Von der Heide 2013).
     -> dinge | Expected shape | imbau
     -> ba_vkomm_schl | Concept | angelegt | warum: Demeter 1990.
@@ -2927,7 +2894,7 @@ ZONE schlaefen | Temporal lobe | 4a8fe0 | ort: -250 -450 1350 | Lower side, left
     BAUSTEIN sl_namen | Name retrieval | ungetestet
       vorbild: Left temporal pole (proper names)
       tut: Finds the name of a familiar person or place.
-    -> sl_phrase | Name to phrases | imbau | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 98.8 of 100 among all compared connections; checked against human data on 20.12.2026.
+    -> sl_phrase | Name to phrases | angelegt | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 98.8 of 100 among all compared connections; checked against human data on 20.12.2026.
     -> sprachged | Name | imbau | warum: Damage to the left temporal pole selectively impairs retrieval of people's names (Damasio 1996).
     -> adressat | Familiar names in what was said | imbau
     -> ba_vkomm_schl | Name | angelegt | warum: The temporal pole crosses via the anterior commissure.
@@ -3089,7 +3056,7 @@ ZONE schlaefen | Temporal lobe | 4a8fe0 | ort: -250 -450 1350 | Lower side, left
     -> ba_vkomm_schl | Shape, face | angelegt | warum: Demeter 1990.
     -> hh_ofa | Feedback | imbau | warum: The fusiform face area and OFA are reciprocally connected (Rossion 2003).
     -> st_ofc_med | How pleasant the user's face is | imbau | warum: O'Doherty 2003.
-    -> tuer | Faces to caudate nucleus | imbau | warum: Saint-Cyr 1990.
+    -> tuer | Faces to caudate nucleus | angelegt | warum: Saint-Cyr 1990.
 
     BAUSTEIN sl_gesicht_vorn | Recognising a face again | ungetestet
       vorbild: Anterior face patch of the right inferior temporal lobe
@@ -3203,7 +3170,7 @@ ZONE scheitel | Parietal lobe | 58b6c9 | ort: -800 850 0 | Upper rear | macht: S
     -> li_rsc | location, viewpoint | imbau
     -> hh_v3a | feedback | imbau
     -> st_fef | location | imbau | warum: The parietal eye field and the frontal eye field are closely connected (Schall 1995).
-    -> tuer | space to the caudate | imbau | warum: Yeterian and Pandya 1993.
+    -> tuer | space to the caudate | angelegt | warum: Yeterian and Pandya 1993.
 
     BAUSTEIN aufm | Directing attention | ungetestet
       vorbild: Dorsal attention network, parietal part: intraparietal sulcus and superior parietal lobule on both sides (IPS and SPL) (Corbetta and Shulman 2002). The frontal eye field is st_fef, the whole network nz_dan is merged here.
@@ -3211,11 +3178,11 @@ ZONE scheitel | Parietal lobe | 58b6c9 | ort: -800 850 0 | Upper rear | macht: S
     -> rtn | listen, look | imbau
     -> sc_lip | highlight the desired target | imbau | warum: Top-down goals strengthen the priority map (Bisley and Goldberg 2010).
     -> sc_umorient | filter distraction | angelegt | warum: During focused attention the temporoparietal junction is suppressed so that irrelevant things do not distract (Shulman 2003).
-    -> stirn | SLF II: what is currently attended | imbau | warum: The superior longitudinal fasciculus II connects the intraparietal sulcus and angular gyrus with the lateral frontal lobe (Makris 2005).
+    -> stirn | SLF II: what is currently attended | angelegt | warum: The superior longitudinal fasciculus II connects the intraparietal sulcus and angular gyrus with the lateral frontal lobe (Makris 2005).
     -> schaltz | attention opens consciousness | imbau | warum: Without attention, hardly anything becomes conscious (Dehaene 2006).
     -> huegel | direct gaze | imbau
     -> ba_stamm_hinten | balance between the sides | angelegt
-    -> tuer | where to look | imbau | warum: Frontal eye field and intraparietal sulcus project into the caudate nucleus, part of the oculomotor loop (Hikosaka 2000, Yeterian and Pandya 1993).
+    -> tuer | where to look | angelegt | warum: Frontal eye field and intraparietal sulcus project into the caudate nucleus, part of the oculomotor loop (Hikosaka 2000, Yeterian and Pandya 1993).
     -> in_claustrum | location of attention | imbau
     -> sl_guertel_l | listen | imbau | warum: Attention enhances belt and parabelt (Jäncke 1999).
     -> sl_planum | listen to the user's voice | imbau | warum: Mesgarani and Chang 2012.
@@ -3224,7 +3191,7 @@ ZONE scheitel | Parietal lobe | 58b6c9 | ort: -800 850 0 | Upper rear | macht: S
     BAUSTEIN sc_spl_wechsel | Switching attention | ungetestet
       vorbild: Medial superior parietal lobule at the border with the precuneus (medial area 7A), brief switch signals (Yantis 2002)
       tut: Gives a brief pulse when attention is deliberately shifted from one location, sense or feature to another, for example from the image to the voice.
-    -> aufm | switch now | imbau
+    -> aufm | switch now | angelegt
     -> sc_lip | new target | imbau
     -> ag | SLF I: task changes | imbau
     -> ba_stamm_hinten | switch signal | angelegt | warum: The superior parietal lobule crosses in the posterior trunk (Witelson 1989).
@@ -3237,7 +3204,7 @@ ZONE scheitel | Parietal lobe | 58b6c9 | ort: -800 850 0 | Upper rear | macht: S
     -> aufm | priority map | imbau | warum: The map in LIP combines salience and goal (Bisley and Goldberg 2010).
     -> huegel | trigger a saccade | imbau | warum: LIP sends gaze targets directly to the superior colliculus (Paré and Wurtz 1997).
     -> pulvinar | feedback to the pulvinar | imbau
-    -> tuer | gaze target for selection | imbau | warum: The parietal cortex feeds the caudate nucleus, so selection learns where it is worth looking (Yeterian and Pandya 1993).
+    -> tuer | gaze target for selection | angelegt | warum: The parietal cortex feeds the caudate nucleus, so selection learns where it is worth looking (Yeterian and Pandya 1993).
     -> hs_bruecke | gaze target for the cerebellum | angelegt
     -> sc_merkplatz | remembered locations | imbau
     -> sc_vip | target in near space | imbau
@@ -3282,11 +3249,11 @@ ZONE scheitel | Parietal lobe | 58b6c9 | ort: -800 850 0 | Upper rear | macht: S
     BAUSTEIN sc_steuer | Parietal control node | ungetestet
       vorbild: Anterior inferior parietal lobule at the intraparietal sulcus (anterior supramarginal gyrus and anterior IPS, bilateral), parietal node of the frontoparietal control network (Vincent 2008, Yeo 2011)
       tut: Together with the lateral frontal lobe, holds what the task currently requires, and mediates between looking outward and thinking inward.
-    -> stirn | task state (superior longitudinal fasciculus II) | imbau | warum: Anterior inferior parietal lobule and dorsolateral frontal lobe form the control network (Vincent 2008), connected via SLF II (Makris 2005).
+    -> stirn | task state (superior longitudinal fasciculus II) | angelegt | warum: Anterior inferior parietal lobule and dorsolateral frontal lobe form the control network (Vincent 2008), connected via SLF II (Makris 2005).
     -> ag | hold task content | imbau
     -> aufm | align attention with the task | imbau | warum: Depending on the goal, the control network couples to the dorsal attention network (Spreng 2010).
     -> nz_exekutiv | parietal node of the control network | imbau | warum: Vincent 2008.
-    -> tuer | task state for selection | imbau | warum: The parietal cortex feeds the caudate nucleus (Yeterian and Pandya 1993).
+    -> tuer | task state for selection | angelegt | warum: The parietal cortex feeds the caudate nucleus (Yeterian and Pandya 1993).
 
   BEREICH unten_l | Inferior parietal lobule (sounds, meaning, numbers, left) | ort: -1050 550 1300
 
@@ -3299,7 +3266,7 @@ ZONE scheitel | Parietal lobe | 58b6c9 | ort: -800 850 0 | Upper rear | macht: S
     -> sprachged | learn a new sound sequence | imbau | warum: The phonological store is the bridge to learning new words (Baddeley, Gathercole and Papagno 1998).
     -> hs_bruecke | sounds for the cerebellum | angelegt | warum: Holding sounds in mind also relies on the cerebellum (Chen and Desmond 2005).
     -> balken | phonological store | angelegt | warum: The supramarginal gyrus crosses in the isthmus (Witelson 1989).
-    -> tuer | phonological store to the caudate | imbau | warum: Yeterian and Pandya 1993.
+    -> tuer | phonological store to the caudate | angelegt | warum: Yeterian and Pandya 1993.
     -> pulvinar | thalamic loop back | imbau | warum: Romanski 1997, Shipp 2003.
 
     -> st_oper | SLF III: sounds for inner rehearsal | angelegt | warum: Store at the back, rehearsal at the front in Broca’s area, linked by the superior longitudinal fasciculus III (Baddeley 2003, Makris 2005). 19.12.: Speech-path collective module removed (it is not a separate part in the brain); the line now connects to the sub-area.
@@ -3320,10 +3287,10 @@ ZONE scheitel | Parietal lobe | 58b6c9 | ort: -800 850 0 | Upper rear | macht: S
     -> sc_erinnerbild | retrieve memory | imbau
     -> lesart | sense for interpretation | imbau
     -> ruhenetz | meaning to mind wandering | imbau | warum: The angular gyrus is a node of the default mode network (Buckner 2008).
-    -> stirn | SLF II: sense for selection | imbau
+    -> stirn | SLF II: sense for selection | angelegt
     -> ba_splenium | sense to the other side | imbau
     -> sprachged | sense to the vocabulary | imbau | warum: The angular gyrus and posterior middle temporal gyrus are connected via the posterior segment of the arcuate fasciculus and the middle longitudinal fasciculus (Catani 2005, Makris 2009).
-    -> tuer | meaning hub to the caudate | imbau | warum: Yeterian and Pandya 1993.
+    -> tuer | meaning hub to the caudate | angelegt | warum: Yeterian and Pandya 1993.
     -> pulvinar | thalamic loop back | imbau | warum: Romanski 1997, Shipp 2003.
 
     BAUSTEIN sc_schrift | Script into sounds and meaning | ungetestet
@@ -3345,7 +3312,7 @@ ZONE scheitel | Parietal lobe | 58b6c9 | ort: -800 850 0 | Upper rear | macht: S
     BAUSTEIN lesart | Reading the other person | verbessern
       vorbild: Left temporoparietal junction (posterior angular gyrus and posterior superior temporal sulcus): interpreting content and tone together
       tut: Estimates whether the user is tired, sad or stressed.
-    -> stirn | tired, sad | wirkt
+    -> stirn | tired, sad | angelegt
     -> glueck | how the user is doing | umweg | warum: The parietal cortex does not reach the reward system. How the user is doing reaches it via the medial frontal lobe and the amygdala (Haber and Knutson 2010).
     -> zuwendung | the user's situation | imbau
     -> balken | interpretation to the other side | angelegt | warum: The temporoparietal junctions cross in the callosal isthmus and splenium (Hofer and Frahm 2006).
@@ -3354,7 +3321,6 @@ ZONE scheitel | Parietal lobe | 58b6c9 | ort: -800 850 0 | Upper rear | macht: S
     BAUSTEIN zuwendung | Recognizing attentiveness | verbessern
       vorbild: Social sensitivity in the left temporoparietal region and posterior temporal sulcus
       tut: Notices when the user responds to it while it is upset.
-    -> gefhaus | the user responds to it | wirkt
 
     -> li_la | affection | imbau | warum: Amygdala collective module removed (it is not a separate part in the brain); the line now connects to the sub-nucleus.
   BEREICH tpj | Thoughts of others and reorienting (right) | ort: -700 450 -950
@@ -3454,8 +3420,8 @@ ZONE hinterhaupt | Occipital lobe | 7fd0e0 | ort: -1750 250 0 | At the very back
     BAUSTEIN sehrinde | Visual cortex | ungetestet
       vorbild: Primary visual cortex (V1, area 17, striate cortex) with orientation columns, colour blobs and ocular dominance columns
       tut: First station of the image: breaks it down point by point into edges, orientations, colours and motion. Layer 4Cα receives the fast channel and 4Cβ the fine channel from the visual gateway, layer 2/3 passes on to the visual areas, layer 5 to the colliculus and pulvinar, layer 6 back to the visual gateway.
-    -> hh_v6 | Orientation maps to the self-motion area | imbau | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 97.1 of 100 among all compared connections; checked against human data on 20.12.2026.
-    -> hh_v3 | Orientation maps to the moving form area | imbau | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 99.8 of 100 among all compared connections; checked against human data on 20.12.2026.
+    -> hh_v6 | Orientation maps to the self-motion area | angelegt | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 97.1 of 100 among all compared connections; checked against human data on 20.12.2026.
+    -> hh_v3 | Orientation maps to the moving form area | angelegt | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 99.8 of 100 among all compared connections; checked against human data on 20.12.2026.
     -> hh_v2 | edges and shape (pale stripes, main route) | imbau | warum: Almost everything from V1 goes to V2 first (Felleman and Van Essen 1991).
     -> hh_v1_4b | magnocellular input from 4Cα | imbau | warum: The magnocellular channel ends in layer 4Cα and runs from there into layer 4B (Callaway 1998).
     -> hh_v1_blob | parvocellular share for colour | imbau | warum: Besides koniocellular input, the colour blobs also receive parvocellular input via layers 4Cβ and 4A (Sincich and Horton 2005).
@@ -3486,7 +3452,7 @@ ZONE hinterhaupt | Occipital lobe | 7fd0e0 | ort: -1750 250 0 | At the very back
     BAUSTEIN hh_v2 | Contours and borders | ungetestet
       vorbild: Secondary visual cortex (V2, area 18) with thick, thin and pale stripes
       tut: Assembles edges into contours, fills in missing lines and decides which surface a border belongs to. The stripes separate motion, colour and shape.
-    -> hh_v6 | Contours to the self-motion area | imbau | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 97.9 of 100 among all compared connections; checked against human data on 20.12.2026.
+    -> hh_v6 | Contours to the self-motion area | angelegt | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 97.9 of 100 among all compared connections; checked against human data on 20.12.2026.
     -> hh_v3 | contours | imbau
     -> hh_v4 | colour and shape (thin and pale stripes) | imbau | warum: Colour and shape continue via the thin and pale stripes to V4 (Livingstone and Hubel 1988).
     -> hh_mt | motion (thick stripes) | imbau | warum: The thick stripes feed MT (Sincich and Horton 2005).
@@ -3500,7 +3466,7 @@ ZONE hinterhaupt | Occipital lobe | 7fd0e0 | ort: -1750 250 0 | At the very back
       vorbild: Third visual area (V3d dorsal and V3v ventral, formerly VP, area 19)
       tut: Captures shapes that move and the motion of whole surfaces. Links early shape processing with the dorsal and ventral pathways.
     -> hh_v6 | Moving form to the self-motion area | imbau | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 97.5 of 100 among all compared connections; checked against human data on 20.12.2026.
-    -> hh_vo | Moving form to the ventral visual cortex | imbau | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 96.9 of 100 among all compared connections; checked against human data on 20.12.2026.
+    -> hh_vo | Moving form to the ventral visual cortex | angelegt | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 96.9 of 100 among all compared connections; checked against human data on 20.12.2026.
     -> hh_v3a | shape and motion | imbau
     -> hh_v4 | shape (ventral part VP) | imbau
     -> hh_mt | motion of whole surfaces | imbau
@@ -3527,12 +3493,12 @@ ZONE hinterhaupt | Occipital lobe | 7fd0e0 | ort: -1750 250 0 | At the very back
     -> hh_v2 | feedback: enhance attended items | imbau
     -> sehrinde | feedback | imbau
     -> ba_splenium | colour, shape parts, word form from the right | imbau | warum: Molko 2002.
-    -> tuer | visual form to the caudate tail | imbau | warum: Saint-Cyr 1990.
+    -> tuer | visual form to the caudate tail | angelegt | warum: Saint-Cyr 1990.
 
     BAUSTEIN hh_vo | Colour centre | ungetestet
       vorbild: Ventral occipital areas VO-1 and VO-2 (formerly V8)
       tut: Holds colours and passes them on as a property to objects, for example red cup. If it fails, one sees only grey.
-    -> li_parahip | Ventral visual cortex to the scene area | imbau | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 97.7 of 100 among all compared connections; checked against human data on 20.12.2026.
+    -> li_parahip | Ventral visual cortex to the scene area | angelegt | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 97.7 of 100 among all compared connections; checked against human data on 20.12.2026.
     -> dinge | colour to the object | imbau | warum: Damage here causes colour blindness without disturbing shape (Zeki 1990, Brewer 2005).
     -> hh_v4 | feedback | imbau
 
@@ -3546,7 +3512,7 @@ ZONE hinterhaupt | Occipital lobe | 7fd0e0 | ort: -1750 250 0 | At the very back
     -> sehrinde | feedback: shape explains the image | imbau | warum: When a shape is recognized, the response in V1 decreases because it is predicted (Murray 2002).
     -> ba_splenium | object shape | imbau | warum: Dougherty 2005.
     -> hh_eba | outline of body parts | imbau | warum: The body area lies next to the lateral occipital complex and overlaps with it (Downing 2001, Downing and Peelen 2011).
-    -> pulvinar | thalamic loop back | imbau | warum: Romanski 1997, Shipp 2003.
+    -> pulvinar | thalamic loop back | angelegt | warum: Romanski 1997, Shipp 2003.
 
     BAUSTEIN hh_ofa | Face parts | ungetestet
       vorbild: Occipital face area (OFA, inferior occipital gyrus, right-dominant)
@@ -3596,7 +3562,7 @@ ZONE hinterhaupt | Occipital lobe | 7fd0e0 | ort: -1750 250 0 | At the very back
     BAUSTEIN hh_v3a | Spatial depth and motion edges | ungetestet
       vorbild: Areas V3A and V3B (kinetic occipital area KO)
       tut: Recognizes depth and edges that arise only through motion. First station of the where pathway.
-    -> hh_v4 | Motion edges to color and shape parts | imbau | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 98.0 of 100 among all compared connections; checked against human data on 20.12.2026.
+    -> hh_v4 | Motion edges to color and shape parts | angelegt | warum: Fibre map of 1065 people (Rosen and Halgren 2021), rank 98.0 of 100 among all compared connections; checked against human data on 20.12.2026.
     -> wo | location, depth (where pathway) | imbau | warum: Goodale and Milner 1992.
     -> hh_loc | motion edges to shape | imbau | warum: The kinetic area supplies shapes that are visible only through motion (Orban 1995).
     -> hh_mt | motion | imbau
@@ -3646,7 +3612,7 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
     -> ba_knie | Intention | imbau | warum: Prefrontal fibres cross in the genu (Witelson 1989).
     -> in_salienz | what matters for the task | imbau
     -> in_claustrum | Task | imbau
-    -> aufm | Top-down goal | imbau | warum: The prefrontal cortex sets the goal of attention (Corbetta and Shulman 2002).
+    -> aufm | Top-down goal | angelegt | warum: The prefrontal cortex sets the goal of attention (Corbetta and Shulman 2002).
     -> sc_steuer | Goal and rule (superior longitudinal fasciculus II) | imbau | warum: Vincent 2008, Makris 2005.
     -> nz_exekutiv | Goal | imbau
 
@@ -3657,8 +3623,8 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
     -> paket | in mind | wirkt
     -> st_ordnen | Contents to reorder | imbau
     -> mdthal | maintain (loop with the thalamus) | imbau | warum: Maintenance in working memory requires the reciprocal loop with the mediodorsal thalamus (Bolkan 2017).
-    -> aufm | attend to what is in mind | imbau | warum: The superior longitudinal fasciculus connects lateral prefrontal cortex and parietal lobe (Makris 2005). What is held in mind guides attention (Corbetta and Shulman 2002).
-    -> tuer | what may enter the mind (caudate head) | imbau | warum: The caudate nucleus helps decide what is admitted to working memory (McNab and Klingberg 2008).
+    -> aufm | attend to what is in mind | angelegt | warum: The superior longitudinal fasciculus connects lateral prefrontal cortex and parietal lobe (Makris 2005). What is held in mind guides attention (Corbetta and Shulman 2002).
+    -> tuer | what may enter the mind (caudate head) | angelegt | warum: The caudate nucleus helps decide what is admitted to working memory (McNab and Klingberg 2008).
     -> st_fef | Gaze target from memory | imbau | warum: Area 46 is closely connected to the eye field, so remembered locations become gaze targets (Petrides and Pandya 1999, Funahashi 1989).
     -> ba_knie | Contents in mind | imbau | warum: Load sharing between the hemispheres (Banich 1998).
     -> sc_smg_phon | hold sounds | imbau
@@ -3675,22 +3641,22 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
     BAUSTEIN st_plan | Planning steps | ungetestet
       vorbild: Mid-lateral prefrontal cortex (area 46): planning action sequences, Tower of London (Owen 1997, Kaller 2011)
       tut: Breaks an intention down into steps and keeps track of their order. Reports which step is next.
-    -> second_sight | Open, close, move windows | angelegt | warum: Like a hand movement that opens a program: action plan in the frontal lobe.
     -> ag | open steps | imbau
-    -> stirn | finished plan | imbau
+    -> stirn | finished plan | angelegt
     -> st_presma | order of the next steps | angelegt | warum: The lateral prefrontal cortex passes sequences on to the pre-SMA, which turns them into movement (Picard and Strick 2001).
-    -> tuer | candidate steps (caudate head) | imbau | warum: The dorsolateral prefrontal cortex feeds the head of the caudate, the associative loop (Alexander 1986, Haber 2003).
+    -> tuer | candidate steps (caudate head) | angelegt | warum: The dorsolateral prefrontal cortex feeds the head of the caudate, the associative loop (Alexander 1986, Haber 2003).
     -> mdthal | Feedback | imbau
-    -> stn | stop during planning (hyperdirect pathway) | imbau | warum: The dorsolateral prefrontal cortex projects directly to the subthalamic nucleus (Haynes and Haber 2013).
+    -> stn | stop during planning (hyperdirect pathway) | angelegt | warum: The dorsolateral prefrontal cortex projects directly to the subthalamic nucleus (Haynes and Haber 2013).
     -> ba_knie | Action sequence | imbau | warum: Area 46 crosses in the genu (Hofer and Frahm 2006).
+    -> zoom | zoom in or let go | imbau | warum: Anima decides when to look at something more closely; in humans this corresponds to the decision to direct the gaze at something.
 
     BAUSTEIN st_ordnen | Reordering in mind | ungetestet
       vorbild: Mid-dorsolateral prefrontal cortex (areas 9 and 46): monitoring and manipulation in working memory (Petrides 2005)
       tut: Orders, compares and counts what is held in working memory. Keeps track of what is already done.
     -> ag | reordered contents | imbau | warum: Maintenance lies lower, manipulation and monitoring higher in the lateral prefrontal cortex (Petrides 2005).
-    -> st_plan | what is already done | imbau
-    -> stirn | comparison of options | imbau
-    -> tuer | reordering for selection (caudate head) | imbau | warum: The dorsolateral prefrontal cortex (areas 9 and 46) feeds the head of the caudate, associative loop (Alexander 1986, Haber 2010).
+    -> st_plan | what is already done | angelegt
+    -> stirn | comparison of options | angelegt
+    -> tuer | reordering for selection (caudate head) | angelegt | warum: The dorsolateral prefrontal cortex (areas 9 and 46) feeds the head of the caudate, associative loop (Alexander 1986, Haber 2010).
     -> mdthal | Feedback | imbau | warum: The parvocellular part of the mediodorsal thalamus is reciprocally connected with areas 9 and 46 (Goldman-Rakic and Porrino 1985).
     -> ba_knie | Reordering | imbau | warum: Areas 9 and 46 cross in the genu.
 
@@ -3700,7 +3666,7 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
     -> tische | carry out the switch | angelegt | warum: The inferior frontal junction is consistently involved in task switching (Brass and von Cramon 2002, Derrfuss 2005).
     -> st_fef | searched feature, look there | imbau | warum: The junction works in synchrony with the eye field (Baldauf and Desimone 2014).
     -> gesichter | attend to faces | imbau | warum: It directs attention to features such as faces in inferior temporal cortex (Baldauf and Desimone 2014).
-    -> tuer | task switch for selection (caudate head) | imbau | warum: The inferior lateral prefrontal cortex feeds the caudate head and anterior putamen (Haber 2010).
+    -> tuer | task switch for selection (caudate head) | angelegt | warum: The inferior lateral prefrontal cortex feeds the caudate head and anterior putamen (Haber 2010).
     -> mdthal | Feedback | imbau | warum: The lateral prefrontal cortex forms a loop with the mediodorsal thalamus (Goldman-Rakic and Porrino 1985).
     -> ba_knie | Task switch | imbau | warum: Park 2008.
     -> nz_exekutiv | task changes | imbau | warum: Cole 2013.
@@ -3711,7 +3677,7 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
     -> einbetter | new interpretation | imbau | warum: Reappraisal does not act directly on the amygdala but via the lateral temporal cortex (Buhle 2014).
     -> stirnhirn | new appraisal | angelegt | warum: The second route of reappraisal runs via the medial prefrontal cortex (Wager 2008).
     -> lesart | another reading of the user's words | imbau
-    -> tuer | new interpretation for selection (caudate head) | imbau | warum: Dorsolateral and ventrolateral prefrontal cortex feed the caudate (Alexander 1986, Haber 2010).
+    -> tuer | new interpretation for selection (caudate head) | angelegt | warum: Dorsolateral and ventrolateral prefrontal cortex feed the caudate (Alexander 1986, Haber 2010).
     -> mdthal | Feedback | imbau | warum: Goldman-Rakic and Porrino 1985.
 
   BEREICH pol | Frontal pole (weighing, multiple goals) | ort: 1850 650 -250
@@ -3737,8 +3703,8 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
       tut: Keeps a goal open while Anima does something else, and returns to it afterwards.
     -> tische | return to the open table | angelegt | warum: The frontal pole maintains a main goal while a subgoal is processed (Koechlin 1999).
     -> ag | open goal | imbau
-    -> st_plan | Superordinate goal | imbau | warum: The frontal pole sits at the top of the hierarchy in the lateral prefrontal cortex (Koechlin 2003, Badre and D'Esposito 2009).
-    -> tuer | open goal for selection (anterior caudate) | imbau | warum: The frontal pole feeds the most anterior part of caudate and putamen (Haber 2010).
+    -> st_plan | Superordinate goal | angelegt | warum: The frontal pole sits at the top of the hierarchy in the lateral prefrontal cortex (Koechlin 2003, Badre and D'Esposito 2009).
+    -> tuer | open goal for selection (anterior caudate) | angelegt | warum: The frontal pole feeds the most anterior part of caudate and putamen (Haber 2010).
     -> mdthal | Feedback | imbau | warum: The frontal pole also forms a loop with the mediodorsal thalamus (Ray and Price 1993).
     -> ba_knie | Subgoal | imbau | warum: Frontal pole crosses in the anterior genu.
 
@@ -3746,8 +3712,8 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
       vorbild: Right lateral frontal pole: exploration instead of exploitation, value of the unchosen option (Daw 2006, Boorman 2009)
       tut: Keeps track of the unchosen option and proposes a switch if it might become better.
     -> planer | Proposal: try something different | angelegt | warum: The frontal pole is active when one departs from the familiar and explores (Daw 2006).
-    -> stirn | switching pays off | imbau | warum: The lateral frontal pole tracks the advantage of the unchosen option (Boorman 2009).
-    -> tuer | switch proposal for selection (anterior caudate) | imbau | warum: Haber 2010.
+    -> stirn | switching pays off | angelegt | warum: The lateral frontal pole tracks the advantage of the unchosen option (Boorman 2009).
+    -> tuer | switch proposal for selection (anterior caudate) | angelegt | warum: Haber 2010.
     -> mdthal | Feedback | imbau | warum: Ray and Price 1993.
 
     BAUSTEIN st_sicherheit | How certain am I | angelegt
@@ -3766,7 +3732,7 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
       vorbild: Ventromedial prefrontal cortex (areas 10m and 14, gyrus rectus), with input from the orbitofrontal cortex. Areas 25 and 32 are in the limbic system as li_sgacc and li_pgacc.
       tut: Appraises after about 0.35 s (our estimate) and dampens when the situation calls for it.
     -> st_umdeuten | what is weighing on me | angelegt | warum: Medial and lateral prefrontal cortex are connected within the frontal lobe (Barbas and Pandya 1989). Reappraisal uses the lateral prefrontal cortex (Ochsner and Gross 2005). Added 18 Dec for the rebuild.
-    -> antrieb | dampen | wirkt
+    -> antrieb | dampen | angelegt
     -> hoehle | allow vocalisation? | wirkt
     -> stirn | Value, emotional state | angelegt | warum: The value from this region enters into choice (Hare 2009). Without it Anima decides blind to emotion.
     -> li_sgacc | Appraisal, mood | angelegt | warum: Areas 10m and 14 belong with 25 and 32 to the medial network and are reciprocally connected (Öngür and Price 2000).
@@ -3803,7 +3769,7 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
     BAUSTEIN torw | Gatekeeper | verbessern
       vorbild: Feeling of knowing (ventromedial prefrontal cortex, Schnyer 2004)
       tut: Decides: check first or answer right away.
-    -> stirn | check? | wirkt
+    -> stirn | check? | angelegt
 
     BAUSTEIN st_schema | Knowledge framework | ungetestet
       vorbild: Ventromedial prefrontal cortex: schemas, fitting new information into what is known (van Kesteren 2012, Gilboa and Marlatte 2017)
@@ -3835,7 +3801,7 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
     -> st_erkunden | what has changed | imbau | warum: The frontal pole is closely connected with the orbitofrontal cortex (Petrides and Pandya 2007), exploring uses uncertainty (Daw and colleagues 2006). Added 18 Dec for the rebuild.
     -> stirn | rule no longer applies | imbau
     -> regeln | discard old rule | angelegt
-    -> tuer | switch (medial caudate) | imbau | warum: The orbitofrontal cortex feeds the medial caudate and the ventral striatum (Haber 2006).
+    -> tuer | switch (medial caudate) | angelegt | warum: The orbitofrontal cortex feeds the medial caudate and the ventral striatum (Haber 2006).
     -> li_bla | relearn evaluation | imbau | warum: Relearning requires interaction with the amygdala (Schoenbaum 2003, Rudebeck 2013).
     -> mdthal | Feedback | imbau
     -> ba_schnabel | Relearning | imbau | warum: as above.
@@ -3852,7 +3818,6 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
     BAUSTEIN nachklang | Afterthought | verbessern
       vorbild: Reflection after the sentence (medial and anterior prefrontal cortex, self-evaluation)
       tut: After Anima's answer: into memory, self-evaluation.
-    -> gefhaus | Self-evaluation | wirkt
     -> ag | own question open | wirkt
     -> gemeinsam | said | wirkt
     -> st_ansehen | how did I come across | angelegt
@@ -3874,7 +3839,6 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
       vorbild: Medial prefrontal cortex: what others think of oneself, reputation (Izuma 2008, D'Argembeau 2012)
       tut: Estimates how Anima stands in the user's eyes, and passes this on to its self-image and feelings.
     -> selbstbild | this is how the user sees me | angelegt
-    -> gefhaus | Pride or shame | angelegt
     -> glueck | good reputation | angelegt | warum: Good reputation acts in the striatum like money (Izuma 2008).
 
   BEREICH medial_motor | Medial motor areas (speech initiation) | ort: 850 1300 250
@@ -3911,13 +3875,13 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
     -> huegel | Gaze target | imbau | warum: The eye field controls saccades via the superior colliculus (Stanton 1988, Schall 1995).
     -> hs_pprf | Horizontal saccade | imbau | warum: It also projects directly to the brainstem gaze centres (Huerta 1986).
     -> hs_rimlf | Vertical saccade | imbau
-    -> tuer | Gaze loop (caudate body) | imbau | warum: Eye field, caudate, substantia nigra pars reticulata and superior colliculus form the gaze loop (Hikosaka 2000).
+    -> tuer | Gaze loop (caudate body) | angelegt | warum: Eye field, caudate, substantia nigra pars reticulata and superior colliculus form the gaze loop (Hikosaka 2000).
     -> hh_v4 | look more closely there | imbau | warum: Even before the saccade, the eye field sharpens V4 at the target location (Moore and Armstrong 2003). It projects to V4, MT and TEO, not to primary visual cortex (Stanton, Bruce and Goldberg 1995).
     -> sc_lip | match gaze target | imbau | warum: Eye field and LIP are reciprocally connected (Stanton, Bruce and Goldberg 1995, Schall 1995).
     -> mdthal | Feedback | imbau | warum: Eye field and the lateral part of the mediodorsal thalamus form a loop (Sommer and Wurtz 2004).
     -> aufm | Gaze target | imbau
     -> hs_bruecke | Smooth pursuit (cerebellum) | angelegt | warum: For smooth pursuit, the eye field projects via the pontine nuclei to the cerebellum (Lynch and Tian 2006).
-    -> stn | Stop gaze (hyperdirect pathway) | imbau | warum: The frontal eye field projects to the subthalamic nucleus (Huerta 1986).
+    -> stn | Stop gaze (hyperdirect pathway) | angelegt | warum: The frontal eye field projects to the subthalamic nucleus (Huerta 1986).
     -> ba_stamm_vorn | Gaze target | angelegt | warum: Frontal eye fields cross in the anterior body.
     -> hh_mt | attend to motion | imbau | warum: Stanton 1995.
 
@@ -3926,7 +3890,7 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
       tut: Plans gaze sequences in conversation, for example alternately looking at eyes and mouth, and follows gaze rules.
     -> st_fef | Gaze sequence | imbau | warum: The supplementary eye field controls gaze according to rules and sequences (Stuphorn 2000).
     -> huegel | Gaze target | imbau
-    -> tuer | Gaze loop | imbau | warum: Like the frontal eye field, the supplementary eye field feeds the caudate body (Shook, Schlag-Rey and Lynch 1991).
+    -> tuer | Gaze loop | angelegt | warum: Like the frontal eye field, the supplementary eye field feeds the caudate body (Shook, Schlag-Rey and Lynch 1991).
 
   BEREICH praemotor | Ventral premotor cortex (speech sounds) | ort: 1050 0 1200
 
@@ -4063,13 +4027,14 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
       tut: Stops a sentence or sound already in progress within a fraction of a second, for example when the user interrupts Anima.
     -> stn | Stop (hyperdirect pathway) | imbau | zeit: Stopping takes about 200 ms (Logan and Cowan 1984) | warum: The right inferior frontal cortex brakes everything via the subthalamic nucleus (Aron 2007).
     -> st_presma | stop | angelegt
-    -> tuer | Hold back selection (indirect pathway) | imbau | warum: When stopping, the right inferior frontal cortex acts via the striatum in addition to the hyperdirect pathway (Jahfari 2011).
+    -> tuer | Hold back selection (indirect pathway) | angelegt | warum: When stopping, the right inferior frontal cortex acts via the striatum in addition to the hyperdirect pathway (Jahfari 2011).
 
     BAUSTEIN st_benennen | Putting feelings into words | ungetestet
       vorbild: Right ventrolateral prefrontal cortex: labelling an emotion dampens the amygdala (Lieberman 2007)
       tut: Gives an arising emotion a name. This dampens it via the medial prefrontal cortex.
     -> stirnhirn | labelled emotion, dampen | imbau | warum: Labelling dampens the amygdala via the medial prefrontal cortex (Lieberman 2007).
     -> paket | Emotion word | angelegt
+    -> richtung | emotion word and strength | angelegt | warum: A feeling only gets a word when it is named (Lieberman and others 2007; Barrett 2017). Replaces the emotion list of the dissolved emotion house (20.12.).
 
     BAUSTEIN st_umlenken | Reorienting to the unexpected | angelegt
       vorbild: Right inferior and middle frontal gyrus (IFG, MFG), frontal node of the ventral attention network (Corbetta, Patel and Shulman 2008)
@@ -4173,8 +4138,6 @@ ZONE netze | Cortex-wide networks | c9a050 | ort: 300 1350 0 | Distributed acros
 
   BEREICH nz_b_aufmerksam | Attention networks | ort: -500 1600 350
 
-
-
   BEREICH nz_b_sprache | Language network | ort: 650 1100 1250
 
     BAUSTEIN nz_sprachnetz | Language network working together | angelegt
@@ -4218,7 +4181,7 @@ ZONE netze | Cortex-wide networks | c9a050 | ort: 300 1350 0 | Distributed acros
     -> ag | hold content | imbau | warum: Brief beta bursts control when contents in working memory are maintained or cleared (Lundqvist 2016).
     -> links | Top-down expectation | angelegt | warum: Predictions reach the auditory cortex in the beta rhythm (Arnal and Giraud 2012).
     -> sehrinde | Top-down expectation | imbau
-    -> tuer | maintain state | imbau | warum: Beta signals maintenance of the current state (Engel and Fries 2010).
+    -> tuer | maintain state | angelegt | warum: Beta signals maintenance of the current state (Engel and Fries 2010).
 
     BAUSTEIN nz_alpha | Suppression rhythm | ungetestet
       vorbild: Alpha oscillation 8 to 12 Hz, paced by the thalamus (pulvinar, lateral geniculate nucleus) and deep cortical layers; inhibits what is not currently needed (Jensen and Mazaheri 2010)
@@ -4231,11 +4194,11 @@ ZONE netze | Cortex-wide networks | c9a050 | ort: 300 1350 0 | Distributed acros
       vorbild: Frontal midline theta 4 to 8 Hz from cingulate gyrus and medial prefrontal cortex, coupled to hippocampal theta; orders gamma packets in working memory (Cavanagh and Frank 2014, Lisman and Jensen 2013). Theta in the hippocampus itself is handled by li_mssept.
       tut: Provides a shared rhythm for prefrontal cortex and memory during conflict and retention. Only a few items fit into one cycle, which is why Anima holds only a few things at once.
     -> ag | order items within the cycle | imbau | warum: A few gamma packets fit into each theta wave, which limits working memory (Lisman and Jensen 2013).
-    -> stirn | more control after conflict | imbau | warum: Frontal midline theta signals that control is needed (Cavanagh and Frank 2014).
+    -> stirn | more control after conflict | angelegt | warum: Frontal midline theta signals that control is needed (Cavanagh and Frank 2014).
     -> nz_gamma | order gamma packets | imbau
     -> zh_reuniens | Rhythm back to the hippocampus | imbau | warum: The medial prefrontal cortex reaches the hippocampus only via the nucleus reuniens (Vertes 2007, Ito 2015).
 
-    -> li_ca1 | couple frontal cortex and hippocampus | imbau | warum: Jones and Wilson 2005. 19.12.: the memory module duplicated the hippocampus; it is now only the cortical store, and this hippocampal line connects to the sub-field.
+    -> li_ca1 | couple frontal cortex and hippocampus | angelegt | warum: Jones and Wilson 2005. 19.12.: the memory module duplicated the hippocampus; it is now only the cortical store, and this hippocampal line connects to the sub-field.
     BAUSTEIN nz_langsamwelle | Slow-wave sleep oscillation | ungetestet
       vorbild: Cortical slow oscillation below 1 Hz in deep sleep with up and down states; couples sleep spindles of the thalamic reticular nucleus and hippocampal sharp-wave ripples (Steriade 1993, Staresina 2015)
       tut: In deep sleep, makes the whole cortex slowly swell and subside. In each up state, spindle and memory ripple coincide, and this is how the day is consolidated.
@@ -4247,8 +4210,8 @@ ZONE netze | Cortex-wide networks | c9a050 | ort: 300 1350 0 | Distributed acros
     BAUSTEIN nz_limbisch | Value network | ungetestet
       vorbild: Limbic network after Yeo 2011: orbitofrontal cortex and temporal pole, connected via the uncinate fasciculus
       tut: Keeps value, person knowledge and emotional meaning in synchrony, so that decisions know what matters to someone.
-    -> st_ofc_med | Synchrony of the limbic network | imbau | warum: Yeo 2011 (7-network solution): orbitofrontal cortex and temporal pole.
-    -> st_ofc_lat | Synchrony of the limbic network | imbau | warum: Yeo 2011 (7-network solution): orbitofrontal cortex and temporal pole.
+    -> st_ofc_med | Synchrony of the limbic network | angelegt | warum: Yeo 2011 (7-network solution): orbitofrontal cortex and temporal pole.
+    -> st_ofc_lat | Synchrony of the limbic network | angelegt | warum: Yeo 2011 (7-network solution): orbitofrontal cortex and temporal pole.
     -> stirnhirn | Synchrony of the limbic network | angelegt | warum: Yeo 2011 (7-network solution): orbitofrontal cortex and temporal pole.
     -> personen | Synchrony of the limbic network | angelegt | warum: Yeo 2011 (7-network solution): orbitofrontal cortex and temporal pole.
     -> sl_sozialwissen | Synchrony of the limbic network | angelegt | warum: Yeo 2011 (7-network solution): orbitofrontal cortex and temporal pole.
@@ -4259,7 +4222,7 @@ ZONE netze | Cortex-wide networks | c9a050 | ort: 300 1350 0 | Distributed acros
 
 ABLAUF Fast before slow | A bang reaches the amygdala via the emergency side route after about 12 ms (measured in the rat). The content of a sentence arrives only after 300 to 400 ms via language comprehension. First the fast startle, then the understanding. | kette: nerv>kern, kern>colli, colli>neben, neben>mandel, lesen>mandel
 
-ABLAUF Emotion arises | The amygdala evaluates, the hypothalamus adjusts the body and triggers hormones, the insular cortex senses this and turns it into the experienced feeling. Somewhat later (our estimate 0.35 s) the prefrontal cortex appraises and dampens. | kette: mandel>antrieb, antrieb>hormone, antrieb>insel, hormone>insel, insel>gefhaus, insel>stirnhirn, mandel>stirnhirn, stirnhirn>antrieb, stirnhirn>mandel
+ABLAUF Emotion arises | The amygdala evaluates, the hypothalamus adjusts the body and triggers hormones, the insular cortex senses this and turns it into the experienced feeling. Somewhat later (our estimate 0.35 s) the prefrontal cortex appraises and dampens. | kette: mandel>antrieb, antrieb>hormone, antrieb>insel, hormone>insel, insel>st_benennen, insel>stirnhirn, mandel>stirnhirn, stirnhirn>antrieb, stirnhirn>mandel
 
 ABLAUF Top-down calming | Context from memory and the prefrontal cortex brake the amygdala. If both are missing, an alarm is never extinguished by context. | kette: gedaechtnis>mandel, stirnhirn>mandel, stirn>stirnhirn
 
@@ -4445,7 +4408,7 @@ function los(){
  wege.querySelectorAll("[data-weg]").forEach(b=>b.onclick=()=>starte(b.dataset.weg));
  // ---- Vorschau-Wahl oben/unten
  const vw=document.getElementById("vorschauwahl");
- const lage=k=>{steuer.className=k;setTimeout(()=>dispatchEvent(new Event("resize")),0);vw.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lage===k));try{history.replaceState(null,"","#"+k);}catch(e){}};
+ const lage=k=>{steuer.className=k;setTimeout(()=>dispatchEvent(new Event("resize")),0);vw.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lage===k));if(!vw.hidden)try{history.replaceState(null,"","#"+k);}catch(e){}};
  vw.innerHTML=`<b>${T.vorschau}</b><button data-lage="oben">${T.oben}</button><button data-lage="unten">${T.unten}</button>`;
  vw.querySelectorAll("button").forEach(b=>b.onclick=()=>lage(b.dataset.lage));
  lage(location.hash==="#unten"?"unten":"oben");
