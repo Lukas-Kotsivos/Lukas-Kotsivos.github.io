@@ -141,7 +141,7 @@ body.film #lab_links,body.film #lab_rechts,body.film #lab_mitte{opacity:.25}
 #film .leit li.an{border-left-color:#ffb35c}
 #film .leit .was{color:#c9cdea}
 #film .leit .ms{font-size:12.5px;color:#9aa1c8}
-#film .leit li.um{border-left-color:#ffe066}
+#film .leit li.um{border-left-color:#ff4fd8}
 
 /* Kopfleiste: eigene, abgetrennte Leiste ganz oben (oder unten), Karte beginnt darunter */
 #steuer{position:fixed;left:0!important;right:0;transform:none;width:auto;max-width:none;z-index:6;flex-direction:row;align-items:center;justify-content:center;gap:22px;
@@ -4277,7 +4277,7 @@ function lies(txt){const Z={},B={},nodes=[],links=[];let z=null,b=null,k=null;
  const ids=new Set(nodes.map(n=>n.id));return {Z,B,nodes,links:links.filter(l=>ids.has(l.target))};}
 async function lade(){return document.getElementById("netztext").textContent;}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const LF={fehlt:"#ffb35c",umweg:"#ffe066",geplant:"#ffb35c",steckplatz:"#ffb35c",angelegt:"#ffb35c"};
+const LF={fehlt:"#ffb35c",umweg:"#ff4fd8",geplant:"#ffb35c",steckplatz:"#ffb35c",angelegt:"#ffb35c"};
 const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`;};
 lade().then(t=>{const roh=lies(t);const {Z,B}=roh;
  const LB=new Set(["sprechinsel","hoerrinde_l","hoersprech","woerter","satz_l","bedeutung","wasweg_l","wissen","unten_l","gegenueber","sprache_l","mund","nz_b_sprache"]);
@@ -4335,7 +4335,7 @@ lade().then(t=>{const roh=lies(t);const {Z,B}=roh;
  leg.innerHTML=`<summary>Legende</summary><div class="inn">
   <p class="kl">Punkte = Bausteine, Farbe = Gehirnzone. Tippen hebt einen Baustein mit seinen Leitungen hervor, Tippen ins Leere zeigt wieder alles.</p>
   <p class="kopf">Leitungen</p>
-  <div class="schl">${[["#c8d0dc","trägt schon Signale"],["#ffe066","behelfsmäßig: Umweg, wird ersetzt"],["#ffb35c","angelegt, noch leer"]].map(([c,t])=>`<div class="zl"><i style="background:${c};height:3px;border-radius:2px"></i>${t}</div>`).join("")}</div>
+  <div class="schl">${[["#c8d0dc","trägt schon Signale"],["#ff4fd8","behelfsmäßig: Umweg, wird ersetzt"],["#ffb35c","angelegt, noch leer"]].map(([c,t])=>`<div class="zl"><i style="background:${c};height:3px;border-radius:2px"></i>${t}</div>`).join("")}</div>
   <p class="kl">Lichtpunkte auf den Leitungen zeigen die Richtung.</p>
   <p class="kopf">Bausteine</p>
   <div class="pz"><span><span class="st gebaut"></span>rechnet schon</span><span><span class="st angelegt"></span>angelegt, noch leer</span></div>
