@@ -242,14 +242,27 @@ nav .sprache{display:flex;gap:4px;padding:3px;border:1px solid rgba(95,227,255,.
 .kopf h1{font-size:clamp(28px,3.6vw,48px);margin:0}
 .kopf .lead{font-size:clamp(16px,1.35vw,18px);color:var(--txt);margin:0}
 .kopf .hero-meta{margin-top:12px}
-.schalter{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px}
+.schalter{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0}
 .schalter .sl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-right:4px}
 .schalter button{font:inherit;font-size:14px;font-weight:600;color:#d6ecff;background:rgba(10,16,36,.8);border:1px solid rgba(95,227,255,.35);border-radius:999px;padding:6px 14px;cursor:pointer;line-height:1.2}
 .schalter button small{font-weight:400;font-size:12px;opacity:.85;margin-left:6px}
 .schalter button:hover,.schalter button:focus-visible{box-shadow:0 0 12px rgba(95,227,255,.35);outline:none}
 .schalter button[aria-pressed="true"]{background:linear-gradient(90deg,#5fe3ff,#b48cff);color:#05060f;border-color:transparent;box-shadow:0 0 14px rgba(95,227,255,.4)}
 .kopf #netzembed{height:min(82vh,940px);min-height:480px}
-.kopf .kbtn{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.kopf .kbtn{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:0;padding:10px 16px;border-top:1px solid rgba(95,227,255,.16);background:rgba(6,8,20,.9)}
+.kbtn .kz{font-size:13px;color:var(--mut)}.kbtn .kk{display:flex;flex-wrap:wrap;gap:10px}.kbtn .btn{padding:8px 16px;font-size:14px}
+.rahmen{border:1px solid rgba(95,227,255,.32);border-radius:18px;overflow:hidden;background:#03040b;box-shadow:0 0 0 1px rgba(180,140,255,.08),0 20px 80px rgba(20,40,90,.45)}
+.rahmen #netzembed{border:0;border-radius:0;box-shadow:none}
+.rahmen .tour{margin:0!important;border:0!important;border-bottom:1px solid rgba(95,227,255,.2)!important;border-radius:0!important;box-shadow:none!important}
+.rahmen .tour{grid-template-columns:minmax(0,1fr) auto!important;gap:12px 20px!important;padding:12px 16px 14px!important}
+.rahmen .tour .tw{grid-column:1/-1}
+.tour .schalter button{display:inline-block!important;flex:0 0 auto!important;min-height:0!important;padding:7px 14px!important;border-radius:999px!important;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;text-align:center;gap:0!important}
+.tour .schalter button small{display:inline!important;margin:0 0 0 6px!important}
+@media(max-width:700px){.tour .schalter{flex-wrap:nowrap}.tour .schalter button{flex:1 1 0!important;min-width:0;padding:6px 8px!important;font-size:13px}.tour .schalter button small{display:block!important;margin:1px 0 0!important}}
+.rahmen .tour .tk{align-items:center}.rahmen .tour .tk span{margin:2px 0 0;grid-column:2}.rahmen .tour .tk .blitz{grid-row:1/3}
+.rahmen .schalter{justify-content:flex-end}
+@media(max-width:900px){.rahmen .tour{grid-template-columns:minmax(0,1fr)!important}.rahmen .schalter{justify-content:flex-start}}
+.tour .tk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:start}.tour .tk .blitz{width:24px;height:24px;color:var(--cy);grid-row:span 2;margin-top:2px;filter:drop-shadow(0 0 6px rgba(95,227,255,.6))}
 .easy{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .easy .nr{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;margin-bottom:14px;font:500 15px "Exo 2",sans-serif;color:#060714;background:var(--grad)}
 .not.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 32px;margin-top:34px;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:22px}
@@ -281,6 +294,20 @@ ol.path li span.sb{background:transparent;color:var(--ink);border:1px solid #6b7
 .tour button span{font-size:12.5px;color:var(--mut);line-height:1.3}
 .tour button:hover,.tour button:focus-visible{background:linear-gradient(90deg,rgba(95,227,255,.25),rgba(180,140,255,.25));box-shadow:0 0 18px rgba(95,227,255,.35);outline:none}
 @media(max-width:1200px){.tour{grid-template-columns:minmax(0,1fr)}}
+.kopf h1 .grad{display:block}
+.kopf .hero-meta{flex-wrap:nowrap;gap:8px 16px;font-size:12px;letter-spacing:.03em;white-space:nowrap}
+@media(max-width:1100px){.kopf .hero-meta{flex-wrap:wrap}}
+@media(max-width:700px){
+ .kopf .eyebrow{display:none}.kopf h1{font-size:28px;line-height:1.15}.kopf .lead{font-size:14px;line-height:1.45}.kopf .top{margin-bottom:12px}
+ .schalter{margin-top:10px;gap:5px;flex-wrap:nowrap}.schalter .sl{display:none}.schalter button{flex:1 1 0;min-width:0;font-size:13px;padding:6px 8px}.schalter button small{display:block;margin:1px 0 0}
+ .rahmen .tour{padding:10px 10px 8px!important;gap:8px}.tour .tk b{font-size:16px}.tour .tk .blitz{width:20px;height:20px}
+ .tour .tw{display:flex!important;flex-wrap:nowrap!important;gap:4px!important}
+ .tour button{flex:1 1 auto!important;min-width:0;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px!important;padding:6px 4px!important;min-height:50px!important;border-radius:12px!important}
+ .tour button b{font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ .tour button svg{width:18px!important;height:18px!important}
+ .kopf .kbtn{padding:10px 12px}.kbtn .kz{font-size:12.5px}.kbtn .kk{width:100%}.kbtn .kk .btn{flex:1 1 auto;text-align:center}
+}
+@media(max-width:380px){.tour .tw{gap:3px!important}.tour button{padding:6px 2px!important}.tour button b{font-size:11px!important;letter-spacing:-.02em}.tour button svg{width:16px!important;height:16px!important}}
 @media(max-width:700px){.schalter{margin-top:10px;gap:5px}.schalter .sl{width:100%;font-size:11px}.schalter button{flex:1 1 auto;font-size:13px;padding:6px 10px}.schalter button small{display:block;margin:1px 0 0}}
 @media(max-width:700px){.tour{padding:12px}.tour .tk b{font-size:18px}.tour .tk span{display:none}.tour .tw{display:flex;flex-wrap:wrap;gap:6px}.tour button span{display:none}.tour button{flex:1 1 auto;grid-template-columns:16px auto;justify-content:center;gap:5px;min-height:44px;padding:6px 8px;border-radius:999px}.tour button svg{grid-row:auto;width:16px;height:16px}.tour button b{font-size:13px}}
 /* Handy 20.12. */
@@ -327,14 +354,13 @@ ol.path li span.sb{background:transparent;color:var(--ink);border:1px solid #6b7
   <h1>Das menschliche Gehirn als Bauplan für KI, <span class="grad">Zone für Zone gebaut.</span></h1>
  </div><div>
   <p class="lead">In 3D erkunden: Jeder Punkt ist ein Baustein nach dem Vorbild eines echten Hirnteils, jede Linie eine Verbindung.</p>
-  <div class="schalter" role="group" aria-label="Die Karte zeigt"><span class="sl">Die Karte zeigt</span><button type="button" data-ansicht="gebaut" aria-pressed="true">Läuft schon<small></small></button><button type="button" data-ansicht="alles" aria-pressed="false">Grundstruktur vorhanden<small></small></button></div>
   <div class="hero-meta"><span>Läuft lokal</span><span>Jede Verbindung mit Quelle</span><span>Stand offen dokumentiert</span></div>
  </div></div>
- <div class="tour"><div class="tk"><b>Ein Signal durchs Gehirn verfolgen</b><span>Weg wählen. Die Karte spielt ihn Schritt für Schritt ab, mit echten Werten aus Testläufen.</span></div><div class="tw"><button type="button" data-weg="hoeren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><b>Hören</b><span>Ein Satz wird gehört</span></button><button type="button" data-weg="sehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Sehen</b><span>Ein Gesicht wird gesehen</span></button><button type="button" data-weg="denken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><b>Denken</b><span>Eine Entscheidung fällt</span></button><button type="button" data-weg="gefuehl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b>Gefühl</b><span>Ein Knall, der Angst macht</span></button><button type="button" data-weg="erinnern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg><b>Erinnern</b><span>Zwei Wörter wecken eine Erinnerung</span></button></div></div>
  <div class="netzgrid">
-  <div>
-   <div id="netzembed" title="Animas Gehirnnetz"><iframe src="karte-de.html?v=202612201409" title="Animas Gehirnnetz" loading="lazy" style="width:100%;height:100%;border:0;display:block"></iframe></div>
-   <div class="kbtn"><a class="btn main" href="karte-de.html">Karte im Vollbild öffnen</a><a class="btn" href="#einfach">Einfach erklärt</a></div>
+  <div class="rahmen">
+  <div class="tour"><div class="tk"><svg class="blitz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>Ein Signal durchs Gehirn verfolgen</b><span>Weg wählen: Schritt für Schritt, mit echten Werten aus Testläufen</span></div><div class="schalter" role="group" aria-label="Die Karte zeigt"><span class="sl">Die Karte zeigt</span><button type="button" data-ansicht="gebaut" aria-pressed="true">Läuft schon<small></small></button><button type="button" data-ansicht="alles" aria-pressed="false">Grundstruktur vorhanden<small></small></button></div><div class="tw"><button type="button" data-weg="hoeren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><b>Hören</b><span>Ein Satz wird gehört</span></button><button type="button" data-weg="sehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Sehen</b><span>Ein Gesicht wird gesehen</span></button><button type="button" data-weg="denken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><b>Denken</b><span>Eine Entscheidung fällt</span></button><button type="button" data-weg="gefuehl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b>Gefühl</b><span>Ein Knall, der Angst macht</span></button><button type="button" data-weg="erinnern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg><b>Erinnern</b><span>Zwei Wörter wecken eine Erinnerung</span></button></div></div>
+   <div id="netzembed" title="Animas Gehirnnetz"><iframe src="karte-de.html?v=202612201428" title="Animas Gehirnnetz" loading="lazy" style="width:100%;height:100%;border:0;display:block"></iframe></div>
+   <div class="kbtn"><span class="kz"><span data-n="nb">574</span> Bausteine · <span data-n="nl">3.297</span> Verbindungen · ziehen dreht, Mausrad zoomt</span><span class="kk"><a class="btn main" href="karte-de.html">Karte im Vollbild öffnen</a><a class="btn" href="#einfach">Einfach erklärt</a></span></div>
   </div>
   <aside>
    <div>
