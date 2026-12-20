@@ -265,6 +265,17 @@ ol.path li span.sr{background:var(--vi);color:#160a2a}
 ol.path li span.sb{background:transparent;color:var(--ink);border:1px solid #6b7199}
 .path li.l{border-color:#2a8aa8}.path li.r{border-color:#7a52c0}.path li:not(.l):not(.r):not(.k)::before{background:#6b7199}
 .zones .bar{background:rgba(255,179,92,.72)}.zones .bar i{background:var(--cy)}
+.tour{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:14px 24px;align-items:center;margin:0 0 18px;padding:16px 18px;border-radius:18px;background:linear-gradient(90deg,rgba(95,227,255,.14),rgba(180,140,255,.14));border:1px solid rgba(95,227,255,.45);box-shadow:0 0 40px rgba(95,227,255,.12)}
+.tour .tk b{display:block;font:500 21px/1.2 "Exo 2",sans-serif;color:#fff}
+.tour .tk span{display:block;font-size:14px;color:var(--txt);margin-top:4px}
+.tour .tw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tour button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;align-items:center;text-align:left;min-height:64px;padding:10px 14px;border-radius:14px;border:1px solid rgba(95,227,255,.5);background:#0a1024;color:var(--ink);cursor:pointer;font:inherit;transition:background .2s,box-shadow .2s}
+.tour button svg{width:26px;height:26px;grid-row:span 2;color:var(--cy)}
+.tour button b{font-size:16px;font-weight:600}
+.tour button span{font-size:12.5px;color:var(--mut);line-height:1.3}
+.tour button:hover,.tour button:focus-visible{background:linear-gradient(90deg,rgba(95,227,255,.25),rgba(180,140,255,.25));box-shadow:0 0 18px rgba(95,227,255,.35);outline:none}
+@media(max-width:1200px){.tour{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.tour{padding:12px}.tour .tk b{font-size:18px}.tour .tw{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.tour button span{display:none}.tour button{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:4px;min-height:60px;padding:8px 2px}.tour button svg{grid-row:auto;width:22px;height:22px}.tour button b{font-size:12.5px}.tour .tk span{display:none}}
 @media(max-width:860px){.kopf .top{grid-template-columns:minmax(0,1fr)}.kopf .hero-meta{display:none}.kopf .lead{font-size:15px}.kopf #netzembed{height:72vh;min-height:420px}.method{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -283,9 +294,10 @@ ol.path li span.sb{background:transparent;color:var(--ink);border:1px solid #6b7
   <div class="eyebrow">Privat finanzierte KI-Forschung · offen dokumentiert</div>
   <h1>Das menschliche Gehirn als Bauplan für KI, <span class="grad">Zone für Zone gebaut.</span></h1>
  </div><div>
-  <p class="lead">In 3D erkunden: Jeder Punkt ist ein Baustein nach dem Vorbild eines echten Hirnteils, jede Linie eine Verbindung. Ein Signal Schritt für Schritt verfolgen, durch Hören, Sehen, Denken, Gefühl und Erinnern.</p>
+  <p class="lead">In 3D erkunden: Jeder Punkt ist ein Baustein nach dem Vorbild eines echten Hirnteils, jede Linie eine Verbindung.</p>
   <div class="hero-meta"><span>Läuft lokal</span><span>Jede Verbindung mit Quelle</span><span>Stand offen dokumentiert</span></div>
  </div></div>
+ <div class="tour"><div class="tk"><b>Ein Signal durchs Gehirn verfolgen</b><span>Weg wählen. Die Karte spielt ihn Schritt für Schritt ab, mit echten Werten aus Testläufen.</span></div><div class="tw"><button type="button" data-weg="hoeren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><b>Hören</b><span>Ein Satz wird gehört</span></button><button type="button" data-weg="sehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Sehen</b><span>Ein Gesicht wird gesehen</span></button><button type="button" data-weg="denken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><b>Denken</b><span>Eine Entscheidung fällt</span></button><button type="button" data-weg="gefuehl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b>Gefühl</b><span>Ein Knall, der Angst macht</span></button><button type="button" data-weg="erinnern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg><b>Erinnern</b><span>Zwei Wörter wecken eine Erinnerung</span></button></div></div>
  <div class="netzgrid">
   <div>
    <div id="netzembed" title="Animas Gehirnnetz"><iframe src="karte-de.html" title="Animas Gehirnnetz" loading="lazy" style="width:100%;height:100%;border:0;display:block"></iframe></div>
@@ -513,6 +525,16 @@ ol.path li span.sb{background:transparent;color:var(--ink);border:1px solid #6b7
   document.getElementById("topq").innerHTML=top.map(([k,c])=>{const [n,y]=k.split("|");return `<li><a href="${url(n,y)}">${esc(name(n))} ${y}</a><b>${c}</b></li>`}).join("");
   document.getElementById("qz").innerHTML=d.map(z=>`<details><summary>${esc(z[lang])}<span>${z.q.length} ${nm}</span></summary><ul class="ql">${z.q.map(li).join("")}</ul></details>`).join("");
  }).catch(()=>{document.getElementById("qz").innerHTML="";});
+}
+</script>
+<script>
+{
+ const f=document.querySelector('#netzembed iframe');
+ document.querySelectorAll('.tour [data-weg]').forEach(b=>b.addEventListener('click',()=>{
+  document.getElementById('netzembed').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  let n=0;const go=()=>{let k=null;try{k=f.contentDocument&&f.contentDocument.querySelector('#wege [data-weg="'+b.dataset.weg+'"]')}catch(e){}
+   if(k)k.click();else if(n++<100)setTimeout(go,150);};go();
+ }));
 }
 </script>
 </body>
