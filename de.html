@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lukas-kotsivos.github.io/de.html">
 <meta property="og:title" content="Anima | Das menschliche Gehirn als Bauplan für KI">
-<meta property="og:description" content="Eine 3D-Karte einer KI, die Zone für Zone nach dem menschlichen Gehirn gebaut wird, verglichen mit Hirndaten vom Menschen. Privat finanzierte Forschung, offen dokumentiert.">
+<meta name="description" content="Eine 3D-Karte einer KI, die Zone für Zone nach dem menschlichen Gehirn gebaut wird, verglichen mit Hirndaten vom Menschen. Privat finanzierte Forschung, offen dokumentiert."><meta property="og:description" content="Eine 3D-Karte einer KI, die Zone für Zone nach dem menschlichen Gehirn gebaut wird, verglichen mit Hirndaten vom Menschen. Privat finanzierte Forschung, offen dokumentiert."><link rel="alternate" hreflang="en" href="https://lukas-kotsivos.github.io/"><link rel="alternate" hreflang="de" href="https://lukas-kotsivos.github.io/de.html"><link rel="alternate" hreflang="x-default" href="https://lukas-kotsivos.github.io/">
 <meta property="og:image" content="https://lukas-kotsivos.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -780,6 +780,17 @@ footer ul{display:flex!important;flex-wrap:wrap;gap:0 22px!important;align-self:
  .lese .ls-bild img{max-width:230px}
 }
 </style>
+<style id="fix-2212">
+html body .kopf .eyebrow,html body .tour .tw button span,html body .kleiste .schalter .sl,
+html body .kleiste .schalter button small,html body .hist b,html body .tag{font-size:13px!important}
+@media(max-width:700px){
+ html body .kopf .tour .tw button b{font-size:13px!important;letter-spacing:-.01em}
+ html body .kleiste .schalter button{font-size:13px!important;height:auto!important;min-height:46px!important;padding:5px 8px!important;white-space:normal!important;line-height:1.15!important;text-align:center}
+ html body .kleiste .schalter button small{font-size:12.5px!important}
+}
+html body .kbtn .ht{display:none}@media(pointer:coarse){html body .kbtn .hm{display:none}html body .kbtn .ht{display:inline}}
+@media(max-width:380px){html body .kopf .tour .tw button b{font-size:12px!important;letter-spacing:-.02em}}
+</style>
 </head>
 <body>
 <a class="skip" href="#einfach">Zum Inhalt springen</a>
@@ -796,7 +807,7 @@ footer ul{display:flex!important;flex-wrap:wrap;gap:0 22px!important;align-self:
 <div class="links">
 <div class="top"><div>
   <div class="eyebrow">Privat finanzierte KI-Forschung · offen dokumentiert</div>
-  <h1>Das menschliche Gehirn als Bauplan für KI, <span class="grad">Zone für Zone gebaut.</span></h1>
+  <h1>Das menschliche Gehirn als Bauplan für&nbsp;KI, <span class="grad">Zone für Zone gebaut.</span></h1>
  </div><div>
   <p class="lead">In 3D erkunden: Jeder Punkt ist ein Baustein nach dem Vorbild eines echten Hirnteils, jede Linie eine Verbindung.</p>
   <div class="hero-meta"><span>Läuft lokal</span><span>Jede Verbindung mit Quelle</span><span>Stand offen dokumentiert</span></div>
@@ -805,7 +816,7 @@ footer ul{display:flex!important;flex-wrap:wrap;gap:0 22px!important;align-self:
 </div>
 <div class="rahmen"><div class="kleiste"><button type="button" class="legk" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="6" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="5" cy="18" r="1.6"/><path d="M10 6h10M10 12h10M10 18h10"/></svg><span>Legende</span></button><div class="schalter" role="group" aria-label="Die Karte zeigt"><span class="sl">Die Karte zeigt</span><button type="button" data-ansicht="gebaut" aria-pressed="true">Läuft schon<small></small></button><button type="button" data-ansicht="alles" aria-pressed="false">Grundstruktur vorhanden<small></small></button></div></div>
 <div id="netzembed" title="Animas Gehirnnetz"><iframe src="karte-de.html?v=202612221121" title="Animas Gehirnnetz" loading="lazy" style="width:100%;height:100%;border:0;display:block"></iframe></div>
-<div class="kbtn"><span class="kz"><span data-n="nb">581</span> Bausteine · <span data-n="nl">3.333</span> Verbindungen · ziehen dreht, Mausrad zoomt</span><span class="kk"><a class="btn main" href="karte-de.html">Karte im Vollbild öffnen</a><a class="btn" href="#einfach">Einfach erklärt</a></span></div>
+<div class="kbtn"><span class="kz"><span data-n="nb">581</span> Bausteine · <span data-n="nl">3.333</span> Verbindungen · ziehen dreht, <span class="hm">Mausrad zoomt</span><span class="ht">zwei Finger zoomen</span></span><span class="kk"><a class="btn main" href="karte-de.html">Karte im Vollbild öffnen</a><a class="btn" href="#einfach">Einfach erklärt</a></span></div>
 </div>
 <aside>
    <div>
@@ -935,7 +946,7 @@ footer ul{display:flex!important;flex-wrap:wrap;gap:0 22px!important;align-self:
  const hook=()=>{try{W=f.contentWindow}catch(e){}
   if(!W||!W.KARTE||!W.KARTE.G){setTimeout(hook,200);return;}
   K=W.KARTE;const d=W.document,b=d.body;
-  const st=d.createElement('style');st.textContent='.scene-nav-info{display:none!important}#leg>summary{display:none!important}#leg:not([open]){display:none!important}#leg{top:10px!important}html.eingebettet body:not(.film) .hlab{display:block!important}@media(max-width:560px){.hlab small{display:none!important}.hlab{font-size:12px!important}}';d.head.appendChild(st);
+  const st=d.createElement('style');st.textContent='.scene-nav-info{display:none!important}#leg>summary{display:none!important}#leg:not([open]){display:none!important}#leg{top:10px!important}html.eingebettet body:not(.film) .hlab{display:block!important}@media(max-width:560px){.hlab small{display:none!important}.hlab{font-size:13px!important}}';d.head.appendChild(st);
   K.leg.open=false;lk.setAttribute('aria-expanded','false');
   K.leg.addEventListener('toggle',()=>lk.setAttribute('aria-expanded',K.leg.open?'true':'false'));
   ['pointerdown','wheel','touchstart'].forEach(e=>d.addEventListener(e,()=>{beruehrt=true},{passive:true,capture:true}));
