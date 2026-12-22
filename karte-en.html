@@ -2446,14 +2446,14 @@ ZONE balken | Corpus callosum | ffffff | ort: -150 450 0 | Bridge between the le
     -> rechts | learns what the user meant | imbau
     -> links | auditory signal from the right auditory cortex | angelegt | zeit: about 10 to 20 ms (Ringo 1994)
     -> rechtsr | auditory signal from the left auditory cortex | angelegt | warum: The auditory cortices cross in the callosal isthmus. What the left ear hears reaches language on the left only via this route (Westerhausen and Hugdahl 2008).
-    -> tom | content and mood from the left interpretation | angelegt | warum: Both temporoparietal junctions are connected via isthmus and splenium (Hofer and Frahm 2006).
+    -> tom | content and mood from the left interpretation | imbau | warum: Both temporoparietal junctions are connected via isthmus and splenium (Hofer and Frahm 2006).
     -> sl_guertel_l | sound patterns from the right | angelegt | warum: Belt areas are more densely connected via the corpus callosum than the auditory core (Pandya and Rosene 1993). They cross in the isthmus (Westerhausen 2009).
     -> sl_guertel_r | speech sound patterns from the left | angelegt | warum: as above.
     -> sl_parabelt_l | sound sequences from the right | angelegt | warum: The parabelt crosses in the isthmus (Hackett 1999, Westerhausen 2009).
     -> sl_parabelt_r | speech sound sequences from the left | angelegt | warum: as above.
-    -> sl_planum | auditory scene from the other side | angelegt | warum: The plana temporalia of both sides are connected via the isthmus (Westerhausen and Hugdahl 2008).
+    -> sl_planum | auditory scene from the other side | imbau | warum: The plana temporalia of both sides are connected via the isthmus (Westerhausen and Hugdahl 2008).
     -> sc_smg_phon | sound from the right to the phonological store | angelegt | warum: The supramarginal gyrus crosses in the isthmus (Witelson 1989, Park 2008).
-    -> sc_umorient | cue from the left for reorienting | angelegt | warum: The temporoparietal junctions are connected via the isthmus (Hofer and Frahm 2006).
+    -> sc_umorient | cue from the left for reorienting | imbau | warum: The temporoparietal junctions are connected via the isthmus (Hofer and Frahm 2006).
 
     BAUSTEIN ba_splenium | Callosal splenium | ungetestet
       vorbild: Splenium with tapetum (forceps major): visual cortex (only at the vertical midline), higher visual areas, posterior inferior temporal lobe, angular gyrus, precuneus, posterior cingulate gyrus and retrosplenial cortex of both sides
@@ -2787,7 +2787,8 @@ ZONE schlaefen | Temporal lobe | 4a8fe0 | ort: -250 -450 1350 | Lower side, left
       tut: Separates the user's voice from background noise and other voices and gives each sound stream its own track.
     -> sl_laute | The user's voice without noise | imbau | warum: The planum temporale segregates the auditory scene into individual sources (Griffiths and Warren 2002). Attention enhances the attended speaker (Mesgarani and Chang 2012).
     -> spt | Separated speech stream | imbau
-    -> balken | Auditory scene | angelegt | warum: Westerhausen and Hugdahl 2008.
+    -> balken | Auditory scene | imbau | warum: Westerhausen and Hugdahl 2008.
+    -> sl_wohin | separated sound sources with location | imbau | warum: The planum temporale separates sound sources and passes their location to the where pathway (Griffiths and Warren 2002; Warren and Griffiths 2003).
 
     BAUSTEIN spt | Auditory-motor bridge | angelegt
       vorbild: Auditory-motor interface at the posterior end of the Sylvian fissure (area Spt), start of the arcuate fasciculus
@@ -3031,6 +3032,7 @@ ZONE schlaefen | Temporal lobe | 4a8fe0 | ort: -250 -450 1350 | Lower side, left
     -> rechtsr | Feedback | imbau
     -> zh_mgd | Feedback from layer 6 and driver input from layer 5 | imbau
     -> balken | Sound patterns | angelegt | warum: as above.
+    -> sl_planum | sound patterns, posterior part, right | imbau | warum: On both sides the posterior belt feeds the planum temporale (Rauschecker and Tian 2000; Griffiths and Warren 2002).
 
     BAUSTEIN sl_parabelt_r | Sound sequences, right | ungetestet
       vorbild: Right parabelt (lateral superior temporal gyrus)
@@ -3443,7 +3445,7 @@ ZONE scheitel | Parietal lobe | 58b6c9 | ort: -800 850 0 | Upper rear | macht: S
     -> sc_ichsicht | seeing from the user's view | imbau
     -> li_pcc | the user's viewpoint into remembering | imbau
     -> ruhenetz | thinking of the user | imbau | warum: Thoughts of others and the default mode network share the same nodes (Buckner 2008).
-    -> balken | interpretation to the other side | angelegt
+    -> balken | interpretation to the other side | imbau
     -> in_mitgefuehl | what the user feels | imbau
     -> st_dmpfc | what the user thinks | imbau | warum: Van Overwalle 2009.
     -> nz_dmn_sozial | thoughts about the user | imbau
@@ -3457,7 +3459,7 @@ ZONE scheitel | Parietal lobe | 58b6c9 | ort: -800 850 0 | Upper rear | macht: S
     -> sc_lip | new target | angelegt
     -> in_salienz | the unexpected | imbau
     -> stirn | SLF III: report reorienting | angelegt | warum: On the right, the superior longitudinal fasciculus III connects the junction with the inferior frontal lobe (Thiebaut de Schotten 2011).
-    -> balken | redirect | angelegt | warum: Temporoparietal junctions cross in the isthmus.
+    -> balken | redirect | imbau | warum: Temporoparietal junctions cross in the isthmus.
     -> st_umlenken | the unexpected, redirect (superior longitudinal fasciculus III) | imbau | warum: Thiebaut de Schotten 2011, Corbetta 2008.
 
     BAUSTEIN sc_selbst_anderer | Separating self and other | ungetestet
@@ -4386,7 +4388,7 @@ lade().then(t=>{const roh=lies(t);const {Z,B}=roh;
  const LB=new Set(["sprechinsel","hoerrinde_l","hoersprech","woerter","satz_l","bedeutung","wasweg_l","wissen","unten_l","gegenueber","sprache_l","mund","nz_b_sprache"]);
  const RB=new Set(["insel_r","hoerrinde_r","sozial_r","wasweg","wissen_r","tpj","hh_b_lateral","sprache_r","hemmung"]);
  const PAAR_Z=new Set(["limbisch","basal","insel","schlaefen","scheitel","hinterhaupt","stirn","netze"]);
- const PAAR_ID=new Set(["zh_lhb","zh_mhb","huegel","hs_pretect","hs_rimlf","hs_okulo","dinge","gesichter","hh_loc","hh_ofa","sts"]);  const PAAR_B=new Set(["thalamus","zh_denkthal","kleinhirnrinde","kh_b_zwischen","kh_b_flocke","kh_b_kerne"]);
+ const PAAR_ID=new Set(["zh_lhb","zh_mhb","huegel","hs_pretect","hs_rimlf","hs_okulo","dinge","gesichter","hh_loc","hh_ofa","sts","sl_planum","tom","sc_umorient"]);  const PAAR_B=new Set(["thalamus","zh_denkthal","kleinhirnrinde","kh_b_zwischen","kh_b_flocke","kh_b_kerne"]);
  const seite=n=>{const nm=n.name.toLowerCase();if(PAAR_ID.has(n.id))return "paar";if(/_l$/.test(n.id)||/\b(links|left)\b|\blinke/.test(nm)||LB.has(n.b)||n.zon==="sprachmodell")return "links";
   if(/_r$/.test(n.id)||/\b(rechts|right)\b(?! now)|\brechte/.test(nm)||RB.has(n.b))return "rechts";
   if(PAAR_ID.has(n.id)||PAAR_Z.has(n.zon)||PAAR_B.has(n.b))return "paar";return "mitte";};
