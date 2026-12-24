@@ -791,7 +791,25 @@ html body .kleiste .schalter button small,html body .hist b,html body .tag{font-
 html body .kbtn .ht{display:none}@media(pointer:coarse){html body .kbtn .hm{display:none}html body .kbtn .ht{display:inline}}
 @media(max-width:380px){html body .kopf .tour .tw button b{font-size:12px!important;letter-spacing:-.02em}}
 </style>
-</head>
+<style id="aktuell-css">
+#aktuell .ak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,3.4vw,56px);align-items:stretch}
+#aktuell .ls-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 32px;max-width:none}
+#aktuell .ls-head p{margin:0;font-size:15px;color:var(--fein)}
+#aktuell .neu{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(145deg,rgba(17,22,43,.94),rgba(10,13,26,.94));text-decoration:none;color:inherit}
+#aktuell .neu img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
+#aktuell .neu div{padding:22px 24px 24px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+#aktuell .neu small{font:600 14px Inter,sans-serif;color:var(--cy);margin-bottom:6px}
+#aktuell .neu p{margin-bottom:18px}#aktuell .neu .btn{margin-top:auto}
+#aktuell ul{list-style:none;margin:0;padding:0;display:grid;align-content:space-between}
+#aktuell li{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:4px 20px;padding:18px 0;border-top:1px solid var(--line)}
+#aktuell li:last-child{border-bottom:1px solid var(--line)}
+#aktuell li h3{font-size:19px;margin:0 0 4px}#aktuell li p{font-size:16px;line-height:1.55;margin:0}
+#aktuell .sta{font:600 14px/1.9 Inter,sans-serif;color:var(--c);display:flex;align-items:baseline;gap:9px}
+#aktuell .sta::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
+#aktuell .a{--c:#64e5ff}#aktuell .n{--c:#b69aff}#aktuell .l{--c:#80e09a}#aktuell .o{--c:#ffb35c}
+@media(max-width:899px){#aktuell .ak{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#aktuell li{grid-template-columns:minmax(0,1fr)}}
+</style></head>
 <body>
 <a class="skip" href="#einfach">Skip to content</a>
 
@@ -823,20 +841,22 @@ html body .kbtn .ht{display:none}@media(pointer:coarse){html body .kbtn .hm{disp
    <div class="figs">
     <div><div class="big" data-n="ng">596</div><p>of <span data-n="nb">610</span> building blocks already compute</p></div>
     <div><div class="big" data-n="lg">2,944</div><p>of <span data-n="nl">3,488</span> connections already carry signals, <span data-n="lb">41</span> of them provisional</p></div>
-    <div class="fx"><div class="big">818</div><p><a href="#quellen">studies and textbooks</a> behind the map</p></div><div class="fx"><div class="big">21 Dec</div><p>last update, see the history</p></div>
+    <div class="fx"><div class="big">818</div><p><a href="#quellen">studies and textbooks</a> behind the map</p></div><div class="fx"><div class="big">24 Dec</div><p>last update, see the history</p></div>
    </div>
    </div>
    <div><p class="small mut" style="margin-bottom:12px">Blocks per brain region that already compute</p>
    <ul class="zones" id="zones"></ul>
    <div class="legend"><span style="--c:var(--cy)">computing</span><span style="--c:var(--or)">set up</span></div>
    <p class="small" style="margin:0 0 18px"><a href="#quellen">Based on 818 studies and textbooks</a></p></div>
-   <div><p class="small mut" style="margin:14px 0 18px">Last updated: 21 December 2026</p>
+   <div><p class="small mut" style="margin:14px 0 18px">Last updated: 24 December 2026</p>
    <p class="small mut" style="margin-bottom:10px">History</p>
    <ol class="hist" id="hist"></ol><button type="button" class="histmehr" onclick="this.previousElementSibling.classList.add('offen');this.remove()">Show full history</button>
   </div>
   </aside>
 </div></header>
 
+<section class="band lese" id="aktuell"><div class="in"><div class="ls-head"><div><div class="eyebrow">Current</div><h2>What is being worked on</h2></div><p>As of 24 December 2026</p></div>
+<div class="ak"><div class="neu"><img src="lesen/2-netzhaut-1.webp" width="1271" height="397" alt="The message hallo wie geht es dir on Anima’s retina"><div><small>New</small><h3>How Anima reads</h3><p>One sentence on its way through the simulated brain: 16 stations, from the eye to the reply, with measured images.</p><a class="btn main" href="reading.html">Read the documentation</a></div></div><ul><li><span class="sta a">In progress</span><div><h3>Recognizing the same person</h3><p>Telling faces from things already works in most cases. The same person is not yet recognized once they laugh.</p></div></li><li><span class="sta n">Planned</span><div><h3>The fine tremor of the eyes</h3><p>In humans it keeps the image fresh. Anima still lacks it.</p></div></li><li><span class="sta l">Learning</span><div><h3>Forming sentences</h3><p>The language model still writes the replies. Anima’s own brain area for this learns from every sentence.</p></div></li><li><span class="sta o">Open</span><div><h3>Speaking clearly</h3><p>Of six spoken sentences, one was clearly intelligible so far.</p></div></li></ul></div></div></section>
 <section class="band lese" id="einfach"><div class="in">
 <div class="ls-oben"><div class="ls-head"><div class="eyebrow">02 / In simple words</div><h2>What is Anima?</h2><p class="ls-lead">Most AI assistants today are built around one large language model that predicts the next word. Knowledge, memory and speech are all mixed inside it, and it only works when someone types. Anima takes a different route.</p></div><div class="ls-bild" aria-hidden="false"><img src="gehirn.webp" alt="Glowing brain with two halves, cyan on the left, violet on the right" width="876" height="720" loading="lazy" decoding="async"></div></div><div class="ls-drei"><div><span class="ls-nr">1</span><h3>Built like a brain</h3><p>Hearing, seeing, feeling, remembering and deciding are separate building blocks, connected the way the brain is connected.</p></div><div><span class="ls-nr">2</span><h3>Runs on your own computer</h3><p>Without a central server. Memory, conversations and settings stay with the person they belong to.</p></div><div><span class="ls-nr">3</span><h3>Open, checkable research</h3><p>Every connection names the study it comes from. Measurements and known weaknesses are published here as they are.</p></div></div><div class="ls-nicht"><h3>What Anima is not</h3><p><b>Not a chatbot with a personality.</b> The personality is meant to come from memory, emotions and experience, not from a role description.</p><p><b>Not a biological brain.</b> Anima reproduces how the brain works as a computational model. No building block is a neuron.</p></div>
 </div></section>
@@ -894,7 +914,7 @@ html body .kbtn .ht{display:none}@media(pointer:coarse){html body .kbtn .hm{disp
  const z=[["Limbic system", 76, 76], ["Frontal lobe", 75, 75], ["Senses and outputs", 59, 61], ["Diencephalon", 59, 61], ["Brainstem", 57, 57], ["Parietal lobe", 55, 57], ["Temporal lobe", 42, 48], ["Insula", 33, 33], ["Basal ganglia, reward, basal forebrain", 32, 32], ["Occipital lobe", 29, 29], ["Cortex-wide networks", 28, 30], ["Cerebellum", 27, 27], ["Corpus callosum", 13, 13], ["Technology (not a brain part)", 8, 8], ["Spinal cord", 2, 2], ["Language model (the only exception)", 1, 1]];
  const L=[["Temporal lobe","Sounds, words, syntax, meaning, concepts and names, writing","Tone of voice, voices, melody, facial expression and movement, faces, people"],["Frontal lobe","Planning language and preparing speech sounds","Speech melody, stopping and braking, naming"],["Parietal lobe","Holding sounds briefly, linking meaning, numbers, reading the other person","Space and attention, other people's thoughts, reorienting"],["Occipital lobe","Recognising objects and writing","Recognising faces and bodies"],["Insula","Body sense, co-tuning speech","The feeling of the moment"]];
  const B=[["Genu and rostrum","Frontal to frontal: intention, plans, value and emotion regulation, so both hemispheres choose as one mind."],["Body of the callosum","Speech, movement and body: left speech planning meets right melody so that words and stress fit together."],["Isthmus and splenium","Hearing and vision: tone of voice from the right to language on the left, both halves of the visual field into one image. So far only the hearing part computes."],["Anterior commissure","Temporal lobes and amygdalae: knowledge about objects and people, and an alarm reaches both sides."],["Deep commissures","Memory, gaze and disappointment: replay during sleep runs on both sides at once."]];
- const h=[["21 Dec","Dedicated AI workstation: A private supporter provided a dedicated AI machine. Until now, full-system tests were not possible on the existing hardware. Once all parts of the brain are in place, all components can be tested together, followed by training."],["20 Dec","Understanding language and seeing compute: typed text is read through the whole visual pathway, letter by letter"],["20 Dec","Real conduction times measured in humans on more than 1,200 connections, 27 new connections"],["20 Dec","Second Sight: application windows in the visual field, sound at the inner ear"],["19 Dec","Signal tour: five pathways step by step through the map, with real values from test runs"],["19 Dec","Amygdala and speech pathway split into their sub-nuclei, as in the human brain"],["19 Dec","Wakefulness, sleep, body signals and neurotransmitters compute"],["18 Dec","Emotion computes: amygdala sub-nuclei, insula, hypothalamus"],["18 Dec","Memory computes: hippocampus, sense of place, cortical store"],["18 Dec","All blocks set up as a framework, map with two hemispheres"],["18 Dec","Brain network at textbook level: 403 brain parts as models"],["17 Dec","Emotion generation from amygdala to frontal lobe"],["15 Dec","Rebuild modelled on the brain, hearing connected"],["14 Dec","Essay published"],["5 Dec","Project page on GitHub"]];
+ const h=[["24 Dec","Anima reads: for the first time the whole brain reads sentences with the simulated eye and replies. <a href=\"reading.html\">Read the documentation</a>"],["21 Dec","Dedicated AI workstation: A private supporter provided a dedicated AI machine. Until now, full-system tests were not possible on the existing hardware. Once all parts of the brain are in place, all components can be tested together, followed by training."],["20 Dec","Understanding language and seeing compute: typed text is read through the whole visual pathway, letter by letter"],["20 Dec","Real conduction times measured in humans on more than 1,200 connections, 27 new connections"],["20 Dec","Second Sight: application windows in the visual field, sound at the inner ear"],["19 Dec","Signal tour: five pathways step by step through the map, with real values from test runs"],["19 Dec","Amygdala and speech pathway split into their sub-nuclei, as in the human brain"],["19 Dec","Wakefulness, sleep, body signals and neurotransmitters compute"],["18 Dec","Emotion computes: amygdala sub-nuclei, insula, hypothalamus"],["18 Dec","Memory computes: hippocampus, sense of place, cortical store"],["18 Dec","All blocks set up as a framework, map with two hemispheres"],["18 Dec","Brain network at textbook level: 403 brain parts as models"],["17 Dec","Emotion generation from amygdala to frontal lobe"],["15 Dec","Rebuild modelled on the brain, hearing connected"],["14 Dec","Essay published"],["5 Dec","Project page on GitHub"]];
  document.getElementById("lobes").innerHTML=L.map(([n,l,r])=>`<div><span class="le">${l}</span><span class="lo">${n}</span><span class="ri">${r}</span></div>`).join("");
  document.getElementById("bridges").innerHTML=B.map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join("");
  document.getElementById("hist").innerHTML=h.map(([d,t])=>`<li><b>${d}</b><span>${t}</span></li>`).join("");

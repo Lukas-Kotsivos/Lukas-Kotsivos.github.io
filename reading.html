@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Anima reads</title>
+<meta name="claude:search" content="One sentence on its way through Anima&#x27;s simulated brain: 16 stations from the eye to the reply, with measured images and times, a comparison with humans and every error.">
+<meta name="description" content="One sentence on its way through Anima&#x27;s simulated brain: 16 stations from the eye to the reply, with measured images and times, a comparison with humans and every error.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://lukas-kotsivos.github.io/reading.html"><meta property="og:title" content="How Anima reads"><meta property="og:description" content="One sentence on its way through Anima&#x27;s simulated brain: 16 stations from the eye to the reply, with measured images and times, a comparison with humans and every error."><meta property="og:image" content="https://lukas-kotsivos.github.io/lesen/og-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://lukas-kotsivos.github.io/lesen.html"><link rel="alternate" hreflang="en" href="https://lukas-kotsivos.github.io/reading.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04050b;--bg2:#0a0c1a;--panel:#0e1124;--line:#23284d;--ink:#e9ecff;--txt:#c6cbee;--mut:#9aa1c8;--cy:#5fe3ff;--vi:#b48cff;--rd:#ff6b8a;--or:#ffb35c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cy)}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:"Exo 2",Inter,sans-serif;font-weight:400;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.2vw,58px);font-weight:300}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:300}
+h3{font-size:20px;font-weight:500}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.intro{color:var(--txt);font-size:17px}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+
+/* Navigation */
+nav{position:sticky;top:0;z-index:5;background:rgba(4,5,11,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:8px 28px;padding:8px max(5vw,16px);max-width:none;flex-wrap:wrap}
+nav img{height:50px;width:auto;margin:-12px -34px}
+.wm{mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse closest-side,#000 62%,transparent 100%)}
+nav .links{display:flex;gap:22px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav .links a{flex:none;color:var(--mut);text-decoration:none;font-size:15px;white-space:nowrap;padding:10px 0}
+nav .links a:hover{color:var(--ink)}
+.draft{background:linear-gradient(90deg,#123a4a,#2c1f52);text-align:center;font-size:14px;padding:6px 16px}
+
+/* Kopf */
+.hero{background:radial-gradient(60% 80% at 75% 45%,#1a1450 0%,transparent 70%),radial-gradient(50% 70% at 60% 60%,#062a3a 0%,transparent 70%),var(--bg)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--txt)}
+.hero .art img{width:100%;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent 100%);mask-image:radial-gradient(closest-side,#000 80%,transparent 100%)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:500;border:1px solid var(--line);color:var(--ink)}
+.btn.main{background:linear-gradient(90deg,var(--cy),var(--vi));color:#060714;border:0}
+a:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+
+/* Gehirnnetz */
+.netzgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+#netz .in{max-width:1600px}
+#netzembed{height:min(86vh,980px);min-height:520px}
+.netzgrid aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:20px 40px;align-items:start}
+.netzgrid aside>*{min-width:0}
+@media(max-width:1100px){.netzgrid aside{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:700px){.netzgrid aside{grid-template-columns:minmax(0,1fr)}}
+#netzembed>a{display:grid;place-items:center;height:100%;background:var(--panel);border-radius:14px;text-decoration:none}
+.big{font-family:"Exo 2",sans-serif;font-weight:300;font-size:clamp(44px,5vw,64px);line-height:1;background:linear-gradient(90deg,var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.figs p{font-size:14px;color:var(--mut);margin:6px 0 0}
+.zones{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.zones li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.zones .bar{height:8px;border-radius:4px;background:#2a1220;overflow:hidden}
+.zones .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--vi))}
+.zones b{font-weight:500;text-align:right;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut);margin:18px 0 0}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--c)}
+.hist{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--line);display:grid;gap:8px;font-size:14px}
+.hist li{position:relative}
+.hist li::before{content:"";position:absolute;left:-18px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--vi)}
+.hist b{font-weight:500;margin-right:6px}
+.hist span{color:var(--mut)}
+.full{display:inline-flex;margin-top:12px}
+
+/* Was Anima ist */
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start}
+.not{border-left:2px solid var(--vi);padding-left:22px}
+.not p{color:var(--txt)}
+.not b{color:var(--ink);font-weight:500}
+
+/* Weg eines Satzes */
+.path{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.path li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;position:relative}
+.path li b{display:block;font-weight:500;margin-bottom:4px}
+.path li span{font-size:15px;color:var(--txt);display:block}
+.path li em{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:8px}
+.path li.l{border-color:#1d5368}.path li.r{border-color:#4a2f7a}.path li.k{border-color:#7a7f9f}
+
+/* Gehirnhälften */
+.hemis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1fr);gap:18px;align-items:stretch;margin:32px 0 0}
+.hemi{border-radius:18px;padding:24px;border:1px solid var(--line)}
+.hemi.l{background:linear-gradient(160deg,#06283a,#0b1030 70%)}
+.hemi.r{background:linear-gradient(200deg,#2a1452,#0b1030 70%)}
+.hemi>p{color:var(--txt);font-size:15px}
+.fn{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.fn li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+.fn li b{font-weight:500}
+.fn li span{grid-column:1/-1;font-size:14px;color:var(--mut)}
+.tag{font-style:normal;font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid}
+.t1{color:var(--cy);border-color:#1f6b7c}.t2{color:var(--or);border-color:#7a5524}.t3{color:var(--rd);border-color:#7a2a3d}
+.balken{border-radius:18px;padding:24px;background:radial-gradient(80% 60% at 50% 40%,#1c1a45,#0b0d20);border:1px solid var(--line);position:relative;overflow:hidden}
+.balken::before{content:"";position:absolute;left:0;right:0;top:46px;height:2px;background:linear-gradient(90deg,var(--cy),#fff,var(--vi));box-shadow:0 0 14px #9fb6ff}
+.balken h3{margin-top:28px}
+.balken p{font-size:15px;color:var(--txt)}
+.balken ul{margin:0;padding-left:1.1em;font-size:14px;color:var(--txt);display:grid;gap:6px}
+
+
+.lobes{display:grid;gap:0;margin-top:18px;border-top:1px solid var(--line)}
+.lobes>div{display:grid;grid-template-columns:minmax(0,1fr) 11em minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.lobes .lh{padding:6px 0;font-size:13px}.lobes .lh span{font-size:13px}
+.lobes .lo{text-align:center;font-family:"Exo 2",sans-serif;font-size:17px}
+.lobes .le{text-align:right;color:#9fe9ff}
+.lobes .ri{color:#d6c2ff}
+.lobes .le,.lobes .ri{font-size:15px}
+.bridges{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-top:18px}
+.bridges div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.bridges b{display:block;font-weight:500;margin-bottom:4px}
+.bridges span{font-size:14px;color:var(--txt)}
+@media(max-width:700px){.lobes>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lobes .lh{padding:6px 0;font-size:13px}.lobes .lh span{font-size:13px}
+.lobes .lo{grid-column:1/-1;text-align:left}.lobes .le{text-align:left}}
+
+#quellen .topq{list-style:none;margin:14px 0 28px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+#quellen .topq li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px}
+#quellen .topq b{font-weight:500;color:var(--mut)}
+#quellen details{border-top:1px solid var(--line)}
+#quellen details:last-of-type{border-bottom:1px solid var(--line)}
+#quellen summary{cursor:pointer;padding:14px 0;font-family:"Exo 2",sans-serif;font-size:18px;min-height:44px}
+#quellen summary span{color:var(--mut);font-size:14px;font-family:Inter,sans-serif;margin-left:8px}
+#quellen .ql{list-style:none;margin:0 0 18px;padding:0;columns:3 230px;column-gap:28px;font-size:14px}
+#quellen .ql li{break-inside:avoid;padding:3px 0}
+#quellen .ql a{text-decoration:none}
+#quellen .ql a:hover{text-decoration:underline}
+#quellen .ql i{font-style:normal;color:var(--mut);margin-left:4px}
+/* Abläufe */
+.flows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px;margin-top:28px}
+.flow h3{font-size:18px}
+.flow ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.flow ol li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.flow ol li+li::before{content:"→";color:var(--mut);margin:0 6px 0 -2px}
+.flow p{font-size:15px;color:var(--txt);margin-top:12px}
+
+/* Karten */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card p{margin:0;color:var(--txt)}
+.lead2{font-family:"Exo 2",sans-serif;font-weight:300;font-size:clamp(20px,2.2vw,26px);line-height:1.35;max-width:40ch;margin-bottom:28px}
+.proj .card{display:flex;flex-direction:column}
+.proj .card p{flex:1;margin-bottom:16px}
+
+#warum{background:radial-gradient(70% 100% at 20% 50%,#0f2440 0%,transparent 70%),radial-gradient(60% 100% at 90% 40%,#25124a 0%,transparent 70%),var(--bg)}
+#essay blockquote{margin:0 0 24px;font-family:"Exo 2",sans-serif;font-weight:300;font-size:clamp(24px,3vw,36px);line-height:1.25;max-width:30ch}
+
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:22px 0}
+.steps li{padding:18px 18px 0 0;border-top:2px solid var(--line);position:relative}
+.steps li.now{border-color:var(--cy)}
+.steps li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--line)}
+.steps li.now::before{background:var(--cy);box-shadow:0 0 12px var(--cy)}
+.steps b{display:block;font-weight:500;margin-bottom:4px}
+.steps span{font-size:15px;color:var(--mut)}
+
+footer .in{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer ul a{display:inline-block;padding:8px 0}
+
+@media(max-width:980px){
+ .hemis{grid-template-columns:minmax(0,1fr)}
+ .balken::before{display:none}
+ .balken h3{margin-top:0}
+}
+@media(max-width:860px){
+ .hero .in,.netzgrid,.two{grid-template-columns:minmax(0,1fr)}
+ .hero .art{order:-1;max-width:240px;margin:0 auto}
+ nav .links{margin-left:0;width:100%}
+ nav .in{gap:2px 20px}
+ #netzembed{height:78vh;min-height:440px}
+ .full{display:inline-flex;margin-top:12px}
+ .two{gap:28px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Runde 2: Gestaltungsideen aus der ChatGPT-Fassung */
+:root{--grad:linear-gradient(90deg,var(--cy),var(--vi))}
+body{background:linear-gradient(rgba(95,227,255,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(95,227,255,.035) 1px,transparent 1px) 0 0/48px 48px,var(--bg)}
+.alt{background:linear-gradient(rgba(180,140,255,.03) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(180,140,255,.03) 1px,transparent 1px) 0 0/48px 48px,var(--bg2)}
+.eyebrow{font:500 13px/1.4 ui-monospace,"DM Mono",Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--cy);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--grad)}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{position:relative;overflow:hidden}
+.hero .art{position:relative}
+.hero .art::before{content:"";position:absolute;inset:4%;border-radius:50%;border:1px solid rgba(95,227,255,.22);box-shadow:0 0 60px rgba(95,227,255,.12),inset 0 0 60px rgba(180,140,255,.12)}
+.hero .art::after{content:"";position:absolute;inset:-4%;border-radius:50%;border:1px dashed rgba(180,140,255,.18)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;font:500 13px ui-monospace,Menlo,monospace;color:var(--mut);letter-spacing:.06em}
+.hero-meta span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy);margin-right:8px;vertical-align:1px}
+#netzembed{border:1px solid rgba(95,227,255,.25);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(180,140,255,.08),0 20px 80px rgba(20,40,90,.45)}
+.netzgrid aside{background:linear-gradient(145deg,rgba(16,24,39,.8),rgba(8,11,19,.85));border:1px solid var(--line);border-radius:16px;padding:24px}
+.btn{transition:border-color .2s,box-shadow .2s}
+.btn:hover{border-color:var(--cy);box-shadow:0 0 18px rgba(95,227,255,.25)}
+.btn.main:hover{box-shadow:0 0 24px rgba(140,180,255,.45)}
+.hemi.l{border-top:2px solid var(--cy)}.hemi.r{border-top:2px solid var(--vi)}
+.t1{background:rgba(95,227,255,.08)}.t2{background:rgba(255,179,92,.08)}.t3{background:rgba(255,107,138,.08)}
+.path li::before{content:"";position:absolute;left:18px;right:18px;top:-1px;height:2px;background:var(--grad);opacity:.6}
+.path li.l::before{background:var(--cy)}.path li.r::before{background:var(--vi)}
+.card,.flow,.bridges div,.path li{background:linear-gradient(145deg,rgba(16,24,39,.85),rgba(8,11,19,.9))}
+.flow{border:1px solid var(--line);border-radius:14px;padding:22px}
+.card{transition:border-color .25s,transform .25s}
+.card:hover{border-color:rgba(95,227,255,.35);transform:translateY(-3px)}
+#essay blockquote::before{content:"";display:block;width:45px;height:2px;background:var(--grad);margin-bottom:22px}
+@media(prefers-reduced-motion:reduce){.card,.btn{transition:none}.card:hover{transform:none}}
+@media(max-width:700px){.hero .art::after{display:none}.netzgrid aside{padding:18px}}
+.t4{color:var(--or);border-color:#7a5524;background:rgba(255,179,92,.08)}
+.steps li.done{border-image:linear-gradient(90deg,#fff,var(--cy)) 1}
+.steps li.done::before{background:#fff;box-shadow:0 0 14px #fff,0 0 4px var(--cy)}
+.steps li.done b{color:#fff}
+.steps li.now b{color:var(--cy)}
+.steps li:not(.done):not(.now)>*{opacity:.7}
+.stepkey{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:14px;color:var(--mut)}
+.stepkey span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:-1px;background:var(--c);box-shadow:0 0 8px var(--g,transparent)}
+details.zl{border-top:1px solid rgba(255,255,255,.1);margin-top:6px}
+details.zl summary{cursor:pointer;padding:12px 0;font-weight:500;min-height:44px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+details.zl summary span{font-size:13px;color:var(--mut);font-weight:400}
+details.zl .fn{margin:0 0 12px}
+.fn li em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--mut);line-height:1.5}
+.fn li span{color:var(--txt)}
+nav .sprache{display:flex;gap:4px;padding:3px;border:1px solid rgba(95,227,255,.35);border-radius:999px;background:rgba(95,227,255,.06);flex:none}nav .sprache a{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.04em}nav .sprache a svg{border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}nav .sprache a[aria-current]{background:linear-gradient(90deg,rgba(95,227,255,.22),rgba(180,140,255,.22));color:var(--ink)}nav .sprache a:hover{color:var(--ink)}@media(max-width:860px){nav .sprache{margin-left:auto}nav .links{order:3}}
+@media(min-width:861px){nav .in{flex-wrap:nowrap}nav .links{min-width:0;flex:0 1 auto;gap:18px}}@media(min-width:861px) and (max-width:1380px){nav .links a{font-size:14px}nav .links{gap:14px}}
+
+/* Forschungs-Fassung 20.12.: Karte als Kopf, einfacher Einstieg, Ergebnisse */
+.kopf{padding-top:clamp(14px,2vw,28px);background:radial-gradient(60% 50% at 70% 20%,#1a1450 0%,transparent 70%),radial-gradient(50% 50% at 25% 25%,#062a3a 0%,transparent 70%),var(--bg)}
+.kopf .in{max-width:1600px}
+.kopf .top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:8px 48px;align-items:end;margin-bottom:14px}
+.kopf h1{font-size:clamp(28px,3.6vw,48px);margin:0}
+.kopf .lead{font-size:clamp(16px,1.35vw,18px);color:var(--txt);margin:0}
+.kopf .hero-meta{margin-top:12px}
+.schalter{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0}
+.schalter .sl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-right:4px}
+.schalter button{font:inherit;font-size:14px;font-weight:600;color:#d6ecff;background:rgba(10,16,36,.8);border:1px solid rgba(95,227,255,.35);border-radius:999px;padding:6px 14px;cursor:pointer;line-height:1.2}
+.schalter button small{font-weight:400;font-size:12px;opacity:.85;margin-left:6px}
+.schalter button:hover,.schalter button:focus-visible{box-shadow:0 0 12px rgba(95,227,255,.35);outline:none}
+.schalter button[aria-pressed="true"]{background:linear-gradient(90deg,#5fe3ff,#b48cff);color:#05060f;border-color:transparent;box-shadow:0 0 14px rgba(95,227,255,.4)}
+.kopf #netzembed{height:min(82vh,940px);min-height:480px}
+.kopf .kbtn{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:0;padding:10px 16px;border-top:1px solid rgba(95,227,255,.16);background:rgba(6,8,20,.9)}
+.kbtn .kz{font-size:13px;color:var(--mut)}.kbtn .kk{display:flex;flex-wrap:wrap;gap:10px}.kbtn .btn{padding:8px 16px;font-size:14px}
+.rahmen{border:1px solid rgba(95,227,255,.32);border-radius:18px;overflow:hidden;background:#03040b;box-shadow:0 0 0 1px rgba(180,140,255,.08),0 20px 80px rgba(20,40,90,.45)}
+.rahmen #netzembed{border:0;border-radius:0;box-shadow:none}
+.rahmen .tour{margin:0!important;border:0!important;border-bottom:1px solid rgba(95,227,255,.2)!important;border-radius:0!important;box-shadow:none!important}
+.rahmen .tour{grid-template-columns:minmax(0,1fr) auto!important;gap:12px 20px!important;padding:12px 16px 14px!important}
+.rahmen .tour .tw{grid-column:1/-1}
+.tour .schalter button{display:inline-block!important;flex:0 0 auto!important;min-height:0!important;padding:7px 14px!important;border-radius:999px!important;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;text-align:center;gap:0!important}
+.tour .schalter button small{display:inline!important;margin:0 0 0 6px!important}
+@media(max-width:700px){.tour .schalter{flex-wrap:nowrap}.tour .schalter button{flex:1 1 0!important;min-width:0;padding:6px 8px!important;font-size:13px}.tour .schalter button small{display:block!important;margin:1px 0 0!important}}
+.rahmen .tour .tk{align-items:center}.rahmen .tour .tk span{margin:2px 0 0;grid-column:2}.rahmen .tour .tk .blitz{grid-row:1/3}
+.rahmen .schalter{justify-content:flex-end}
+@media(max-width:900px){.rahmen .tour{grid-template-columns:minmax(0,1fr)!important}.rahmen .schalter{justify-content:flex-start}}
+.tour .tk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:start}.tour .tk .blitz{width:24px;height:24px;color:var(--cy);grid-row:span 2;margin-top:2px;filter:drop-shadow(0 0 6px rgba(95,227,255,.6))}
+.easy{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.easy .nr{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;margin-bottom:14px;font:500 15px "Exo 2",sans-serif;color:#060714;background:var(--grad)}
+.not.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 32px;margin-top:34px;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:22px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:28px}
+.res .card{display:flex;flex-direction:column}
+.res .big{margin-bottom:12px}
+.res h3{font-size:19px}
+.res .card p{font-size:15px}
+.res .card p.src{margin-top:auto;padding-top:14px;font-size:13px;color:var(--mut)}
+.method{margin-top:44px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.how{margin:0;padding:0;list-style:none;counter-reset:h;display:grid;gap:10px}
+.how li{counter-increment:h;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;color:var(--txt);font-size:15px}
+.how li::before{content:counter(h);font:500 14px ui-monospace,Menlo,monospace;color:var(--cy)}
+.limits{border-left:2px solid var(--or);padding-left:22px}
+.limits ul{margin:0;padding-left:1.1em;display:grid;gap:8px;color:var(--txt);font-size:15px}
+ol.path li span.seite{display:inline-block;margin:0 0 10px;padding:3px 10px;border-radius:999px;font:600 13px Inter,sans-serif;letter-spacing:.02em}
+ol.path li span.sl,ol.path li span.sk{background:var(--cy);color:#04121a}
+ol.path li span.sr{background:var(--vi);color:#160a2a}
+ol.path li span.sb{background:transparent;color:var(--ink);border:1px solid #6b7199}
+.path li.l{border-color:#2a8aa8}.path li.r{border-color:#7a52c0}.path li:not(.l):not(.r):not(.k)::before{background:#6b7199}
+.zones .bar{background:rgba(255,179,92,.72)}.zones .bar i{background:var(--cy)}
+.tour{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:14px 24px;align-items:center;margin:0 0 12px;padding:12px 16px;border-radius:16px;background:linear-gradient(90deg,rgba(95,227,255,.14),rgba(180,140,255,.14));border:1px solid rgba(95,227,255,.45);box-shadow:0 0 40px rgba(95,227,255,.12)}
+.tour .tk b{display:block;font:500 20px/1.2 "Exo 2",sans-serif;color:#fff}
+.tour .tk span{display:block;font-size:13px;color:var(--txt);margin-top:3px;line-height:1.4}
+.tour .tw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tour button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;align-items:center;text-align:left;min-height:54px;padding:8px 12px;border-radius:12px;border:1px solid rgba(95,227,255,.5);background:#0a1024;color:var(--ink);cursor:pointer;font:inherit;transition:background .2s,box-shadow .2s}
+.tour button svg{width:26px;height:26px;grid-row:span 2;color:var(--cy)}
+.tour button b{font-size:16px;font-weight:600}
+.tour button span{font-size:12.5px;color:var(--mut);line-height:1.3}
+.tour button:hover,.tour button:focus-visible{background:linear-gradient(90deg,rgba(95,227,255,.25),rgba(180,140,255,.25));box-shadow:0 0 18px rgba(95,227,255,.35);outline:none}
+@media(max-width:1200px){.tour{grid-template-columns:minmax(0,1fr)}}
+.kopf h1 .grad{display:block}
+.kopf .hero-meta{flex-wrap:nowrap;gap:8px 16px;font-size:12px;letter-spacing:.03em;white-space:nowrap}
+@media(max-width:1100px){.kopf .hero-meta{flex-wrap:wrap}}
+@media(max-width:700px){
+ .kopf .eyebrow{display:none}.kopf h1{font-size:28px;line-height:1.15}.kopf .lead{font-size:14px;line-height:1.45}.kopf .top{margin-bottom:12px}
+ .schalter{margin-top:10px;gap:5px;flex-wrap:nowrap}.schalter .sl{display:none}.schalter button{flex:1 1 0;min-width:0;font-size:13px;padding:6px 8px}.schalter button small{display:block;margin:1px 0 0}
+ .rahmen .tour{padding:10px 10px 8px!important;gap:8px}.tour .tk b{font-size:16px}.tour .tk .blitz{width:20px;height:20px}
+ .tour .tw{display:flex!important;flex-wrap:nowrap!important;gap:4px!important}
+ .tour button{flex:1 1 auto!important;min-width:0;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px!important;padding:6px 4px!important;min-height:50px!important;border-radius:12px!important}
+ .tour button b{font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ .tour button svg{width:18px!important;height:18px!important}
+ .kopf .kbtn{padding:10px 12px}.kbtn .kz{font-size:12.5px}.kbtn .kk{width:100%}.kbtn .kk .btn{flex:1 1 auto;text-align:center}
+}
+@media(max-width:380px){.tour .tw{gap:3px!important}.tour button{padding:6px 2px!important}.tour button b{font-size:11px!important;letter-spacing:-.02em}.tour button svg{width:16px!important;height:16px!important}}
+@media(max-width:700px){.schalter{margin-top:10px;gap:5px}.schalter .sl{width:100%;font-size:11px}.schalter button{flex:1 1 auto;font-size:13px;padding:6px 10px}.schalter button small{display:block;margin:1px 0 0}}
+@media(max-width:700px){.tour{padding:12px}.tour .tk b{font-size:18px}.tour .tk span{display:none}.tour .tw{display:flex;flex-wrap:wrap;gap:6px}.tour button span{display:none}.tour button{flex:1 1 auto;grid-template-columns:16px auto;justify-content:center;gap:5px;min-height:44px;padding:6px 8px;border-radius:999px}.tour button svg{grid-row:auto;width:16px;height:16px}.tour button b{font-size:13px}}
+/* Handy 20.12. */
+@media(max-width:860px){nav .links{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:30px}}
+@media(max-width:700px){
+ .lobes .lh .lo{display:none}
+ .lobes>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 16px}
+ .lobes .lo{order:-1;grid-column:1/-1;text-align:left;font-size:18px}
+ .lobes .le,.lobes .ri{text-align:left;font-size:14px}
+ .hist li:nth-child(n+6){display:none}.hist.offen li{display:list-item}
+ .histmehr{display:inline-flex}
+}
+.histmehr{display:none;margin-top:12px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;align-items:center}
+@media(orientation:landscape) and (max-height:520px){
+ nav{position:static}
+ .kopf{padding-top:16px}
+ .kopf .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px}
+ .kopf h1{font-size:26px}.kopf .lead{font-size:14px}.kopf .hero-meta{display:none}
+ .tour{grid-template-columns:minmax(0,10em) minmax(0,1fr);padding:10px 12px;gap:10px}
+ .tour .tk span,.tour button span{display:none}
+ .tour .tw{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .tour button{min-height:46px;grid-template-columns:22px minmax(0,1fr);padding:6px 8px}
+ .tour button svg{width:20px;height:20px;grid-row:auto}
+ .tour{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}.tour .tk b{font-size:16px}
+ .tour button{grid-template-columns:18px minmax(0,1fr);gap:2px 6px;padding:6px}.tour button svg{width:18px;height:18px}.tour button b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis}
+ .kopf #netzembed{height:calc(100vh - 16px);min-height:300px}
+}
+@media(max-width:860px){.kopf .top{grid-template-columns:minmax(0,1fr)}.kopf .hero-meta{display:none}.kopf .lead{font-size:15px}.kopf #netzembed{height:72vh;min-height:420px}.method{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Variante B, Fassung 2 ===== */
+@media(min-width:861px) and (max-width:1320px){nav .in{gap:8px 16px!important}nav .links{gap:13px!important}nav .links a{font-size:13.5px!important}nav .sprache a{padding:5px 9px!important}}
+@media(min-width:1001px) and (max-width:1120px){nav .links{gap:10px!important}nav .links a{font-size:12.5px!important}nav .sprache a svg{display:none}}
+@media(min-width:861px) and (max-width:1000px){nav .in{flex-wrap:wrap!important;gap:0 16px!important}nav .sprache{margin-left:auto}nav .links{order:3;width:100%;margin-left:0!important;flex-wrap:wrap;justify-content:flex-start;gap:2px 18px!important;overflow:visible!important}nav .links a{padding:6px 0!important}}
+.kopf .in#netz{max-width:1680px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.kopf .links{display:contents}
+.kopf .top{display:block!important;margin:0!important}
+.kopf h1{line-height:1.14!important;margin:0 0 .45em!important}
+.kopf h1 .grad{display:block;padding-bottom:.1em}
+.kopf .lead{margin:0!important}
+/* Rahmen um die Karte: Leiste oben, Karte, Leiste unten, alles bündig */
+.rahmen{display:flex;flex-direction:column;border:1px solid rgba(95,227,255,.32);border-radius:18px;overflow:hidden;background:#03040b;box-shadow:0 0 0 1px rgba(180,140,255,.08),0 20px 80px rgba(20,40,90,.45)}
+.kleiste,.kopf .kbtn{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px 14px!important;background:rgba(8,12,28,.96)!important;margin:0!important}
+.kleiste{border-bottom:1px solid rgba(95,227,255,.2);container-type:inline-size;flex-wrap:nowrap!important}
+.kopf .kbtn{border-top:1px solid rgba(95,227,255,.2)!important;justify-content:space-between}
+.legk,.kleiste .schalter button,.kopf .kbtn .btn{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;height:40px;min-height:40px!important;padding:0 16px!important;border-radius:999px!important;font:600 14px/1 Inter,system-ui,sans-serif!important;white-space:nowrap;box-sizing:border-box}
+.legk{border:1px solid rgba(95,227,255,.35);background:rgba(10,16,36,.8);color:var(--ink);cursor:pointer}
+.legk svg{width:18px;height:18px;color:var(--cy)}
+.legk[aria-expanded="true"]{background:linear-gradient(90deg,rgba(95,227,255,.25),rgba(180,140,255,.25));border-color:var(--cy)}
+.legk:hover,.legk:focus-visible{box-shadow:0 0 12px rgba(95,227,255,.35);outline:none}
+.kleiste .schalter{display:flex!important;align-items:center;gap:8px;margin:0 0 0 auto!important;flex-wrap:nowrap!important}
+.kleiste .schalter .sl{display:inline!important;margin:0 4px 0 0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.kleiste .schalter button{flex:none!important;width:auto!important}
+.kleiste .schalter button small{display:inline!important;margin:0 0 0 6px!important;font-weight:400;font-size:12.5px;opacity:.85}
+.kopf .kbtn .kz{font-size:13.5px!important;color:var(--mut);flex:1 1 260px}
+.kopf .kbtn .kk{display:flex;gap:10px;flex-wrap:wrap;width:auto!important}
+.kopf .kbtn .btn{flex:none!important}
+.kopf .rahmen #netzembed{flex:1 1 auto;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-mask-image:none!important;mask-image:none!important;background:#03040b}
+/* Signalwege */
+.kopf .tour{margin:0!important;display:flex!important;flex-direction:column;gap:12px!important;padding:16px!important;border-radius:16px!important}
+.kopf .tour .tw{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;width:100%}
+.kopf .tour button{display:grid!important;grid-template-columns:26px minmax(0,1fr)!important;gap:1px 10px!important;align-items:center;min-height:54px!important;padding:8px 12px!important;text-align:left;border-radius:12px!important}
+.kopf .tour button svg{width:24px!important;height:24px!important;grid-row:span 2}
+.kopf .tour button b{font-size:15px!important;white-space:normal!important;overflow:visible!important}
+.kopf .tour button span{display:block!important;font-size:12.5px!important}
+/* aside: Zahlen dürfen nie abgeschnitten werden */
+.kopf aside{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important;gap:24px 40px!important}
+.kopf aside .figs{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.kopf aside .big{font-size:clamp(40px,4vw,60px)!important;white-space:nowrap}
+
+/* PC: Text und Signalwege links, Karte rechts */
+@media(min-width:1100px){
+ .kopf{padding-top:clamp(16px,2vw,30px)!important}
+ .kopf .in#netz{grid-template-columns:minmax(330px,.82fr) minmax(0,1.9fr);gap:28px clamp(24px,2.6vw,44px);align-items:start}
+ .kopf .links{display:flex;flex-direction:column;gap:22px;grid-column:1;grid-row:1}
+ .kopf h1{font-size:clamp(32px,2.7vw,46px)!important}
+ .kopf .lead{font-size:16px!important}
+ .kopf .hero-meta{display:none!important}
+ .kopf .eyebrow{margin-bottom:12px}
+ .kopf .rahmen{grid-column:2;grid-row:1;height:calc(100svh - 61px - 2*clamp(16px,2vw,30px));min-height:560px}
+ .kopf aside{grid-column:1/-1;grid-row:2;margin-top:18px}
+ .kopf .rahmen #netzembed{min-height:240px!important;height:auto!important}
+ .kopf .tour .tw{grid-template-columns:minmax(0,1fr)!important}
+ .kopf .tour{position:relative}
+ .kopf .tour::after{content:"";position:absolute;right:calc(-1*clamp(24px,2.6vw,44px));top:28px;width:clamp(24px,2.6vw,44px);height:2px;background:linear-gradient(90deg,var(--cy),rgba(95,227,255,.2));box-shadow:0 0 10px var(--cy)}
+}
+@media(min-width:1100px) and (max-height:860px){.kopf .tour button span{display:none!important}.kopf .tour button{min-height:46px!important}.kopf .tour .tk span{display:none!important}}
+@media(min-width:1100px) and (max-height:700px){.kopf .eyebrow{display:none}}
+@media(min-width:1100px) and (max-width:1399px){.kleiste .schalter .sl{display:none!important}}
+/* Tablet und Handy: Titel, Karte, Signalwege untereinander */
+@media(max-width:1099px){
+ .kopf .top{order:1}.kopf .rahmen{order:2}.kopf .tour{order:3}.kopf aside{order:4}
+ .kopf .in#netz{display:flex;flex-direction:column}
+ .kopf .rahmen #netzembed{height:min(62svh,70vw)!important;min-height:300px!important}
+ .kopf .rahmen.laeuft #netzembed{height:82svh!important}
+}
+@media(max-width:860px){.kleiste .schalter .sl{display:none!important}}
+@media(max-width:699px){
+ .kopf{padding-inline:12px!important;padding-top:14px!important}
+ .kopf .in#netz{gap:14px}
+ .kopf h1{font-size:25px!important}
+ .kopf .lead{font-size:14px!important;color:var(--mut)}
+ .kopf .rahmen #netzembed{height:auto!important;min-height:0!important;aspect-ratio:1/.9}
+ .kopf .rahmen.laeuft #netzembed{aspect-ratio:auto;height:80svh!important}
+ .kleiste{padding:8px!important;gap:6px!important}
+ .kopf .kbtn{padding:10px!important}
+ .kopf .kbtn .kz{text-align:center;flex-basis:100%}
+ .kopf .kbtn .kk{width:100%!important;display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.kopf .kbtn .btn{padding:6px 10px!important;white-space:normal!important;text-align:center;line-height:1.2!important;height:auto!important;min-height:44px!important;font-size:13.5px!important}
+ .kopf .tour{padding:12px!important}
+ .kopf .tour .tk span{display:none!important}
+ .kopf .tour .tw{display:flex!important;gap:5px!important}
+ .kopf .tour button{flex:1 1 0;min-width:0;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px!important;padding:6px 2px!important;min-height:56px!important;text-align:center}
+ .kopf .tour button span{display:none!important}
+ .kopf .tour button svg{width:20px!important;height:20px!important}
+ .kopf .tour button b{font-size:12px!important;white-space:nowrap!important;letter-spacing:-.01em}
+}
+@media(max-width:370px){.kopf .tour button b{font-size:10.5px!important}.kleiste .schalter button{font-size:12px!important}}
+/* Handy quer: wie am PC, Text und Wege links, Karte rechts */
+@media(orientation:landscape) and (max-height:520px){
+ .kopf .in#netz{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:12px 16px;align-items:start}
+ .kopf .links{display:flex;flex-direction:column;gap:10px;grid-column:1;grid-row:1}
+ .kopf .rahmen{grid-column:2;grid-row:1;height:calc(100svh - 20px)}
+ .kopf .rahmen #netzembed{height:auto!important;aspect-ratio:auto!important;min-height:120px!important}
+ .kopf aside{grid-column:1/-1;grid-row:2}
+ .kopf .eyebrow,.kopf .lead,.kopf .hero-meta{display:none!important}
+ .kopf h1{font-size:19px!important}
+ .kopf .tour{padding:8px!important;gap:6px!important}.kopf .tour .tk{display:none!important}
+ .kopf .tour .tw{display:grid!important;grid-template-columns:1fr 1fr!important;gap:5px!important}
+ .kopf .tour button{min-height:40px!important;padding:4px 8px!important;display:flex!important;flex-direction:row;gap:6px!important}
+ .kopf .tour button span{display:none!important}.kopf .tour button svg{width:16px!important;height:16px!important}
+ .kopf .tour button b{font-size:12.5px!important}
+ .kopf .kbtn .kz{display:none}.kopf .kbtn{padding:6px!important}.kopf .kbtn .btn{height:34px;min-height:34px!important;font-size:12.5px!important;padding:0 10px!important}
+ .kleiste{padding:6px!important}
+}
+@container (max-width:660px){.kleiste .schalter .sl{display:none!important}.kleiste .schalter button{flex-direction:column;gap:2px!important;height:46px!important;min-height:46px!important;padding:0 12px!important}.kleiste .schalter button small{margin:0!important;font-size:11.5px!important}}
+@container (max-width:440px){.legk span{display:none}.legk{padding:0 12px!important}.kleiste .schalter{flex:1 1 0;min-width:0;margin-left:0!important}.kleiste .schalter button{flex:1 1 0!important;min-width:0;padding:0 6px!important;font-size:12.5px!important}}
+
+/* ===== Ganze Seite 20.12. ===== */
+/* PC: Projekte in einer Reihe, Fließtext in zwei Spalten, Stand als Karten */
+#projekte .proj{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+@media(min-width:1000px){
+ #was .intro{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;max-width:none!important}
+ #was .intro p{max-width:none}
+}
+@media(min-width:1000px){ol.path{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1200px){.flows{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}}
+@media(min-width:700px) and (max-width:1199px){.flows{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#stand .cols>div{background:linear-gradient(145deg,rgba(16,24,39,.85),rgba(8,11,19,.9));border:1px solid var(--line);border-radius:14px;padding:22px;border-top:2px solid var(--c,var(--vi))}
+#stand .cols>div:nth-child(1){--c:var(--cy)}#stand .cols>div:nth-child(2){--c:var(--or)}
+#stand .cols>div p{color:var(--txt);font-size:15px;margin:0}
+.res .card .big{font-size:clamp(48px,5vw,68px)}
+/* Handy: Kartenreihen zum Wischen statt endlos untereinander */
+.wisch-nav{display:none}
+@media(max-width:699px){
+ .easy,.res,.path,.flows,.bridges,#projekte .proj{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin-inline:-16px;padding:4px 16px 6px;scroll-padding-inline:16px;scrollbar-width:none;overscroll-behavior-x:contain}
+ .easy::-webkit-scrollbar,.res::-webkit-scrollbar,.path::-webkit-scrollbar,.flows::-webkit-scrollbar,.bridges::-webkit-scrollbar,#projekte .proj::-webkit-scrollbar{display:none}
+ .easy>*,.res>*,.path>*,.flows>*,.bridges>*,#projekte .proj>*{flex:0 0 84%;scroll-snap-align:start}
+ .card:hover{transform:none}
+ .wisch-nav{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px}
+ .wisch-nav button{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+ .wisch-nav button::before{content:"";width:8px;height:8px;border-radius:50%;background:#3a4070;transition:width .2s,background .2s}
+ .wisch-nav button[aria-current="true"]::before{width:22px;border-radius:4px;background:linear-gradient(90deg,var(--cy),var(--vi))}
+ .wisch-nav span{font-size:13px;color:var(--mut);min-width:3.2em;text-align:center}
+ /* Gehirnhälften als Reiter */
+ .hemi-tabs{display:flex;gap:4px;padding:4px;border:1px solid rgba(95,227,255,.3);border-radius:999px;margin:22px 0 14px;position:sticky;top:8px;z-index:3;background:rgba(4,5,11,.9);backdrop-filter:blur(8px)}
+ .hemi-tabs button{flex:1 1 0;min-height:44px;border:0;border-radius:999px;background:none;color:var(--mut);font:600 14px Inter,sans-serif;cursor:pointer}
+ .hemi-tabs button[aria-selected="true"]{background:linear-gradient(90deg,rgba(95,227,255,.25),rgba(180,140,255,.25));color:var(--ink)}
+ .hemis.reiter{margin-top:0}
+ .hemis.reiter>*{display:none}.hemis.reiter>.an{display:block}
+ /* Navigation weicht beim Runterwischen aus */
+ nav{transition:transform .25s ease}
+ nav.weg{transform:translateY(-100%)}
+}
+@media(min-width:700px){.hemi-tabs{display:none}}
+@media(prefers-reduced-motion:reduce){nav{transition:none}}
+
+/* ===== Layout Runde 2 ===== */
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px 64px;align-items:end;margin-bottom:30px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.sh h2{margin:0}
+.sh-x p{margin:0 0 .7em;max-width:none}.sh-x p:last-child{margin-bottom:0}
+.sh-x .mut{color:var(--txt)}
+.lesehilfe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:0 0 8px}
+.lh-k{background:linear-gradient(145deg,rgba(16,24,39,.85),rgba(8,11,19,.9));border:1px solid var(--line);border-left:3px solid var(--cy);border-radius:12px;padding:14px 18px}
+.lh-k:nth-child(2){border-left-color:var(--vi)}
+.lh-k p{margin:0!important;max-width:none;color:var(--txt)!important;font-size:14px}
+.fuss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px 40px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.fuss p{margin:0!important;max-width:none}
+@media(max-width:899px){.sh{grid-template-columns:minmax(0,1fr);align-items:start;gap:10px;margin-bottom:22px;padding-bottom:18px}}
+/* Zahlen, Regionen und Verlauf unter der Karte: drei Felder ohne Lücken */
+.kopf aside{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;grid-template-areas:"z z" "r v";gap:18px!important;background:none!important;border:0!important;padding:0!important}
+.kopf aside>div{background:linear-gradient(145deg,rgba(16,24,39,.85),rgba(8,11,19,.9));border:1px solid var(--line);border-radius:16px;padding:22px 24px;min-width:0}
+.kopf aside>div:nth-child(1){grid-area:z;padding:18px 24px}
+.kopf aside>div:nth-child(2){grid-area:r}
+.kopf aside>div:nth-child(3){grid-area:v;display:flex;flex-direction:column}
+.kopf aside .figs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 40px;margin:0!important}
+.kopf aside .figs>div{display:flex;align-items:center;gap:18px}
+.kopf aside .figs p{margin:0!important;font-size:14.5px!important;color:var(--txt)!important}
+.kopf aside>div:nth-child(2)>p:first-child,.kopf aside>div:nth-child(3)>p:nth-child(2){font:500 13px Inter,sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:var(--cy)!important;margin:0 0 14px!important}
+.kopf aside>div:nth-child(3)>p:first-child{order:3;margin:14px 0 0!important}
+.kopf aside .hist{order:1}.kopf aside .histmehr{order:2;display:inline-flex!important;align-self:flex-start}
+.kopf aside .hist li:nth-child(n+7){display:none}.kopf aside .hist.offen li{display:list-item}
+.kopf aside>div:nth-child(3)>p:nth-child(2){order:0}
+.kopf aside .zones li{grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.4em}
+.kopf aside .figs .big{flex:none}
+@media(min-width:900px){
+ .kopf aside>div:nth-child(3){height:0;min-height:100%;overflow:hidden}
+ .kopf aside .hist{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:8px;-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent);scrollbar-width:thin}
+ .kopf aside .hist li:nth-child(n+7){display:list-item}
+ .kopf aside .histmehr{display:none!important}
+}
+/* Stand: große Karte links, zwei Karten rechts */
+@media(min-width:900px){
+ #stand .cols{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important;grid-template-rows:auto auto}
+ #stand .cols>div:nth-child(1){grid-row:1/3}
+}
+@media(max-width:899px){
+ .kopf aside{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"z" "r" "v"}
+}
+@media(max-width:599px){
+ .kopf aside>div{padding:16px}
+ .kopf aside .figs{grid-template-columns:minmax(0,1fr)!important;gap:14px}
+ .kopf aside .figs>div{gap:14px}
+ .kopf aside .big{font-size:40px!important}
+ .kopf aside .zones li{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3em;font-size:13px}
+}
+
+/* layout3: Feinschliff */
+.uh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px 48px;align-items:end;margin:64px 0 24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.uh h3{margin:0;font-size:clamp(20px,2vw,24px)}
+.uh p.mut{margin:0;max-width:none}
+.not.row{border-top:0;padding-top:0;gap:16px}
+.not.row p{margin:0;background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--vi);border-radius:14px;padding:18px 20px}
+.method{gap:22px}
+.method>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px 26px}
+.method>div:first-child{border-top:2px solid var(--cy)}
+.method .limits{border-left:1px solid var(--line);border-top:2px solid var(--or);padding-left:26px}
+.method h3{margin-top:0}
+.hemi-tabs{position:static!important}
+.zones li>span:first-child{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+@media(min-width:1000px){
+ .res{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .res>.card:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);grid-template-areas:"n p" "t p" ". s";grid-template-rows:auto 1fr auto;column-gap:48px}
+ .res>.card:first-child .big{grid-area:n}
+ .res>.card:first-child h3{grid-area:t;font-size:24px}
+ .res>.card:first-child p:not(.src){grid-area:p;font-size:16px;columns:2;column-gap:36px;margin:0}
+ .res>.card:first-child p.src{grid-area:s;margin:0;padding-top:14px}
+}
+@media(max-width:699px){
+ .uh{grid-template-columns:minmax(0,1fr);margin-top:48px}
+ .topq{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+ .topq li{padding:10px 12px;font-size:14px}
+ .method>div{padding:20px}
+ .topq a{display:inline-block;padding:6px 0}
+ #qz a{display:inline-block;padding:7px 0}
+ a[href="#top"]{display:inline-block;padding:9px 0}
+}
+
+/* layout4: Design nach ChatGPT-Entwurf */
+:root{--bg:#05060d;--panel:#0d1122;--line:rgba(151,166,235,.16);--cy:#64e5ff;--vi:#b69aff;--grad:linear-gradient(112deg,#64e5ff 0%,#8bcaff 42%,#b69aff 100%)}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(82,91,178,.18),transparent 42rem),radial-gradient(ellipse at 100% 34%,rgba(73,199,230,.055),transparent 38rem),var(--bg)!important}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(150,170,230,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(150,170,230,.05) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
+.band.alt{background:transparent!important}
+.band+.band,section.band{border-top:1px solid rgba(151,166,235,.10)}
+h1,h2{font-weight:600!important;letter-spacing:-.025em}
+h1 .grad{font-weight:600}
+h3{font-weight:600}
+.eyebrow{font:700 12px/1.4 Inter,sans-serif!important;letter-spacing:.16em}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--cy);color:#061018;padding:10px 14px;border-radius:8px;font-weight:600}
+.skip:focus{top:12px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cy)!important;outline-offset:3px;border-radius:6px}
+.card,.flow,.lh-k,.method>div,.not.row p,.balken,.stand .card,.kopf aside>div,.topq li{background:linear-gradient(145deg,rgba(17,22,43,.94),rgba(10,13,26,.94))!important;border-color:var(--line);box-shadow:0 12px 36px rgba(0,0,0,.2)}
+.card,.flow,.method>div,.kopf aside>div{border-radius:18px!important}
+@media(hover:hover){.card,.flow{transition:transform .22s,border-color .22s}.card:hover,.flow:hover{transform:translateY(-3px);border-color:rgba(100,229,255,.27)}}
+.rahmen{border-radius:24px!important;border-color:rgba(125,155,232,.25)!important;box-shadow:0 24px 70px rgba(0,0,0,.32),0 0 0 1px rgba(100,229,255,.035) inset!important;background:radial-gradient(ellipse at 50% 42%,rgba(87,112,202,.13),transparent 55%),linear-gradient(145deg,#0b1021,#070a14 68%)!important}
+.kleiste,.kbtn{background:rgba(6,9,19,.78)!important;border-color:var(--line)!important}
+.btn.main{background:var(--grad)!important;box-shadow:0 8px 28px rgba(100,229,255,.14)}
+/* Kennzahlen-Streifen */
+.kopf aside>div:nth-child(1){padding:0!important;overflow:hidden;background:linear-gradient(110deg,rgba(100,229,255,.045),rgba(182,154,255,.045))!important}
+.kopf aside .figs{gap:0!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr)!important}
+.kopf aside .figs>div{padding:18px 22px;min-width:0;flex-direction:column;align-items:flex-start!important;justify-content:center;gap:4px!important}
+.kopf aside .figs>div+div{border-left:1px solid var(--line)}
+.kopf aside .figs .big{font-size:clamp(32px,2.8vw,46px)!important;font-weight:500}
+.kopf aside .figs a{color:var(--txt)}
+/* Verlauf als Zeitleiste */
+.hist{border-left:0!important;padding-left:24px!important;position:relative;gap:14px!important}
+.hist::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--cy),rgba(182,154,255,.12))}
+.hist li::before{left:-23px!important;top:.4em!important;width:9px!important;height:9px!important;border:2px solid var(--cy);background:var(--panel)!important;box-sizing:border-box}
+.hist b{display:block;color:var(--cy);font:600 12px "Exo 2",sans-serif;letter-spacing:.05em;margin:0 0 2px}
+/* Projekte 3 + 2 */
+@media(min-width:1000px){#projekte .proj{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:16px!important}#projekte .proj>*{grid-column:span 2}#projekte .proj>*:nth-child(n+4){grid-column:span 3}}
+@media(min-width:700px) and (max-width:999px){#projekte .proj{grid-template-columns:repeat(2,minmax(0,1fr))!important}#projekte .proj>*:last-child{grid-column:1/-1}}
+/* Fußzeile */
+footer ul{display:flex!important;flex-wrap:wrap;gap:0 22px!important;align-self:center}
+@media(max-width:1199px){.kopf aside .figs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kopf aside .figs>div:nth-child(3){border-left:0;border-top:1px solid var(--line)}.kopf aside .figs>div:nth-child(4){border-top:1px solid var(--line)}}
+@media(max-width:699px){
+ .kopf aside>div:nth-child(1){padding:0!important}
+ .kopf aside .figs>div{padding:14px 16px;gap:12px!important}
+ .kopf aside .figs>div:nth-child(-n+2){grid-column:1/-1;border-left:0}
+ .kopf aside .figs>div:nth-child(2){border-top:1px solid var(--line)}
+ .kopf aside .figs>div:nth-child(4){border-left:1px solid var(--line)}
+ .kopf aside .figs .big{font-size:32px!important}
+ .kopf aside .figs .fx .big{font-size:26px!important}
+ .kopf aside .figs .fx p{font-size:13px!important}
+}
+</style>
+<style>
+.lk{background:radial-gradient(60% 70% at 80% 20%,rgba(100,229,255,.10),transparent 70%)}
+.lk .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px 56px;align-items:center}
+.lk h1{font-size:clamp(38px,5vw,62px);margin:0 0 18px;line-height:1.05}
+.lk .wann{color:var(--cy);font-size:15px;margin:0 0 10px}
+.lk p{color:#c9cfeb;font-size:17px;margin:0 0 14px}
+.lk2{margin:0;display:grid;gap:10px}
+.lk2 img,.bilder img,.buchst img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#0b0f16}
+figcaption{font-size:14px;line-height:1.5;color:#a7afd4;margin-top:8px}
+.lk2 figcaption{margin-top:0}
+.gespr{display:grid;gap:10px;margin:22px 0}
+.gespr p{margin:0;padding:12px 18px;border-radius:18px 18px 18px 5px;background:#171d36;color:#eef0ff;justify-self:start;max-width:92%}
+.gespr .a{border-radius:18px 18px 5px 18px;background:linear-gradient(112deg,rgba(100,229,255,.2),rgba(182,154,255,.24));justify-self:end}
+.gespr span{display:block;font-size:13.5px;color:#a7afd4;margin-bottom:2px}
+.gespr em{display:block;font-style:normal;font-size:15px;color:#b9c1e4}
+.kz4{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kz4>div{padding:18px 20px}.kz4>div+div{border-left:1px solid var(--line)}
+.kz4 b{display:block;font:500 clamp(28px,3vw,42px)/1.1 "Exo 2",Inter,sans-serif;color:var(--cy);white-space:nowrap}
+.kz4 span{font-size:14.5px;color:#c9cfeb}
+nav .links a[data-an]{color:#fff!important;box-shadow:0 2px 0 var(--cy)}
+.dok h2{font-size:clamp(28px,3.4vw,42px);max-width:22ch;line-height:1.12;margin:0 0 20px}
+.dok p,.dok li{font-size:17px;line-height:1.65;color:#c9cfeb;max-width:70ch}
+.dok strong{color:#eef0ff;font-weight:600}
+.dok ul{padding-left:20px;margin:0 0 18px}.dok li{margin-bottom:8px}.dok li::marker{color:var(--vi)}
+.dok .zw{font-size:clamp(22px,2.2vw,28px);margin:56px 0 14px}
+.dok .btitel{font-weight:600;color:#eef0ff;font-size:16px;margin:0 0 16px;max-width:none}
+.dok .bfuss{font-size:14px;color:#a7afd4;margin:16px 0 0;max-width:none}
+.weg,.buchst,.spuren,.stirn{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(17,22,43,.94),rgba(10,13,26,.94));padding:clamp(16px,2.4vw,28px);margin:22px 0}
+.weg ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;grid-auto-flow:column;grid-template-rows:repeat(var(--r,6),auto)}
+.weg li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:0 30px;margin:0;padding:0 0 18px;position:relative;max-width:none}
+.weg li::before{content:"";position:absolute;left:calc(3.4em + 10px);top:8px;width:11px;height:11px;border-radius:50%;background:var(--cy);z-index:1}
+.weg li::after{content:"";position:absolute;left:calc(3.4em + 14.5px);top:10px;bottom:-8px;width:2px;background:rgba(100,229,255,.35)}
+.weg li:last-child::after{display:none}
+.weg time{text-align:right;color:#a7afd4;font-size:15px;font-variant-numeric:tabular-nums;line-height:1.7}
+.weg b{display:block;font-weight:600;color:#eef0ff;font-size:16.5px}.weg b a{color:inherit;text-decoration:underline;text-decoration-color:rgba(100,229,255,.45);text-underline-offset:4px}
+.weg span{font-size:15px;line-height:1.5;display:block}
+.weg li.o::before{background:#f0a35e}.weg li.g::before{background:#80e09a}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:28px 56px;align-items:start;padding:clamp(34px,4vw,56px) 0;border-top:1px solid var(--line)}
+.st:first-of-type{margin-top:28px}
+.st h3{font-size:clamp(21px,2vw,26px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:baseline;margin:0 0 18px;line-height:1.25}
+.st h3 span{color:var(--cy);font-weight:300;font-size:1.35em;line-height:1}
+.st dl{margin:0 0 16px;display:grid;gap:14px}
+.st dt{font-size:14px;font-weight:600;color:var(--cy)}
+.st dd{margin:2px 0 0;color:#c9cfeb;font-size:16.5px;line-height:1.6}
+.st .mensch{background:rgba(182,154,255,.09);border-radius:12px;padding:12px 16px}.st .mensch dt{color:var(--vi)}
+@media(min-width:900px){.stb{position:sticky;top:96px}}
+.stb>*{margin:0}
+.st.ohne{grid-template-columns:minmax(0,1fr)}
+.st.ohne dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 56px}
+.bilder{display:grid;gap:18px;margin:22px 0}.bilder figure{margin:0}
+.bilder.zwei{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}.letztbreit>:last-child{grid-column:1/-1}
+.bilder.drei{grid-template-columns:repeat(3,minmax(0,1fr))}.bilder.vier{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fuenf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.dreie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.dreie>div>p{font-size:15px;margin:0 0 8px}.dreie>div>p b{color:#eef0ff;display:block}
+.bk{display:grid;gap:5px;margin-top:12px}
+.bk div{width:var(--w);min-width:46px;display:flex;justify-content:space-between;align-items:center;padding:3px 7px;border-radius:5px;background:#3b4a63;color:#eef0ff;font-size:14px}
+.bk i{font-style:normal;font-size:13px}.bk .an{background:#6fd4ea;color:#06121a}.bk .wa{background:#f0a35e;color:#1a0f04}
+.dreie>div>p.liest{margin:14px 0 0;color:#a7afd4}.dreie .liest b{font:500 24px "Exo 2",sans-serif;color:var(--cy)}.dreie .liest.wa b{color:#f0a35e}
+.spur{display:grid;grid-template-columns:11em minmax(0,1fr);gap:16px;align-items:center;height:52px}
+.spur>b{font-size:15px;font-weight:600;color:#eef0ff;line-height:1.25}
+.spur>div{position:relative;height:100%;background:linear-gradient(var(--line),var(--line)) 0 72%/100% 1px no-repeat}
+.spur span{position:absolute;top:4px;font-size:15px;line-height:1.3;color:var(--cy);white-space:nowrap;padding-left:0}
+.spur span::before{content:"";position:absolute;left:0;top:28px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:currentColor}
+.spur.o span{color:#f0a35e}
+.achse{height:26px}.achse>div{background:linear-gradient(#4a5380,#4a5380) 0 0/100% 1px no-repeat}
+.achse span{color:#a7afd4;font-size:13.5px;transform:translateX(-50%)}.achse span::before{display:none}
+.stirn>div{margin-top:18px}.stirn>div>p{font-size:15.5px;margin:0 0 8px;color:#eef0ff}
+.vb{display:grid;grid-template-columns:6.4em minmax(0,1fr) 7.6em;gap:12px;align-items:center;font-size:15px;color:#c9cfeb;margin-bottom:6px}
+.vb>span{text-align:right}.vb i{display:block;height:18px;border-radius:4px;background:#3b4a63}.vb.an i{background:#6fd4ea}.vb em{font-style:normal;color:#a7afd4}.vb.an em{color:var(--cy)}
+.tab table{width:100%;border-collapse:collapse;margin:10px 0 24px}
+.tab th{text-align:left;font-size:14px;color:var(--cy);font-weight:600;padding:10px 18px 10px 0;border-bottom:1px solid #3a4376}
+.tab td{padding:13px 18px 13px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5;color:#c9cfeb;vertical-align:top}.tab td:first-child{color:#eef0ff;font-weight:600}
+@media(max-width:1099px){.bilder.vier{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:899px){
+.lk .in,.st{grid-template-columns:minmax(0,1fr)}
+.weg ol{display:block}.st.ohne dl{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:699px){
+.kz4{grid-template-columns:repeat(2,minmax(0,1fr))}.kz4>div{padding:14px 12px}.kz4>div:nth-child(3){border-left:0}.kz4>div:nth-child(n+3){border-top:1px solid var(--line)}
+.bilder.drei{grid-template-columns:minmax(0,1fr)}
+.fuenf{gap:6px}.buchst{padding:14px 10px}.bk div{min-width:0;padding:3px 5px;font-size:13px}
+.dreie{grid-template-columns:minmax(0,1fr)}
+.weg li{gap:0 26px;grid-template-columns:2.7em minmax(0,1fr)}.weg li::before{left:calc(2.7em + 8px)}.weg li::after{left:calc(2.7em + 12.5px)}.weg time{font-size:14px;line-height:1.8}
+.spur{grid-template-columns:minmax(0,1fr);gap:0;height:auto;margin-bottom:10px}.spur>div{height:46px}.spur span{font-size:13px}.achse>div{height:24px}.achse>b{display:none}
+.vb{grid-template-columns:5.4em minmax(0,1fr) 6.6em;gap:8px;font-size:14px}
+.tab thead{display:none}.tab tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.tab td{display:block;border:0;padding:2px 0}.tab td:first-child{font-size:17px}.tab td:empty{display:none}.tab td:nth-child(n+2)::before{content:attr(data-l) ": ";color:#a7afd4;font-size:14px}}
+
+.eine .spur{grid-template-columns:minmax(0,1fr)}.eine .spur>b{display:none}.spur .wa{color:#f0a35e}
+.achse span:first-child{transform:none}
+.fuenf .bk div{width:100%;background:linear-gradient(90deg,#3b4a63 var(--w),rgba(59,74,99,.28) var(--w))}
+.fuenf .bk .an{background:linear-gradient(90deg,#6fd4ea var(--w),rgba(111,212,234,.78) var(--w))}
+@media(max-width:899px){.st{gap:4px}.st dl{margin-bottom:12px}}
+@media(max-width:699px){.bilder.karte{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<a class="skip" href="#k1">Skip to content</a>
+<nav><div class="in">
+ <a href="index.html" aria-label="Anima home"><img class="wm" src="wortmarke.webp" alt="ANIMA" width="203" height="50"></a>
+ <div class="links"><a href="index.html">Home</a><a href="#k1">Path</a><a href="#k2">Stations</a><a href="#k3">Word by word</a><a href="#k4">Reply</a><a href="#k5">Errors</a><a href="#k6">Limits</a><a href="#k7">Measurement</a></div>
+ <div class="sprache" role="group" aria-label="Language"><a href="lesen.html" lang="de" hreflang="de"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><rect width="24" height="16" fill="#000"/><rect y="5.33" width="24" height="5.34" fill="#dd0000"/><rect y="10.67" width="24" height="5.33" fill="#ffce00"/></svg>DE</a><a href="reading.html" lang="en" hreflang="en" aria-current="page"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><defs><clipPath id="fl-uk"><polygon points="0,0 15,0 9,16 0,16"/></clipPath><clipPath id="fl-us"><polygon points="15,0 24,0 24,16 9,16"/></clipPath></defs><g clip-path="url(#fl-uk)"><rect width="24" height="16" fill="#012169"/><path d="M0,0 24,16 M24,0 0,16" stroke="#fff" stroke-width="3.2"/><path d="M0,0 24,16 M24,0 0,16" stroke="#c8102e" stroke-width="1.2"/><path d="M12,0v16M0,8h24" stroke="#fff" stroke-width="5"/><path d="M12,0v16M0,8h24" stroke="#c8102e" stroke-width="3"/></g><g clip-path="url(#fl-us)"><rect width="24" height="16" fill="#fff"/><rect y="0.00" width="24" height="1.23" fill="#b22234"/><rect y="2.29" width="24" height="1.23" fill="#b22234"/><rect y="4.57" width="24" height="1.23" fill="#b22234"/><rect y="6.86" width="24" height="1.23" fill="#b22234"/><rect y="9.14" width="24" height="1.23" fill="#b22234"/><rect y="11.43" width="24" height="1.23" fill="#b22234"/><rect y="13.71" width="24" height="1.23" fill="#b22234"/><rect x="12" width="12" height="8.6" fill="#3c3b6e"/></g><line x1="15" y1="0" x2="9" y2="16" stroke="rgba(0,0,0,.35)" stroke-width=".6"/></svg>EN</a></div>
+</div></nav>
+<header class="band lk" id="top"><div class="in"><div class="lk1"><p class="wann">Documentation of a test on December 24, 2026</p><h1>How Anima reads</h1><p>Anima is a simulated brain built after the human one. On the morning of December 24, 2026, the complete simulation read sentences with the simulated eye, understood them and replied. This documentation follows one single sentence from reading to reply. The test was run in German; everything Anima read or wrote is quoted unchanged, with a translation beside it.</p>
+<div class="gespr"><p><span>Test message to Anima</span>hallo wie geht es dir?<em>hello, how are you?</em></p><p class="a"><span>Anima’s reply</span>Hallo, mir geht es gut. Ich fühle mich angenehm und ein bisschen aufgeregt.<em>Hello, I am doing well. I feel pleasant and a little excited.</em></p></div><p>Anima only reads the test message. The reply is not read; it is formed afterwards.</p></div>
+<figure class="lk2"><img src="lesen/2-netzhaut-1.webp" width="1271" height="397" alt="The test message as reported by Anima’s retina"><img src="lesen/4-sehrinde-5.webp" width="1271" height="414" alt="The word hallo in the visual cortex, colored by stroke orientation"><figcaption>Measured in Anima’s brain: above, the message on the retina; below, “hallo” in the visual cortex, red for vertical and turquoise for horizontal strokes.</figcaption></figure>
+<div class="kz4"><div><b>0.32 s</b><span>to the first recognized word</span></div><div><b>16</b><span>stations from the eye to the reply</span></div><div><b>3.30 s</b><span>of brain time to the reply</span></div><div><b>about 80 s</b><span>on the clock, the time the workstation needs to compute it</span></div></div></div></header>
+<main><section class="band dok" id="k1"><div class="in"><h2>The path through the brain</h2>
+<p>From the moment the test message appears, 0.32 seconds pass until the word “hallo” (hello) is recognized. The message was shown as an image in a window in front of the inner eye. Anima did not receive it as a string of letters.</p>
+<div class="weg" style="--r:6"><p class="btitel">The word “hallo” (hello) on its way through the brain, in seconds</p><ol><li><time>0.00</time><div><b><a href="#s1">Window in the inner eye</a></b><span>The test message appears as an image, not as a string of letters</span></div></li><li><time>0.03</time><div><b><a href="#s2">Retina</a></b><span>Bright and dark are separated, edges stand out</span></div></li><li><time>0.06</time><div><b><a href="#s4">Primary visual cortex (V1)</a></b><span>Finds strokes and their orientation, in both hemispheres</span></div></li><li><time>0.07</time><div><b><a href="#s6">Shape area (V4)</a></b><span>Combines strokes into curves, corners and crossings</span></div></li><li><time>0.09</time><div><b><a href="#s7">Splenium of the corpus callosum</a></b><span>Carries the left side of the text from the right hemisphere over to the left</span></div></li><li><time>0.32</time><div><b><a href="#s8">Visual word form area, left</a></b><span>h, a, l, l, o makes “hallo”, a known word</span></div></li><li><time>0.35</time><div><b><a href="#s9">Language comprehension, left temporal lobe</a></b><span>Receives “hallo”. Intention still unclear</span></div></li><li><time>0.37</time><div><b><a href="#s10">Print to sound, angular gyrus</a></b><span>Turns print into sounds: h, a, l, o</span></div></li><li><time>0.49</time><div><b><a href="#s11">Word memory</a></b><span>“hallo” is in the vocabulary and needs no further concept</span></div></li><li><time>0.58</time><div><b><a href="#s9">Language comprehension</a></b><span>With the second word “wie” (how) it is settled: this is a question</span></div></li><li><time>0.99</time><div><b><a href="#s12">Concept hub, temporal pole</a></b><span>“geht” (goes) wakes the concept “gehen” (to go)</span></div></li></ol></div>
+<p>The next picture shows what actually arrived at the visual stations and, below, when each word was recognized.</p>
+<div class="bilder vier"><figure class=""><img src="lesen/lesen-1.webp" width="538" height="538" loading="lazy" alt="What is in front of the eye"><figcaption>What is in front of the eye</figcaption></figure><figure class=""><img src="lesen/lesen-2.webp" width="538" height="538" loading="lazy" alt="Retina: finds edges"><figcaption>Retina: finds edges</figcaption></figure><figure class=""><img src="lesen/lesen-3.webp" width="538" height="538" loading="lazy" alt="Visual cortex: strokes and orientations"><figcaption>Visual cortex: strokes and orientations</figcaption></figure><figure class=""><img src="lesen/lesen-4.webp" width="538" height="538" loading="lazy" alt="Shape area: curves, corners, strokes"><figcaption>Shape area: curves, corners, strokes</figcaption></figure></div><div class="spuren eine"><p class="btitel">Word form area: when each word was read</p><div class="spur"><b></b><div><span style="left:15.2%">hallo</span><span style="left:26.2%">wie</span><span style="left:37.1%">geht</span><span style="left:48.1%">es</span><span class=wa style="left:65.2%">die (misread)</span><span style="left:84.3%">dir</span></div></div><div class="spur achse"><b></b><div><span style="left:0.0%">0.0</span><span style="left:23.8%">0.5</span><span style="left:47.6%">1.0</span><span style="left:71.4%">1.5</span><span style="left:95.2%">2.0</span></div></div><p class="bfuss">Seconds after the test message appears</p></div>
+</div></section>
+<section class="band dok" id="k2"><div class="in"><h2>Station by station</h2>
+<p>Each brain area takes only a small step and passes its result on. For every area, this section states what goes in, what happens there and what comes out. All times count from the moment the test message appears.</p>
+<article class="st" id="s1"><div class="stx"><h3><span>1</span>Eye: light becomes signals</h3><dl><div><dt>In</dt><dd>Light. The test message is white on black, in a window in front of the inner eye.</dd></div><div><dt>What happens</dt><dd>Three types of cones respond to red, green and blue. They adapt to brightness, much like a camera adjusts its exposure.</dd></div><div><dt>Out</dt><dd>One value per color for every point. White text excites all three types almost equally.</dd></div><div class="mensch"><dt>In humans</dt><dd>The same principle, with about six million cones. A human sees sharply only in the center, Anima everywhere.</dd></div></dl></div><div class=stb><div class="bilder zwei"><figure class=""><img src="lesen/1-auge-1.webp" width="612" height="190" loading="lazy" alt="What is in front of the eye"><figcaption>What is in front of the eye</figcaption></figure><figure class=""><img src="lesen/1-auge-2.webp" width="613" height="189" loading="lazy" alt="Cones for red"><figcaption>Cones for red</figcaption></figure><figure class=""><img src="lesen/1-auge-3.webp" width="612" height="190" loading="lazy" alt="Cones for green"><figcaption>Cones for green</figcaption></figure><figure class=""><img src="lesen/1-auge-4.webp" width="613" height="190" loading="lazy" alt="Cones for blue"><figcaption>Cones for blue</figcaption></figure></div></div></article>
+<article class="st" id="s2"><div class="stx"><h3><span>2</span>Retina: only differences count</h3><dl><div><dt>In</dt><dd>The cone values, after 0.03 seconds.</dd></div><div><dt>What happens</dt><dd>Each cell compares its point with the surroundings. ON cells report “brighter here than next to it”, OFF cells the opposite. Uniform areas are hardly reported.</dd></div><div><dt>Out</dt><dd>Sharp outlines of the letters, separated into bright and dark.</dd></div><div class="mensch"><dt>In humans</dt><dd>The same two cell types. They send their reports to the brain through the optic nerve.</dd></div></dl></div><div class=stb><div class="bilder eins"><figure class=""><img src="lesen/2-netzhaut-1.webp" width="1271" height="397" loading="lazy" alt="ON cells: “it is brighter here than next to it”"><figcaption>ON cells: “it is brighter here than next to it”</figcaption></figure><figure class=""><img src="lesen/2-netzhaut-2.webp" width="1271" height="397" loading="lazy" alt="OFF cells: “it is darker here than next to it”"><figcaption>OFF cells: “it is darker here than next to it”</figcaption></figure></div></div></article>
+<article class="st" id="s3"><div class="stx"><h3><span>3</span>Visual thalamus: divide and let through</h3><dl><div><dt>In</dt><dd>The outlines from both eyes.</dd></div><div><dt>What happens</dt><dd>The image is divided. The right hemisphere gets the left side, the left hemisphere the right side. The thalamus also controls how much gets through: wakefulness and attention open it, unchanging input is damped.</dd></div><div><dt>Out</dt><dd>“hallo” and “geht” go to the right hemisphere, “dir?” goes to the left. In the middle both sides overlap a little.</dd></div><div class="mensch"><dt>In humans</dt><dd>This place is the lateral geniculate nucleus.</dd></div></dl></div><div class=stb><div class="bilder eins"><figure class=""><img src="lesen/3-sehtor-1.webp" width="1271" height="397" loading="lazy" alt="The right hemisphere gets the left side"><figcaption>The right hemisphere gets the left side</figcaption></figure><figure class=""><img src="lesen/3-sehtor-2.webp" width="1271" height="397" loading="lazy" alt="The left hemisphere gets the right side"><figcaption>The left hemisphere gets the right side</figcaption></figure></div></div></article>
+<article class="st" id="s4"><div class="stx"><h3><span>4</span>Primary visual cortex (V1): finding strokes</h3><dl><div><dt>In</dt><dd>The divided outlines.</dd></div><div><dt>What happens</dt><dd>Every cell has a favorite orientation. Some respond only to vertical strokes, others only to horizontal or diagonal ones. There are eight orientations, each for fine and coarse strokes. Neighboring cells damp each other, so that the best stroke wins.</dd></div><div><dt>Out</dt><dd>A map of strokes, from 0.06 seconds. There, the letter “l” consists almost only of “vertical”.</dd></div><div class="mensch"><dt>In humans</dt><dd>Hubel and Wiesel found exactly such cells, first in cats and monkeys. This earned them the Nobel Prize in 1981.</dd></div></dl></div><div class=stb><div class="bilder zwei letztbreit"><figure class=""><img src="lesen/4-sehrinde-1.webp" width="612" height="198" loading="lazy" alt="Cells for vertical strokes"><figcaption>Cells for vertical strokes</figcaption></figure><figure class=""><img src="lesen/4-sehrinde-2.webp" width="613" height="198" loading="lazy" alt="Cells for slanted strokes"><figcaption>Cells for slanted strokes</figcaption></figure><figure class=""><img src="lesen/4-sehrinde-3.webp" width="612" height="198" loading="lazy" alt="Cells for horizontal strokes"><figcaption>Cells for horizontal strokes</figcaption></figure><figure class=""><img src="lesen/4-sehrinde-4.webp" width="613" height="198" loading="lazy" alt="Cells for the opposite slant"><figcaption>Cells for the opposite slant</figcaption></figure><figure class=""><img src="lesen/4-sehrinde-5.webp" width="1271" height="414" loading="lazy" alt="All eight orientations together. Red = vertical, turquoise = horizontal"><figcaption>All eight orientations together. Red = vertical, turquoise = horizontal</figcaption></figure></div></div></article>
+<article class="st" id="s5"><div class="stx"><h3><span>5</span>Contour area (V2): strokes become lines</h3><dl><div><dt>In</dt><dd>The map of strokes.</dd></div><div><dt>What happens</dt><dd>Pieces of edge that line up are joined into one continuous line, even across small gaps. The area also determines on which side of an edge the figure lies and where there is only background.</dd></div><div><dt>Out</dt><dd>Connected contours.</dd></div><div class="mensch"><dt>In humans</dt><dd>This area lies right next to the primary visual cortex. It also lets humans see outlines that are only hinted at.</dd></div></dl></div><div class=stb><div class="bilder eins"><figure class=""><img src="lesen/5-kontur-1.webp" width="1271" height="399" loading="lazy" alt="Continuous contours"><figcaption>Continuous contours</figcaption></figure><figure class=""><img src="lesen/5-kontur-2.webp" width="1271" height="398" loading="lazy" alt="On which side of the edge does the letter lie?"><figcaption>On which side of the edge does the letter lie?</figcaption></figure></div></div></article>
+<article class="st" id="s6"><div class="stx"><h3><span>6</span>Shape area (V4): curves and corners</h3><dl><div><dt>In</dt><dd>Contours and, especially important for reading, the fine strokes directly from the visual cortex.</dd></div><div><dt>What happens</dt><dd>The area looks at how strokes meet. This is how it tells a straight piece from a curve, a corner or a crossing.</dd></div><div><dt>Out</dt><dd>Letter parts, from 0.07 seconds. The “l” is mostly straight, the “o” consists almost only of curves and corners.</dd></div><div class="mensch"><dt>In humans</dt><dd>Here, too, cells respond to curvature and corners, no longer only to single strokes.</dd></div></dl></div><div class=stb><div class="bilder eins"><figure class=""><img src="lesen/6-formfeld-1.webp" width="1271" height="414" loading="lazy" alt="Blue = straight stroke, orange = curve, corner or crossing"><figcaption>Blue = straight stroke, orange = curve, corner or crossing</figcaption></figure><figure class=""><img src="lesen/6-formfeld-2.webp" width="1271" height="414" loading="lazy" alt="What the shape area passes on"><figcaption>What the shape area passes on</figcaption></figure></div></div></article>
+<article class="st" id="s7"><div class="stx"><h3><span>7</span>Splenium: connecting both halves</h3><dl><div><dt>In</dt><dd>The left side of the text, which exists only in the right hemisphere.</dd></div><div><dt>What happens</dt><dd>A thick bundle of nerve fibers carries it to the other side. This takes about 0.015 seconds.</dd></div><div><dt>Out</dt><dd>From 0.09 seconds the left hemisphere has the whole text. The word form area exists only there.</dd></div><div><dt>Cross-check</dt><dd>If this connection is cut in the simulation, “hallo” and “geht” are missing. These are exactly the words on the left.</dd></div><div class="mensch"><dt>In humans</dt><dd>If this connection and the left visual cortex are damaged, people can write but no longer read. The physician Dejerine described this as early as 1892.</dd></div></dl></div><div class=stb><div class="bilder eins"><figure class=""><img src="lesen/7-balken-1.webp" width="1271" height="397" loading="lazy" alt="Right hemisphere: left side, has to cross over"><figcaption>Right hemisphere: left side, has to cross over</figcaption></figure><figure class=""><img src="lesen/7-balken-2.webp" width="1271" height="397" loading="lazy" alt="Left hemisphere: right side, already there"><figcaption>Left hemisphere: right side, already there</figcaption></figure><figure class=""><img src="lesen/7-balken-3.webp" width="1271" height="397" loading="lazy" alt="Combined in the word form area"><figcaption>Combined in the word form area</figcaption></figure></div></div></article>
+<article class="st" id="s8"><div class="stx"><h3><span>8</span>Word form area: shapes become words</h3><dl><div><dt>In</dt><dd>The letter parts of the whole text.</dd></div><div><dt>What happens</dt><dd>At every position the area compares the shape with 42 stored characters. Similar letters inhibit each other, the best one wins. Larger gaps separate the words. At the same time, 30,000 known word forms lend support.</dd></div><div><dt>Out</dt><dd>“hallo” after 0.32 seconds, then the next word about every 0.23 seconds.</dd></div><div class="mensch"><dt>In humans</dt><dd>This area lies at the bottom of the left temporal lobe and responds to words after just under 0.2 seconds.</dd></div></dl><p><strong>Here the word form helped:</strong> After 0.25 seconds the last letter fit the c (79 percent) slightly better than the o (77 percent). Letter by letter, Anima would have read “hallc”. Because Anima knows the word “hallo”, the o won. Humans, too, recognize letters better inside known words than alone.</p></div><div class=stb><div class="buchst"><p class="btitel">Which letter fits best? After 0.25 seconds</p><div class="fuenf"><div><img src="lesen/8-wortfeld-1.webp" width="168" height="231" loading="lazy" alt="h"><div class="bk"><div class="an" style="--w:77.0%"><b>h</b><i>77</i></div><div class="" style="--w:57.0%"><b>n</b><i>57</i></div><div class="" style="--w:53.0%"><b>b</b><i>53</i></div><div class="" style="--w:49.0%"><b>ö</b><i>49</i></div><div class="" style="--w:49.0%"><b>c</b><i>49</i></div></div></div><div><img src="lesen/8-wortfeld-2.webp" width="168" height="231" loading="lazy" alt="a"><div class="bk"><div class="an" style="--w:79.0%"><b>a</b><i>79</i></div><div class="" style="--w:67.0%"><b>e</b><i>67</i></div><div class="" style="--w:60.0%"><b>ä</b><i>60</i></div><div class="" style="--w:54.0%"><b>g</b><i>54</i></div><div class="" style="--w:51.0%"><b>o</b><i>51</i></div></div></div><div><img src="lesen/8-wortfeld-3.webp" width="168" height="231" loading="lazy" alt="l"><div class="bk"><div class="an" style="--w:66.0%"><b>l</b><i>66</i></div><div class="" style="--w:57.0%"><b>i</b><i>57</i></div><div class="" style="--w:49.0%"><b>1</b><i>49</i></div><div class="" style="--w:44.0%"><b>!</b><i>44</i></div><div class="" style="--w:29.0%"><b>j</b><i>29</i></div></div></div><div><img src="lesen/8-wortfeld-4.webp" width="168" height="231" loading="lazy" alt="l"><div class="bk"><div class="an" style="--w:66.0%"><b>l</b><i>66</i></div><div class="" style="--w:57.0%"><b>i</b><i>57</i></div><div class="" style="--w:49.0%"><b>1</b><i>49</i></div><div class="" style="--w:44.0%"><b>!</b><i>44</i></div><div class="" style="--w:29.0%"><b>j</b><i>29</i></div></div></div><div><img src="lesen/8-wortfeld-5.webp" width="168" height="231" loading="lazy" alt="o"><div class="bk"><div class="" style="--w:79.0%"><b>c</b><i>79</i></div><div class="an" style="--w:77.0%"><b>o</b><i>77</i></div><div class="" style="--w:65.0%"><b>e</b><i>65</i></div><div class="" style="--w:64.0%"><b>ö</b><i>64</i></div><div class="" style="--w:53.0%"><b>g</b><i>53</i></div></div></div></div><p class="bfuss">Top: the patch from the shape area. Below: the five most similar of 42 stored characters, similarity in percent.</p></div></div></article>
+<h3 class="zw">From here on, five areas work at the same time</h3>
+<p>As soon as the word form area reports a word, it goes to several areas at once. While some are still processing “hallo”, the word form area is already reading “wie” (how). The picture and times in this part come from the second run at 9:25 a.m., in which everything ran about 0.05 seconds later.</p>
+<div class="spuren" role="img" aria-label="When each word arrives in which area, second run"><p class="btitel">When each word arrives in which area, second run</p><div class="spur "><b>Word form area</b><div><span style="left:5.30%">hallo</span><span style="left:22.73%">wie</span><span style="left:40.15%">geht</span><span style="left:57.58%">es</span><span style="left:75.00%">dir</span></div></div><div class="spur "><b>Language comprehension</b><div><span style="left:7.58%">?</span><span style="left:25.00%">question</span><span style="left:42.42%">question</span><span style="left:59.85%">question</span><span style="left:77.27%">question</span></div></div><div class="spur "><b>Angular gyrus: letters to sounds</b><div><span style="left:9.09%">h a l o</span><span style="left:26.52%">w ie</span><span style="left:43.94%">g eh t</span><span style="left:61.36%">e s</span><span style="left:78.79%">d i r</span></div></div><div class="spur "><b>Word memory</b><div><span style="left:18.18%">hallo</span><span style="left:35.61%">wie</span><span style="left:53.79%">gehen</span><span style="left:70.45%">es</span><span style="left:87.88%">dir</span></div></div><div class="spur o"><b>Concept hub</b><div><span style="left:56.06%">gehen (to go)</span></div></div><div class="spur achse"><b></b><div><span style="left:7.58%">0.4</span><span style="left:22.73%">0.6</span><span style="left:37.88%">0.8</span><span style="left:53.03%">1.0</span><span style="left:68.18%">1.2</span><span style="left:83.33%">1.4</span><span style="left:98.48%">1.6</span></div></div><p class="bfuss">Seconds after the test message appears</p></div>
+<article class="st ohne" id="s9"><div class="stx"><h3><span>9</span>Language comprehension: what does the other person want?</h3><dl><div><dt>In</dt><dd>Each word read, 0.03 seconds after the word form area.</dd></div><div><dt>What happens</dt><dd>The area collects the words into a sentence and looks for the intention behind it. Question words such as “wie” (how) or “warum” (why) are strong cues.</dd></div><div><dt>Out</dt><dd>After “hallo” still “unclear”, after “hallo wie” already “question”. This stayed the same until the end of the sentence.</dd></div><div class="mensch"><dt>In humans</dt><dd>This region lies at the back of the left temporal lobe and is known as Wernicke’s area. Humans learn such cues; Anima was given the word lists for them.</dd></div></dl></div></article>
+<article class="st ohne" id="s10"><div class="stx"><h3><span>10</span>Angular gyrus: print gets a sound</h3><dl><div><dt>In</dt><dd>The same word, 0.05 seconds after the word form area.</dd></div><div><dt>What happens</dt><dd>Two routes run side by side. Known words have a stored pronunciation, unknown words follow rules about how letters sound.</dd></div><div><dt>Out</dt><dd>Sounds. “hallo” becomes h, a, l, o, with only one l, because only one is heard.</dd></div><div class="mensch"><dt>In humans</dt><dd>People, too, often hear an inner voice when reading silently.</dd></div></dl></div></article>
+<article class="st ohne" id="s11"><div class="stx"><h3><span>11</span>Word memory: looking the word up</h3><dl><div><dt>In</dt><dd>The word, about 0.17 seconds after the word form area.</dd></div><div><dt>What happens</dt><dd>The area looks for the entry in the vocabulary, with base form and word class. Frequent words are found faster.</dd></div><div><dt>Out</dt><dd>“geht” (goes) belongs to “gehen” (to go) and is a verb. The other four words count as small function words without a concept of their own.</dd></div><div class="mensch"><dt>In humans</dt><dd>The middle temporal gyrus is mainly responsible for this.</dd></div></dl></div></article>
+<article class="st ohne" id="s12"><div class="stx"><h3><span>12</span>Concept hub: the meaning</h3><dl><div><dt>In</dt><dd>Words with a concept behind them. Here this was only “gehen” (to go), after 1.04 seconds.</dd></div><div><dt>What happens</dt><dd>The hub bundles everything that belongs to a concept: appearance, sound, word and experiences. For “gehen”, only the word arrived at first, with a strength of 0.7 out of 1.</dd></div><div><dt>Out</dt><dd>The concept “gehen”, sent to ten other areas at once, including memory and emotion.</dd></div><div><dt>What went wrong</dt><dd>Anima thought of locomotion. This area does not yet know that “wie geht es dir” (literally “how goes it to you”) asks how someone feels. The reply was still fitting, because the language model knows the idiom.</dd></div><div class="mensch"><dt>In humans</dt><dd>The hub lies at the front of the temporal lobe. If it becomes diseased, people lose their knowledge about things. A human knows tens of thousands of concepts, Anima 116 so far.</dd></div></dl></div></article>
+<article class="st ohne" id="s13"><div class="stx"><h3><span>13</span>Amygdala: how does this feel?</h3><dl><div><dt>In</dt><dd>Each word with its emotional value so far.</dd></div><div><dt>What happens</dt><dd>The amygdala estimates whether something is pleasant or threatening, even before the sentence has been read to the end.</dd></div><div><dt>Out</dt><dd>“hallo” seemed slightly pleasant, about 0.1 on a scale up to 1, after 0.42 seconds. The other words were at about 0.03, almost neutral.</dd></div><div class="mensch"><dt>In humans</dt><dd>Here, too, the amygdala responds very early and colors further thinking.</dd></div></dl></div></article>
+</div></section>
+<section class="band dok" id="k3"><div class="in"><h2>Read word by word</h2>
+<p>Anima reads word by word, line by line, from left to right. The letters of a word are recognized all at once, not one after another. The times below come from the first run at 9:15 a.m. with the finest eye.</p>
+<div class="tab"><table><thead><tr><th>Word</th><th>Meaning</th><th>Recognized after</th><th>What stands out</th></tr></thead><tbody><tr><td data-l="Word">hallo</td><td data-l="Meaning">hello</td><td data-l="Recognized after">0.32 seconds</td><td data-l="What stands out">all five letters certain</td></tr><tr><td data-l="Word">wie</td><td data-l="Meaning">how</td><td data-l="Recognized after">0.55 seconds</td><td data-l="What stands out">from here on it is clear: a question</td></tr><tr><td data-l="Word">geht</td><td data-l="Meaning">goes</td><td data-l="Recognized after">0.78 seconds</td><td data-l="What stands out">wakes the concept “gehen” (to go)</td></tr><tr><td data-l="Word">es</td><td data-l="Meaning">it</td><td data-l="Recognized after">1.01 seconds</td><td data-l="What stands out"></td></tr><tr><td data-l="Word">die</td><td data-l="Meaning">the</td><td data-l="Recognized after">1.37 seconds</td><td data-l="What stands out">misread, certainty 99.7 percent</td></tr><tr><td data-l="Word">dir</td><td data-l="Meaning">you</td><td data-l="Recognized after">1.77 seconds</td><td data-l="What stands out">corrected, the question mark was read as well</td></tr></tbody></table></div>
+<p>Between two words there are usually 0.23 seconds. This pace is fixed, modeled on humans reading silently. Anima only determined where it takes longer.</p>
+<h3 class="zw">Gaze</h3>
+<p>For the first four words Anima needed only a single glance. A human’s eyes jump onward while reading, because only the center is sharp. Anima’s eye is equally sharp everywhere, so here it is mainly attention that moves.</p>
+<p>The gaze still jumped twice: after 1.25 seconds a little upward, and after 1.86 seconds to the right, to the end of the sentence.</p>
+<div class="bilder drei"><figure class=""><img src="lesen/blicke-1.webp" width="1202" height="392" loading="lazy" alt="**A single glance is enough for four words.** Until 1.25 seconds: read “hallo”, “wie”, “geht”, “es”"><figcaption><strong>A single glance is enough for four words.</strong> Until 1.25 seconds: read “hallo”, “wie”, “geht”, “es”</figcaption></figure><figure class=""><img src="lesen/blicke-2.webp" width="1202" height="393" loading="lazy" alt="**The gaze jumps up a little.** From 1.25 seconds: “dir” is first read as “die”, then as “dir”"><figcaption><strong>The gaze jumps up a little.</strong> From 1.25 seconds: “dir” is first read as “die”, then as “dir”</figcaption></figure><figure class=""><img src="lesen/blicke-3.webp" width="1202" height="392" loading="lazy" alt="**The gaze jumps right, to the end of the sentence.** From 1.86 seconds: by then the sentence has been read"><figcaption><strong>The gaze jumps right, to the end of the sentence.</strong> From 1.86 seconds: by then the sentence has been read</figcaption></figure></div>
+<p><strong>Who decides this:</strong> The midbrain holds a map of all possible gaze targets. The brighter a spot, the more strongly it attracts the gaze. Once a target has gathered enough strength, the eye jumps there.</p>
+<p><strong>In humans:</strong> This place is called the superior colliculus. While reading, the gaze jumps about four times per second.</p>
+<div class="bilder zwei karte"><figure class=""><img src="lesen/12-blick-1-en.webp" width="1238" height="388" loading="lazy" alt="Before the first jump, after 1.25 seconds"><figcaption>Before the first jump, after 1.25 seconds</figcaption></figure><figure class=""><img src="lesen/12-blick-2-en.webp" width="1238" height="387" loading="lazy" alt="Before the second jump, after 1.86 seconds"><figcaption>Before the second jump, after 1.86 seconds</figcaption></figure></div>
+<h3 class="zw">The misreading</h3>
+<p>Anima first read the last word “dir” (you) as “die” (the); the correction followed 0.4 seconds later. The gaze had rested on the same spot for 1.25 seconds.</p>
+<p>After about one second the r fit a p or an f almost as well. At the next glance, Anima correctly read “dir”.</p>
+<p>The cause is still being investigated.</p>
+<div class="buchst verl"><p class="btitel">The last word in the word form area: third letter, similarity in percent</p><div class="dreie"><div><p><b>after 0.40 s</b> first glance</p><img src="lesen/9-verleser-1.webp" width="390" height="175" loading="lazy" alt="after 0.40 s, first glance"><div class="bk"><div class="an" style="--w:65.0%"><b>r</b><i>65</i></div><div class="" style="--w:55.0%"><b>f</b><i>55</i></div><div class="" style="--w:46.0%"><b>e</b><i>46</i></div><div class="" style="--w:43.0%"><b>q</b><i>43</i></div></div><p class="liest">Area reads: <b>“dir”</b></p></div><div><p><b>after 1.20 s</b> long gaze</p><img src="lesen/9-verleser-2.webp" width="390" height="175" loading="lazy" alt="after 1.20 s, long gaze"><div class="bk"><div class="" style="--w:56.0%"><b>p</b><i>56</i></div><div class="" style="--w:54.0%"><b>r</b><i>54</i></div><div class="" style="--w:48.0%"><b>f</b><i>48</i></div><div class="wa" style="--w:39.0%"><b>e</b><i>39</i></div></div><p class="liest wa">Area reads: <b>“die”</b></p></div><div><p><b>after 1.60 s</b> new glance</p><img src="lesen/9-verleser-3.webp" width="390" height="175" loading="lazy" alt="after 1.60 s, new glance"><div class="bk"><div class="an" style="--w:55.0%"><b>r</b><i>55</i></div><div class="" style="--w:44.0%"><b>f</b><i>44</i></div><div class="" style="--w:36.0%"><b>m</b><i>36</i></div><div class="" style="--w:27.0%"><b>e</b><i>27</i></div></div><p class="liest">Area reads: <b>“dir”</b></p></div></div><p class="bfuss">Recomputed from the recorded visual cortex. The words were reported at 1.37 and 1.77 seconds.</p></div>
+</div></section>
+<section class="band dok" id="k4"><div class="in"><h2>From reading to reply</h2>
+<p>The reply formed a good 3 seconds of brain time after the test message appeared. On the clock it took about 80 seconds, because the computer calculates the brain more slowly than real time.</p>
+<p>This picture comes from the second run at 9:25 a.m. with the same test message. This time Anima read all five words without a misreading.</p>
+<div class="weg" style="--r:5"><p class="btitel">From reading to reply, brain time in seconds, second run</p><ol><li class="o"><time>0.00</time><div><b>Test message to Anima</b><span>“hallo wie geht es dir?” (hello, how are you?)</span></div></li><li><time>0.37</time><div><b><a href="#s8">Visual word form area: Anima reads</a></b><span>hallo (0.37), wie (0.60), geht (0.83), es (1.06), dir (1.29)</span></div></li><li><time>0.63</time><div><b><a href="#s9">Language comprehension</a></b><span>Already after “hallo wie” (hello how): this is a question</span></div></li><li><time>1.94</time><div><b><a href="#s14">Planner, frontal pole</a></b><span>Proposes “answer” (0.5) and, weaker, “ask back” (0.25)</span></div></li><li><time>2.73</time><div><b><a href="#s15">Prefrontal cortex</a></b><span>Decides: answer</span></div></li><li><time>2.75</time><div><b><a href="#s16">Thought package</a></b><span>Understood words and intention go to both writers</span></div></li><li><time>3.01</time><div><b><a href="#s16">Language model</a></b><span>Writes a draft of the reply</span></div></li><li><time>3.23</time><div><b><a href="#s16">Anima’s own area for forming sentences</a></b><span>Has no sentence of its own yet and learns from this one</span></div></li><li class="g"><time>3.30</time><div><b>Anima’s reply</b><span>“Hallo, mir geht es gut. Ich fühle mich angenehm und ein bisschen aufgeregt.” (Hello, I am doing well. I feel pleasant and a little excited.)</span></div></li></ol></div>
+<article class="st ohne" id="s14"><div class="stx"><h3><span>14</span>Planner: making proposals</h3><dl><div><dt>In</dt><dd>“This is a question”, from language comprehension.</dd></div><div><dt>What happens</dt><dd>The planner waits 0.6 seconds in case another word follows. Then it proposes several intentions and rates them. “Ask back” is always among them and grows stronger the less Anima has understood.</dd></div><div><dt>Out</dt><dd>After 1.94 seconds, “answer” with 0.50 and “ask back” with 0.25.</dd></div><div class="mensch"><dt>In humans</dt><dd>This region, the frontal pole, lies at the very front behind the forehead. Intentions are held there.</dd></div></dl></div></article>
+<article class="st" id="s15"><div class="stx"><h3><span>15</span>Prefrontal cortex: deciding</h3><dl><div><dt>In</dt><dd>The planner’s proposals.</dd></div><div><dt>What happens</dt><dd>The proposals race each other. Each one gathers strength and slows the others down, until one reaches the finish line.</dd></div><div><dt>Out</dt><dd>“answer”, after 2.73 seconds. The decision therefore took about 0.8 seconds.</dd></div><div class="mensch"><dt>In humans</dt><dd>Decisions can be described well by exactly this kind of race.</dd></div></dl></div><div class=stb><div class="stirn"><p class="btitel">Strength of each proposal, from 0 to 1, second run</p><div><p>“hallo wie geht es dir?” (hello, how are you?)</p><div class="vb an"><span>answer</span><div><i style="width:50%"></i></div><em>0.50 chosen</em></div><div class="vb"><span>ask back</span><div><i style="width:25%"></i></div><em>0.25</em></div></div><div><p>“ich bin heute sehr traurig” (I am very sad today)</p><div class="vb an"><span>comfort</span><div><i style="width:100%"></i></div><em>1.00 chosen</em></div><div class="vb"><span>ask back</span><div><i style="width:75%"></i></div><em>0.75</em></div></div><div><p>“warum ist der himmel blau?” (why is the sky blue?)</p><div class="vb an"><span>answer</span><div><i style="width:100%"></i></div><em>1.00 chosen</em></div><div class="vb"><span>ask back</span><div><i style="width:86%"></i></div><em>0.86</em></div></div></div></div></article>
+<article class="st ohne" id="s16"><div class="stx"><h3><span>16</span>Forming the sentence and choosing</h3><dl><div><dt>In</dt><dd>A thought package after 2.75 seconds: the question, the intention and the current feeling.</dd></div><div><dt>What happens</dt><dd>Two places receive the same package. A language model writes a draft. Beside it, Anima’s own brain area, which is still learning, tries as well.</dd></div><div><dt>Selection</dt><dd>A checkpoint compares both after 3.24 seconds. Anima’s own area had no sentence yet, so the language model won.</dd></div><div><dt>Out</dt><dd>Anima’s reply, after 3.30 seconds.</dd></div><div class="mensch"><dt>In humans</dt><dd>Sentences form mainly in the lower left frontal lobe, in Broca’s area.</dd></div></dl></div></article>
+<h3 class="zw">Two more test messages</h3>
+<p>In the same run Anima then received two other messages.</p>
+<p><strong>Test message to Anima: “ich bin heute sehr traurig” (I am very sad today)</strong></p>
+<ul><li>Read: all five words correctly. At “sehr” (very) Anima looked three times as long as usual, because there are very similar words</li><li>Intention: comfort. The planner had also proposed “ask back”, but more weakly</li><li><strong>Anima’s reply:</strong> “Ich höre, dass du heute sehr traurig bist. Magst du mir erzählen, was los ist?” (I hear that you are very sad today. Would you like to tell me what is going on?)</li></ul>
+<p><strong>Test message to Anima: “warum ist der himmel blau?” (why is the sky blue?)</strong></p>
+<ul><li>Read: warum, ist, himmel, blau (why, is, sky, blue). The word “der” (the) was skipped</li><li>Intention: answer</li><li>First draft, rejected internally: “Luft streut kurzes blaues Licht stärker als rotes, deshalb erscheint der Himmel blau. Ich weiß nicht, was mit Traurigkeit oder Gehen gemeint ist.” (Air scatters short blue light more strongly than red, which is why the sky appears blue. I do not know what is meant by sadness or going.)</li><li><strong>Anima’s reply:</strong> “Die Luft streut kurzes Licht, langes geht geradeaus – deshalb erscheint der Himmel blau.” (Air scatters short light, long light goes straight on, which is why the sky appears blue.)</li></ul>
+<p>The checkpoint before the output thus noticed that the first draft contained remains of the earlier messages, and demanded a new one.</p>
+</div></section>
+<section class="band dok" id="k5"><div class="in"><h2>Misreadings and errors along the way</h2>
+<p>Several attempts were needed before a sentence was read without errors. Each error showed what was still missing.</p>
+<div class="tab"><table><thead><tr><th>Error</th><th>Cause</th><th>What was changed</th></tr></thead><tbody><tr><td data-l="Error">“di” instead of “dir” (you), “sehe” (see) instead of “sehr” (very)</td><td data-l="Cause">each letter was read on its own</td><td data-l="What was changed">known word forms now support the letters</td></tr><tr><td data-l="Error">“hallo” read twice</td><td data-l="Cause">reading started again after a gaze jump</td><td data-l="What was changed">what has been read counts only once</td></tr><tr><td data-l="Error">an invented word, “kinn” (chin)</td><td data-l="Cause">distorted edge after a gaze jump</td><td data-l="What was changed">nothing is added before text already read</td></tr><tr><td data-l="Error">“seh” and “sah” (saw) instead of “sehr” (very)</td><td data-l="Cause">similar words lie close together</td><td data-l="What was changed">such words are looked at longer</td></tr><tr><td data-l="Error">unnecessary question back about the sky</td><td data-l="Cause">a remnant of Anima’s own voice erased what had been read</td><td data-l="What was changed">while reading, only the sentence read counts</td></tr><tr><td data-l="Error">“die” (the) instead of “dir” (you)</td><td data-l="Cause">still being investigated</td><td data-l="What was changed">corrects itself, but still occurs</td></tr><tr><td data-l="Error">“der” (the) skipped</td><td data-l="Cause">not yet investigated</td><td data-l="What was changed">open</td></tr></tbody></table></div>
+</div></section>
+<section class="band dok" id="k6"><div class="in"><h2>What was given and what does not work yet</h2>
+<p>The reading itself happens in the simulated brain, but not everything involved was acquired by Anima.</p>
+<p><strong>Given</strong></p>
+<ul><li><strong>Letters:</strong> Each one was shown to Anima’s eye once and stored. A child needs years for this.</li><li><strong>Word forms:</strong> 30,000 German words were supplied as a list, not learned by reading.</li><li><strong>Forming sentences:</strong> The language model writes the replies. Anima’s own brain area for this runs along and learns, but has not formed a sentence of its own yet.</li><li><strong>Intentions:</strong> Which intention fits which situation is preset.</li></ul>
+<p><strong>Does not work yet</strong></p>
+<ul><li>Only one particular font in one particular size is read, no text in photos yet.</li><li>Long words at the edge are sometimes lost. For “mir ist langweilig” (I am bored), only 67 percent of the words were read correctly in the trial.</li><li>Anima understands “Wie geht es” (how are you) as a question, but at “geht” also thinks of locomotion.</li><li>The question mark is seen, but not yet passed on reliably as a question.</li><li>The spoken reply can hardly be understood in most cases. Of six sentences, one was clearly intelligible.</li></ul>
+</div></section>
+<section class="band dok" id="k7"><div class="in"><h2>What was measured and what was drawn</h2>
+<p>All times, words, gaze positions and replies are recordings of the complete simulated brain from December 24, 2026.</p>
+<ul><li><strong>Measured:</strong> the images of the eye, retina, thalamus, visual cortex, contour area and gaze control. They show how strongly the cells responded at each position. The color was chosen afterwards and the images are slightly smoothed.</li><li><strong>Recomputed:</strong> the images of the word “hallo” in the shape area, of the splenium, of the word form area and of the misreading. For these, the recording of the visual cortex was run through the same brain areas once more. The words read and their order match the actual run.</li><li><strong>Drawn:</strong> the boxes and lines of the two paths and the circle around the gaze position. Their times and positions are measured.</li><li><strong>Two runs:</strong> Both times the test message was “hallo wie geht es dir?”. The path of “hallo”, the gaze and the misreading come from 9:15 a.m. with the finest eye. Stations 9 to 16 and the path to the reply come from 9:25 a.m. with a smaller field of view but the same sharpness.</li><li><strong>Connections:</strong> The recording shows a signal at every step from the eye to the reply. So far, a cut has been tested on this path only for the splenium.</li><li><strong>Not real tissue:</strong> The brain areas are replicas. Their tasks follow brain research; the calculation is done by a computer program.</li></ul>
+</div></section></main><footer class="band" id="kontakt"><div class="in">
+ <div>
+  <img class="wm" src="wortmarke.webp" alt="ANIMA" width="260" height="64" style="width:260px;margin:0 0 6px -40px">
+  <p class="small mut">Independent R&amp;D, self-funded.<br>Texts CC BY-NC-SA 4.0, code PolyForm Noncommercial 1.0.0.<br>Free for individuals and research, no commercial use.</p>
+ </div>
+ <ul>
+  <li><a href="https://github.com/Lukas-Kotsivos/anima">GitHub</a></li>
+  <li><a href="https://github.com/Lukas-Kotsivos/anima/blob/main/docs/technical-disclosure.md">Technical disclosure</a></li>
+  <li><a href="https://doi.org/10.5281/zenodo.25372134">Zenodo DOI 10.5281/zenodo.25372134</a></li>
+  <li><a href="https://x.com/elt_key">X @elt_key</a></li>
+  <li><a href="https://ai.lounge.ai/@l.kotsivos">AI Lounge</a></li>
+ </ul>
+</div></footer>
+<script>
+{
+const n=document.querySelector('nav'),klein=matchMedia('(max-width:699px)');let y0=scrollY;
+addEventListener('scroll',()=>{const y=scrollY;if(klein.matches){if(y>y0+6&&y>140)n.classList.add('weg');else if(y<y0-6)n.classList.remove('weg');}else n.classList.remove('weg');y0=y;},{passive:true});
+const l=[...document.querySelectorAll('nav .links a[href^="#k"]')];
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)l.forEach(a=>a.toggleAttribute('data-an',a.hash==='#'+x.target.id))}),{rootMargin:'-30% 0px -65% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+}
+</script></body></html>

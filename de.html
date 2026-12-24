@@ -791,7 +791,25 @@ html body .kleiste .schalter button small,html body .hist b,html body .tag{font-
 html body .kbtn .ht{display:none}@media(pointer:coarse){html body .kbtn .hm{display:none}html body .kbtn .ht{display:inline}}
 @media(max-width:380px){html body .kopf .tour .tw button b{font-size:12px!important;letter-spacing:-.02em}}
 </style>
-</head>
+<style id="aktuell-css">
+#aktuell .ak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,3.4vw,56px);align-items:stretch}
+#aktuell .ls-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 32px;max-width:none}
+#aktuell .ls-head p{margin:0;font-size:15px;color:var(--fein)}
+#aktuell .neu{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(145deg,rgba(17,22,43,.94),rgba(10,13,26,.94));text-decoration:none;color:inherit}
+#aktuell .neu img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
+#aktuell .neu div{padding:22px 24px 24px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+#aktuell .neu small{font:600 14px Inter,sans-serif;color:var(--cy);margin-bottom:6px}
+#aktuell .neu p{margin-bottom:18px}#aktuell .neu .btn{margin-top:auto}
+#aktuell ul{list-style:none;margin:0;padding:0;display:grid;align-content:space-between}
+#aktuell li{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:4px 20px;padding:18px 0;border-top:1px solid var(--line)}
+#aktuell li:last-child{border-bottom:1px solid var(--line)}
+#aktuell li h3{font-size:19px;margin:0 0 4px}#aktuell li p{font-size:16px;line-height:1.55;margin:0}
+#aktuell .sta{font:600 14px/1.9 Inter,sans-serif;color:var(--c);display:flex;align-items:baseline;gap:9px}
+#aktuell .sta::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
+#aktuell .a{--c:#64e5ff}#aktuell .n{--c:#b69aff}#aktuell .l{--c:#80e09a}#aktuell .o{--c:#ffb35c}
+@media(max-width:899px){#aktuell .ak{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#aktuell li{grid-template-columns:minmax(0,1fr)}}
+</style></head>
 <body>
 <a class="skip" href="#einfach">Zum Inhalt springen</a>
 
@@ -823,20 +841,22 @@ html body .kbtn .ht{display:none}@media(pointer:coarse){html body .kbtn .hm{disp
    <div class="figs">
     <div><div class="big" data-n="ng">596</div><p>von <span data-n="nb">610</span> Bausteinen rechnen schon</p></div>
     <div><div class="big" data-n="lg">2.944</div><p>von <span data-n="nl">3.488</span> Verbindungen leiten schon, davon <span data-n="lb">41</span> behelfsmäßig</p></div>
-    <div class="fx"><div class="big">818</div><p><a href="#quellen">Studien und Fachbücher</a> als Grundlage der Karte</p></div><div class="fx"><div class="big">21. Dez.</div><p>zuletzt aktualisiert, siehe Verlauf</p></div>
+    <div class="fx"><div class="big">818</div><p><a href="#quellen">Studien und Fachbücher</a> als Grundlage der Karte</p></div><div class="fx"><div class="big">24. Dez.</div><p>zuletzt aktualisiert, siehe Verlauf</p></div>
    </div>
    </div>
    <div><p class="small mut" style="margin-bottom:12px">Bausteine je Gehirnzone, die schon rechnen</p>
    <ul class="zones" id="zones"></ul>
    <div class="legend"><span style="--c:var(--cy)">rechnet schon</span><span style="--c:var(--or)">angelegt</span></div>
    <p class="small" style="margin:0 0 18px"><a href="#quellen">Gestützt auf 818 Studien und Fachbücher</a></p></div>
-   <div><p class="small mut" style="margin:14px 0 18px">Zuletzt aktualisiert: 21. Dezember 2026</p>
+   <div><p class="small mut" style="margin:14px 0 18px">Zuletzt aktualisiert: 24. Dezember 2026</p>
    <p class="small mut" style="margin-bottom:10px">Verlauf</p>
    <ol class="hist" id="hist"></ol><button type="button" class="histmehr" onclick="this.previousElementSibling.classList.add('offen');this.remove()">Ganzen Verlauf zeigen</button>
   </div>
   </aside>
 </div></header>
 
+<section class="band lese" id="aktuell"><div class="in"><div class="ls-head"><div><div class="eyebrow">Aktuell</div><h2>Woran gerade gearbeitet wird</h2></div><p>Stand 24. Dezember 2026</p></div>
+<div class="ak"><div class="neu"><img src="lesen/2-netzhaut-1.webp" width="1271" height="397" alt="Die Nachricht hallo wie geht es dir auf Animas Netzhaut"><div><small>Neu</small><h3>Wie Anima liest</h3><p>Ein Satz auf dem Weg durch das nachgebaute Gehirn: 16 Stationen, vom Auge bis zur Antwort, mit gemessenen Bildern.</p><a class="btn main" href="lesen.html">Dokumentation lesen</a></div></div><ul><li><span class="sta a">In Arbeit</span><div><h3>Gesichter wiedererkennen</h3><p>Gesichter von Dingen zu unterscheiden klappt meist schon. Dieselbe Person wird noch nicht erkannt, sobald sie lacht.</p></div></li><li><span class="sta n">Geplant</span><div><h3>Das feine Zittern der Augen</h3><p>Beim Menschen hält es das Bild frisch. Anima fehlt es noch.</p></div></li><li><span class="sta l">Lernt mit</span><div><h3>Eigene Sätze bilden</h3><p>Die Antworten formuliert noch das Sprachmodell. Der eigene Hirnteil dafür lernt an jedem Satz mit.</p></div></li><li><span class="sta o">Offen</span><div><h3>Verständlich sprechen</h3><p>Von sechs gesprochenen Sätzen war bisher einer gut zu verstehen.</p></div></li></ul></div></div></section>
 <section class="band lese" id="einfach"><div class="in">
 <div class="ls-oben"><div class="ls-head"><div class="eyebrow">02 / Einfach erklärt</div><h2>Was ist Anima?</h2><p class="ls-lead">Die meisten KI-Assistenten sind heute um ein einziges großes Sprachmodell gebaut, das das nächste Wort vorhersagt. Wissen, Erinnern und Sprechen stecken darin zusammen, und es arbeitet nur, wenn jemand schreibt. Anima geht einen anderen Weg.</p></div><div class="ls-bild" aria-hidden="false"><img src="gehirn.webp" alt="Leuchtendes Gehirn aus zwei Hälften, links Cyan, rechts Violett" width="876" height="720" loading="lazy" decoding="async"></div></div><div class="ls-drei"><div><span class="ls-nr">1</span><h3>Gebaut wie ein Gehirn</h3><p>Hören, Sehen, Fühlen, Erinnern und Entscheiden sind eigene Bausteine, verbunden wie im Gehirn.</p></div><div><span class="ls-nr">2</span><h3>Läuft auf dem eigenen Rechner</h3><p>Ohne zentralen Server. Gedächtnis, Gespräche und Einstellungen bleiben bei dem Menschen, dem sie gehören.</p></div><div><span class="ls-nr">3</span><h3>Offene, prüfbare Forschung</h3><p>Jede Verbindung nennt die Studie, aus der sie stammt. Messwerte und bekannte Schwächen stehen hier so, wie sie sind.</p></div></div><div class="ls-nicht"><h3>Was Anima nicht ist</h3><p><b>Kein Chatprogramm mit Persönlichkeit.</b> Die Persönlichkeit soll aus Gedächtnis, Gefühlen und Erfahrung entstehen, nicht aus einer Rollenbeschreibung.</p><p><b>Kein biologisches Gehirn.</b> Anima bildet die Arbeitsweise des Gehirns als Rechenmodell nach. Kein Baustein ist eine Nervenzelle.</p></div>
 </div></section>
@@ -892,7 +912,7 @@ html body .kbtn .ht{display:none}@media(pointer:coarse){html body .kbtn .hm{disp
 <script>
 {
  const z=[["Limbisches System", 76, 76], ["Stirnlappen", 75, 75], ["Sinne und Ausgänge", 59, 61], ["Zwischenhirn", 59, 61], ["Hirnstamm", 57, 57], ["Scheitellappen", 55, 57], ["Schläfenlappen", 42, 48], ["Inselrinde", 33, 33], ["Basalganglien, Belohnung, basales Vorderhirn", 32, 32], ["Hinterhauptslappen", 29, 29], ["Großhirnweite Netze", 28, 30], ["Kleinhirn", 27, 27], ["Balken", 13, 13], ["Technik (kein Hirnteil)", 8, 8], ["Rückenmark", 2, 2], ["Sprachmodell (einzige Ausnahme)", 1, 1]];
- const h=[["21.12.","Eigener KI-Rechner: Ein privater Unterstützer hat einen eigenen KI-Rechner zur Verfügung gestellt. Tests mit allen Bausteinen zugleich waren auf der bisherigen Hardware nicht möglich. Sobald alle Teile des Gehirns stehen, wird das Gesamtsystem damit getestet und danach trainiert."],["20.12.","Sprache verstehen und Sehen rechnen: getippter Text wird über die ganze Sehbahn gelesen, Buchstabe für Buchstabe"],["20.12.","Echte, am Menschen gemessene Laufzeiten auf mehr als 1.200 Verbindungen, 27 neue Verbindungen"],["20.12.","Second Sight: Programmfenster im Sehfeld, Ton am Innenohr"],["19.12.","Signalweg-Film: fünf Wege Schritt für Schritt durch die Karte, mit echten Werten aus Testläufen"],["19.12.","Mandelkern und Sprechweg wie beim Menschen in ihre Teilkerne aufgelöst"],["19.12.","Wachsein, Schlaf, Körpermeldungen und Botenstoffe rechnen"],["18.12.","Gefühl rechnet: Mandelkern-Teilkerne, Inselrinde, Hypothalamus"],["18.12.","Gedächtnis rechnet: Hippocampus, Ortssinn, Rindenspeicher"],["18.12.","Alle Bausteine als Gerüst angelegt, Karte mit zwei Hälften"],["18.12.","Gehirnnetz auf Lehrbuchniveau: 403 Hirnteile als Vorbild"],["17.12.","Gefühlsentstehung vom Mandelkern bis zum Stirnhirn"],["15.12.","Neuaufbau nach Gehirn-Vorbild, Hören angeschlossen"],["14.12.","Essay veröffentlicht"],["05.12.","Projektseite auf GitHub"]];
+ const h=[["24.12.","Anima liest: das ganze Gehirn liest zum ersten Mal Sätze mit dem eigenen Auge und antwortet. <a href=\"lesen.html\">Dokumentation lesen</a>"],["21.12.","Eigener KI-Rechner: Ein privater Unterstützer hat einen eigenen KI-Rechner zur Verfügung gestellt. Tests mit allen Bausteinen zugleich waren auf der bisherigen Hardware nicht möglich. Sobald alle Teile des Gehirns stehen, wird das Gesamtsystem damit getestet und danach trainiert."],["20.12.","Sprache verstehen und Sehen rechnen: getippter Text wird über die ganze Sehbahn gelesen, Buchstabe für Buchstabe"],["20.12.","Echte, am Menschen gemessene Laufzeiten auf mehr als 1.200 Verbindungen, 27 neue Verbindungen"],["20.12.","Second Sight: Programmfenster im Sehfeld, Ton am Innenohr"],["19.12.","Signalweg-Film: fünf Wege Schritt für Schritt durch die Karte, mit echten Werten aus Testläufen"],["19.12.","Mandelkern und Sprechweg wie beim Menschen in ihre Teilkerne aufgelöst"],["19.12.","Wachsein, Schlaf, Körpermeldungen und Botenstoffe rechnen"],["18.12.","Gefühl rechnet: Mandelkern-Teilkerne, Inselrinde, Hypothalamus"],["18.12.","Gedächtnis rechnet: Hippocampus, Ortssinn, Rindenspeicher"],["18.12.","Alle Bausteine als Gerüst angelegt, Karte mit zwei Hälften"],["18.12.","Gehirnnetz auf Lehrbuchniveau: 403 Hirnteile als Vorbild"],["17.12.","Gefühlsentstehung vom Mandelkern bis zum Stirnhirn"],["15.12.","Neuaufbau nach Gehirn-Vorbild, Hören angeschlossen"],["14.12.","Essay veröffentlicht"],["05.12.","Projektseite auf GitHub"]];
 
  const L=[["Schläfenlappen","Laute, Wörter, Satzbau, Bedeutung, Begriffe und Namen, Schrift","Tonfall, Stimmen, Melodie, Mimik und Bewegung, Gesichter, Personen"],["Stirnlappen","Sprache planen und Sprechlaute vorbereiten","Sprechmelodie, Anhalten und Bremsen, Benennen"],["Scheitellappen","Laute kurz festhalten, Bedeutung verknüpfen, Zahlen, Gegenüber deuten","Raum und Aufmerksamkeit, Gedanken anderer, Umorientieren"],["Hinterhauptslappen","Dinge und Schrift erkennen","Gesichter und Körper erkennen"],["Inselrinde","Körpergefühl, Sprechen mit abstimmen","Das Gefühl des Moments"]];
  document.getElementById("lobes").innerHTML=L.map(([n,l,r])=>`<div><span class="le">${l}</span><span class="lo">${n}</span><span class="ri">${r}</span></div>`).join("");
