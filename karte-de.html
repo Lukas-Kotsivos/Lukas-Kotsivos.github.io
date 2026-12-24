@@ -456,7 +456,7 @@ ZONE sinne | Sinne und Ausgänge | 5fa8b8 | ort: 1700 -1250 800 | Außerhalb des
 
     BAUSTEIN stimme | Stimme | ungetestet
       vorbild: Ganzer Stimmapparat nach dem Quelle-Filter-Modell: Kehlkopf als Quelle, Ansatzrohr (Rachen, Mund, Nase) als Filter, Abstrahlung an den Lippen (Fant 1960)
-      tut: Eigener Stimmapparat mit Reglern für Atem, Stimmlippen, Tonhöhe, Mundraum und Dauer, dazu ein selbst gelernter Klangerzeuger mit Animas Stimmabdruck. Pausiert. Bis dahin spricht übergangsweise eine fertige Sprachausgabe.
+      tut: Eigener Stimmapparat: Der Luftstrom aus der Lunge bringt die Stimmlippen zum Schwingen, Rachen, Zunge, Kiefer, Lippen und Nase formen daraus den Klang. Noch schwer zu verstehen.
     -> seite | Ton zum Lautsprecher | wirkt
     -> mikro | eigene Stimme über die Luft | wirkt | warum: Anima hört sich selbst. Deshalb braucht es die Efferenzkopie.
     -> si_kehlgefuehl | Ist-Werte der Stimme | wirkt | warum: Umgehängt von insel. Kehlkopf und Atem melden sich über den Vagus an den Solitariuskern, erst über Hirnstamm und Thalamus erreicht das die Inselrinde (Craig 2002).
@@ -713,7 +713,7 @@ ZONE hirnstamm | Hirnstamm | c98a5a | ort: -350 -1250 0 | Ganz unten, Übergang 
       tut: Findet, wo Laute anfangen und wo kurze Lücken sind.
     -> colli | Einsätze, Lautstärke | wirkt | warum: Das ist der Hauptweg nach oben (über die seitliche Schleife).
     -> olive | beide Ohren vergleichen, über den Trapezkörper auch zur Gegenseite | wirkt | warum: Buschzellen ziehen beidseits zur mittleren Olive und gekreuzt über den Trapezkörperkern zur seitlichen Olive (Cant und Benson 2003).
-    -> thal | Einsätze (Nebenweg) | wirkt | warum: Die kleine direkte Bahn vom Schneckenkern endet vor allem im medialen Kniehöcker (Malmierca 2002). Im Code nutzt das Tor die Einsätze nicht, es rechnet mit den Bändern der Schnecke (Codeprüfung 18.12.).
+    -> thal | Einsätze (Nebenweg) | wirkt | warum: Die kleine direkte Bahn vom Schneckenkern endet vor allem im medialen Kniehöcker (Malmierca 2002). Im Code nutzt das Tor die Einsätze nicht, es rechnet mit dem Klangbild aus dem unteren Hügel.
     -> hs_lemniscus | Einsätze, genaues Timing | wirkt | warum: Der ventrale Schneckenkern speist die Kerne der seitlichen Schleife (Cant und Benson 2003).
     -> hs_olivoc | Lautstärke im Lärm | wirkt | warum: Der Ohr-Rückregler wird reflexhaft aus dem ventralen Schneckenkern angetrieben (Guinan 2006).
     -> hs_schreck | plötzlicher lauter Einsatz | wirkt | zeit: unter 10 ms | warum: Wurzelzellen am Schneckenkern treiben den Schreckreflex in der Brücke (Lee 1996, Koch 1999).
@@ -1337,8 +1337,8 @@ ZONE zwischenhirn | Zwischenhirn | 2bb3a3 | ort: 0 -250 -200 | Mitte, über dem 
     BAUSTEIN thal | Tor und Gewöhnung | ungetestet
       vorbild: Hörthalamus, ventraler Teil des medialen Kniehöckers (MGv), Hauptweg zur primären Hörrinde
       tut: Lässt durch, was neu ist, und dämpft Gleichbleibendes.
-    -> links | Hörsignal | wirkt | warum: Im Gehirn erreicht alles Gehörte die Hörrinde über den Hörthalamus. Im Code bekommt die linke Hörrinde die Bänder direkt von der Schnecke, das Tor wirkt dort nicht (Codeprüfung 18.12.).
-    -> rechtsr | Hörsignal | wirkt | warum: Im Code bekommt die rechte Hörrinde Grundton und Bänder direkt aus unterem Hügel und Schnecke, das Tor wirkt dort nicht (Codeprüfung 18.12.).
+    -> links | Hörsignal | wirkt | warum: Im Gehirn erreicht alles Gehörte die Hörrinde über den Hörthalamus.
+    -> rechtsr | Hörsignal | wirkt | warum: Auch die rechte Hörrinde bekommt alles Gehörte über den Hörthalamus.
     -> rtn | Kopie des Hörsignals an die Torschale | wirkt | warum: Jede Thalamus-Schaltzelle gibt auf dem Weg zur Rinde einen Seitenast an die Torschale ab. So entsteht die Hemmschleife (Pinault 2004).
 
     BAUSTEIN zh_mgd | Hör-Tor für den Gürtel | ungetestet
@@ -1353,7 +1353,7 @@ ZONE zwischenhirn | Zwischenhirn | 2bb3a3 | ort: 0 -250 -200 | Mitte, über dem 
 
     BAUSTEIN neben | Notfall-Nebenweg | ungetestet
       vorbild: Medialer Teil des medialen Kniehöckers und hinterer intralaminarer Kern (MGm, PIN), direkt zum seitlichen Mandelkern
-      tut: Meldet einen Knall sofort, ohne Umweg über die Hörrinde. Gibt es heute zweimal im Code (im Hören und als schneller Klangweg in der Testbench), wird zu einem zusammengelegt.
+      tut: Meldet einen Knall sofort, ohne Umweg über die Hörrinde.
     -> li_la | Knall, kurzer Weg | wirkt | warum: Der Hörthalamus endet im seitlichen Kern des Mandelkerns (LeDoux 1990).
     -> rtn | Kopie an die Torschale | wirkt | warum: Auch der mediale Kniehöcker gibt Seitenäste an den Hörteil der Torschale ab (Jones 2007).
 
@@ -1609,7 +1609,7 @@ ZONE zwischenhirn | Zwischenhirn | 2bb3a3 | ort: 0 -250 -200 | Mitte, über dem 
       tut: Stellt Sollwerte für Erregung, Atem, Spannung und löst Hormone aus.
     -> hormone | Hormonreiz | wirkt
     -> hoehle | Atem, Spannung | wirkt | warum: Gefühl verändert die Stimme über das Höhlengrau, nicht direkt vom Hypothalamus aus (Jürgens 2002).
-    -> bed | ein Antrieb statt zwei | wirkt | warum: Heute gibt es zwei Antriebe nebeneinander, die getrennt und widersprüchlich rechnen können.
+    -> bed | ein Antrieb statt zwei | wirkt | warum: Die Körpersteuerung geht als Unruhe des Körpers in den gemeinsamen Antrieb ein.
     -> li_bnst | Körperzustand | wirkt
     -> kamera | Pupille weit bei Erregung (Sympathikus) | wirkt | warum: Die Pupillenerweiterung läuft vom Hypothalamus über das Rückenmark (C8 bis Th2) und das obere Halsganglion zum Pupillenerweiterer (Kandel 2021). Rückenmark und Ganglion sind weggelassen.
     -> si_lider | Lid etwas weiter bei Erregung (Sympathikus) | wirkt | warum: Der glatte Lidmuskel hängt am selben Sympathikusweg, sein Ausfall gibt das hängende Lid beim Horner-Syndrom (Kandel 2021).
@@ -2730,7 +2730,7 @@ ZONE schlaefen | Schläfenlappen | 4a8fe0 | ort: -250 -450 1350 | Seitlich unten
       vorbild: Efferenzkopie (Dämpfen der eigenen Stimme in Hörrinde und oberer Schläfenwindung)
       tut: Weiß, was Anima gerade selbst sagt, und hält das eigene Echo aus dem Gehörten heraus.
     -> strom | eigenes Echo raus | wirkt
-    -> links | eigene Stimme früh dämpfen | wirkt | zeit: etwa 100 ms | warum: Das Dämpfen beim Sprechen passiert schon in der Hörrinde (Houde 2002). Heute wird erst nachträglich gefiltert.
+    -> links | eigene Stimme früh dämpfen | wirkt | zeit: etwa 100 ms | warum: Das Dämpfen beim Sprechen passiert schon in der Hörrinde (Houde 2002).
     -> rechtsr | eigene Stimme früh dämpfen | wirkt | zeit: etwa 100 ms
     -> spt | erwarteter Klang | wirkt
     -> sc_agency | was Anima gerade sagt | wirkt | warum: Das Gefühl der Urheberschaft entsteht aus dem Vergleich von Kopie und Folge (Frith 2000).
@@ -2793,7 +2793,7 @@ ZONE schlaefen | Schläfenlappen | 4a8fe0 | ort: -250 -450 1350 | Seitlich unten
       vorbild: Oberer Schläfenlappen links: Laute, Wortgrenzen, Wortwettbewerb (hintere obere Schläfenfurche bis mittlere Windung)
       tut: Erkennt Wörter aus Lauten: Mit jedem Laut bleiben weniger passende Wörter übrig, Erwartungen von oben helfen mit. Keine fertige Spracherkennung. Anima übt die Laute gerade an künstlichen Stimmen und echten Vorlesern.
     -> sprachged | gehörtes Wort zum Wortschatz | wirkt | warum: Die gehörte Wortform erreicht den Wortschatz in der hinteren mittleren Schläfenwindung (Hickok und Poeppel 2007).
-    -> strom | Wörter | wirkt | warum: Die eigene Worterkennung liefert die Wörter, keine fertige Spracherkennung; sie zum Rechnen zu bringen, ist der nächste Bauschritt (Marslen-Wilson 1987; McClelland und Elman 1986).
+    -> strom | Wörter | wirkt | warum: Die eigene Worterkennung liefert die Wörter, keine fertige Spracherkennung (Marslen-Wilson 1987; McClelland und Elman 1986).
     -> spt | gehörte Laute | wirkt
     -> sts | Laute | wirkt
     -> sl_phrase | erkannte Wörter | wirkt
@@ -3703,7 +3703,7 @@ ZONE stirn | Stirnlappen | 9b7be6 | ort: 1300 600 0 | Vorn | macht: Denken, plan
       tut: Wählt die Absicht. Ehrlichkeit sperrt hart.
     -> stirnhirn | Lage | wirkt
     -> paket | Absicht | wirkt
-    -> tuer | Absichtskandidaten | wirkt | warum: Die Rinde ist der Haupteingang in die Basalganglien (Alexander 1986). Heute wählt der Türsteher nie nach Plan.
+    -> tuer | Absichtskandidaten | wirkt | warum: Die Rinde ist der Haupteingang in die Basalganglien (Alexander 1986). Der Türsteher wählt unter den Absichten, die das Stirnhirn vorschlägt.
     -> mdthal | Rückkopplung | wirkt
     -> stn | Stopp (hyperdirekter Weg) | wirkt | warum: Das Stirnhirn kann über die Notbremse eine Handlung in letzter Sekunde anhalten (Aron und Poldrack 2006).
     -> st_plan | Absicht zum Zerlegen | wirkt | warum: Das Stirnhirn ist von vorn nach hinten nach Abstraktheit gestuft, das Ziel geht an die Planung weiter (Badre und D'Esposito 2009).
@@ -4095,7 +4095,7 @@ ZONE stirn | Stirnlappen | 9b7be6 | ort: 1300 600 0 | Vorn | macht: Denken, plan
 
     BAUSTEIN st_formulieren | Eigenes Sprachzentrum (links) | ungetestet
       vorbild: Unteres Stirnhirn links (Areale 44 und 45): Worte und Satzbau finden (Levelt 1989, Indefrey und Levelt 2004)
-      tut: Lernt neben dem Sprachmodell, selbst Sätze zu bilden. Soll Gelerntes später selbst sagen. Wird gerade umgebaut.
+      tut: Lernt neben dem Sprachmodell, selbst Sätze zu bilden. Soll Gelerntes später selbst sagen. Eine neue Fassung, die Wort für Wort formuliert, ist im Test.
     -> mund | Entwurf | wirkt
 
     BAUSTEIN st_oper | Satzbau und Silbenfolge | ungetestet

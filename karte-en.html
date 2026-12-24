@@ -456,7 +456,7 @@ ZONE sinne | Senses and outputs | 5fa8b8 | ort: 1700 -1250 800 | Outside the bra
 
     BAUSTEIN stimme | Voice | ungetestet
       vorbild: Whole vocal apparatus following the source-filter model: larynx as source, vocal tract (pharynx, mouth, nose) as filter, radiation at the lips (Fant 1960)
-      tut: Anima's own vocal apparatus with controls for breath, vocal folds, pitch, oral cavity and duration, plus a self-trained sound generator with Anima's own voice print. Paused. Until then, a ready-made speech synthesis speaks as an interim solution.
+      tut: Anima's own vocal apparatus: air from the lungs makes the vocal folds vibrate; throat, tongue, jaw, lips and nose shape the sound. Still hard to understand.
     -> seite | Sound to the loudspeaker | wirkt
     -> mikro | Own voice through the air | wirkt | warum: Anima hears itself. That is why the efference copy is needed.
     -> si_kehlgefuehl | Actual values of the voice | wirkt | warum: Rerouted from insel. Larynx and breathing report via the vagus nerve to the nucleus of the solitary tract; this reaches the insula only via brainstem and thalamus (Craig 2002).
@@ -713,7 +713,7 @@ ZONE hirnstamm | Brainstem | c98a5a | ort: -350 -1250 0 | At the very bottom, tr
       tut: Finds where sounds begin and where short gaps are.
     -> colli | Onsets, loudness | wirkt | warum: This is the main route upward (via the lateral lemniscus).
     -> olive | compare both ears, via the trapezoid body also to the opposite side | wirkt | warum: Bushy cells project bilaterally to the medial superior olive and, crossed via the nucleus of the trapezoid body, to the lateral superior olive (Cant and Benson 2003).
-    -> thal | Onsets (side route) | wirkt | warum: The small direct pathway from the cochlear nucleus ends mainly in the medial geniculate (Malmierca 2002). In the code the gate does not use the onsets, it works on the cochlea's bands (code check 18 Dec).
+    -> thal | Onsets (side route) | wirkt | warum: The small direct pathway from the cochlear nucleus ends mainly in the medial geniculate (Malmierca 2002). In the code the gate does not use the onsets, it works on the sound image from the inferior colliculus.
     -> hs_lemniscus | Onsets, precise timing | wirkt | warum: The ventral cochlear nucleus feeds the nuclei of the lateral lemniscus (Cant and Benson 2003).
     -> hs_olivoc | Loudness in noise | wirkt | warum: The ear feedback controller is driven reflexively from the ventral cochlear nucleus (Guinan 2006).
     -> hs_schreck | sudden loud onset | wirkt | zeit: under 10 ms | warum: Root neurons at the cochlear nucleus drive the startle reflex in the pons (Lee 1996, Koch 1999).
@@ -1337,8 +1337,8 @@ ZONE zwischenhirn | Diencephalon | 2bb3a3 | ort: 0 -250 -200 | Middle, above the
     BAUSTEIN thal | Gate and habituation | ungetestet
       vorbild: Auditory thalamus, ventral part of the medial geniculate body (MGv), main route to the primary auditory cortex
       tut: Lets through what is new and dampens what stays the same.
-    -> links | Auditory signal | wirkt | warum: In the brain everything heard reaches the auditory cortex via the auditory thalamus. In the code the left auditory cortex gets the bands directly from the cochlea, the gate has no effect there (code check 18 Dec).
-    -> rechtsr | Auditory signal | wirkt | warum: In the code the right auditory cortex gets pitch and bands directly from the inferior colliculus and cochlea, the gate has no effect there (code check 18 Dec).
+    -> links | Auditory signal | wirkt | warum: In the brain everything heard reaches the auditory cortex via the auditory thalamus.
+    -> rechtsr | Auditory signal | wirkt | warum: The right auditory cortex also receives everything heard via the auditory thalamus.
     -> rtn | Copy of the auditory signal to the reticular shell | wirkt | warum: Every thalamic relay cell gives off a collateral to the reticular shell on its way to the cortex. This creates the inhibitory loop (Pinault 2004).
 
     BAUSTEIN zh_mgd | Auditory gate for the belt | ungetestet
@@ -1353,7 +1353,7 @@ ZONE zwischenhirn | Diencephalon | 2bb3a3 | ort: 0 -250 -200 | Middle, above the
 
     BAUSTEIN neben | Emergency side route | ungetestet
       vorbild: Medial part of the medial geniculate body and posterior intralaminar nucleus (MGm, PIN), directly to the lateral amygdala
-      tut: Reports a bang immediately, without the detour through the auditory cortex. Currently exists twice in the code (in hearing and as a fast sound route in the testbench); will be merged into one.
+      tut: Reports a bang immediately, without the detour through the auditory cortex.
     -> li_la | Bang, short route | wirkt | warum: The auditory thalamus terminates in the lateral nucleus of the amygdala (LeDoux 1990).
     -> rtn | Copy to the reticular shell | wirkt | warum: The medial geniculate also sends collaterals to the auditory sector of the reticular shell (Jones 2007).
 
@@ -1609,7 +1609,7 @@ ZONE zwischenhirn | Diencephalon | 2bb3a3 | ort: 0 -250 -200 | Middle, above the
       tut: Sets set points for arousal, breathing, tension and triggers hormones.
     -> hormone | Hormone stimulus | wirkt
     -> hoehle | Breathing, tension | wirkt | warum: Emotion changes the voice via the periaqueductal gray, not directly from the hypothalamus (Jürgens 2002).
-    -> bed | one drive instead of two | wirkt | warum: Currently there are two drives side by side, which can compute separately and contradict each other.
+    -> bed | one drive instead of two | wirkt | warum: Body control feeds into the shared drive as bodily restlessness.
     -> li_bnst | Body state | wirkt
     -> kamera | Pupil dilates with arousal (sympathetic) | wirkt | warum: Pupil dilation runs from the hypothalamus via the spinal cord (C8 to T2) and the superior cervical ganglion to the pupil dilator (Kandel 2021). Spinal cord and ganglion are omitted.
     -> si_lider | Eyelid slightly wider with arousal (sympathetic) | wirkt | warum: The smooth eyelid muscle depends on the same sympathetic pathway; its loss causes the drooping eyelid in Horner syndrome (Kandel 2021).
@@ -2730,7 +2730,7 @@ ZONE schlaefen | Temporal lobe | 4a8fe0 | ort: -250 -450 1350 | Lower side, left
       vorbild: Efference copy (suppression of one's own voice in auditory cortex and superior temporal gyrus)
       tut: Knows what Anima is saying right now and keeps Anima's own echo out of what is heard.
     -> strom | Remove own echo | wirkt
-    -> links | Suppress own voice early | wirkt | zeit: about 100 ms | warum: Suppression during speaking already happens in the auditory cortex (Houde 2002). Currently filtering only happens afterwards.
+    -> links | Suppress own voice early | wirkt | zeit: about 100 ms | warum: Suppression during speaking already happens in the auditory cortex (Houde 2002).
     -> rechtsr | Suppress own voice early | wirkt | zeit: about 100 ms
     -> spt | Expected sound | wirkt
     -> sc_agency | What Anima is saying right now | wirkt | warum: The sense of agency arises from comparing the copy with the outcome (Frith 2000).
@@ -2793,7 +2793,7 @@ ZONE schlaefen | Temporal lobe | 4a8fe0 | ort: -250 -450 1350 | Lower side, left
       vorbild: Left superior temporal lobe: speech sounds, word boundaries, word competition (posterior superior temporal sulcus to middle gyrus)
       tut: Recognizes words from speech sounds: with every sound fewer matching words remain, and expectations from above help. Not a ready-made speech recognizer. Anima is currently practising the sounds with synthetic voices and real readers.
     -> sprachged | Heard word to the vocabulary | wirkt | warum: The heard word form reaches the vocabulary in the posterior middle temporal gyrus (Hickok and Poeppel 2007).
-    -> strom | Words | wirkt | warum: The own word recognition supplies the words, no off-the-shelf speech recogniser; getting it to compute is the next build step (Marslen-Wilson 1987; McClelland and Elman 1986).
+    -> strom | Words | wirkt | warum: The own word recognition supplies the words, no off-the-shelf speech recogniser (Marslen-Wilson 1987; McClelland and Elman 1986).
     -> spt | Heard sounds | wirkt
     -> sts | Speech sounds | wirkt
     -> sl_phrase | Recognised words | wirkt
@@ -3703,7 +3703,7 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
       tut: Selects the intention. Honesty is a hard block.
     -> stirnhirn | Situation | wirkt
     -> paket | Intention | wirkt
-    -> tuer | Candidate intentions | wirkt | warum: The cortex is the main input to the basal ganglia (Alexander 1986). Currently the gatekeeper never selects according to a plan.
+    -> tuer | Candidate intentions | wirkt | warum: The cortex is the main input to the basal ganglia (Alexander 1986). The gatekeeper selects among the intentions proposed by the frontal lobe.
     -> mdthal | Feedback | wirkt
     -> stn | Stop (hyperdirect pathway) | wirkt | warum: Via the emergency brake, the prefrontal cortex can stop an action at the last second (Aron and Poldrack 2006).
     -> st_plan | Intention to break down | wirkt | warum: The prefrontal cortex is graded by abstraction from front to back; the goal is passed on to planning (Badre and D'Esposito 2009).
@@ -4095,7 +4095,7 @@ ZONE stirn | Frontal lobe | 9b7be6 | ort: 1300 600 0 | Front | macht: Thinking, 
 
     BAUSTEIN st_formulieren | Anima’s speech centre (left) | ungetestet
       vorbild: Left inferior frontal cortex (areas 44 and 45): finding words and sentence structure (Levelt 1989, Indefrey and Levelt 2004)
-      tut: Learns alongside the language model to form sentences. Is meant to say what has been learned without the model later. Currently being rebuilt.
+      tut: Learns alongside the language model to form sentences. Is meant to say what has been learned without the model later. A new version that phrases word by word is being tested.
     -> mund | draft | wirkt
 
     BAUSTEIN st_oper | Syntax and syllable sequence | ungetestet
