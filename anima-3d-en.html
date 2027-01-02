@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anima · 3D</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--bg:#04050b;--panel:#0e1124;--line:#23284d;--ink:#e9ecff;--muted:#9aa1c8;--c:#5fe3ff;--v:#b48cff;--flow:linear-gradient(105deg,var(--c),var(--v))}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.48 Inter,sans-serif}
+#app{height:100vh;height:100dvh;min-height:360px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+header,footer,.row,nav,.tools,.keys{display:flex;align-items:center;gap:8px}
+header,footer{padding:0 24px;justify-content:space-between}
+header{height:70px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr}
+.brand,h1,h2,.tag{font-family:"Exo 2",sans-serif;font-weight:600}
+.brand{font-size:20px;letter-spacing:.23em;display:flex;align-items:center;gap:12px}
+.brand svg{width:37px;height:37px}
+nav{height:100%;gap:22px}
+nav a{height:100%;display:flex;align-items:center;gap:9px;position:relative;text-decoration:none;color:var(--muted);font-weight:500;padding:0 8px}
+nav b,.tag{font-size:13px;font-weight:600;letter-spacing:.08em}
+nav a[aria-current],nav a:hover{color:var(--ink)}
+nav a[aria-current] b,.tag{color:var(--c)}
+nav a[aria-current]:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--flow);box-shadow:0 0 15px #8fafff88}
+main{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(366px,32vw,435px)}
+#stage{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative;background:radial-gradient(ellipse at 38% 50%,#0836584f,transparent 58%),radial-gradient(ellipse at 69% 50%,#371b664d,transparent 58%)}
+#stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#8799db23 .8px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse,#000,transparent 83%);pointer-events:none}
+#head{padding:22px 26px 0}
+h1,h2,p{margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(23px,2.4vw,36px);line-height:1.16;letter-spacing:-.025em}
+h2{font-size:21px;line-height:1.2}
+p,.small,footer,.keys{color:var(--muted)}
+.small,footer,.keys,button,select{font-size:13px}
+#stats{margin-top:5px;font-variant-numeric:tabular-nums}
+#view{position:relative;min-height:0;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#labels,#bridge{position:absolute;inset:0;pointer-events:none}
+#labels span,#bridge span{position:absolute;font-size:13px;line-height:1.25;z-index:2;color:var(--ink);border:1px solid #5363a1;background:#090e22ed;padding:4px 8px;border-radius:7px;overflow-wrap:anywhere;box-shadow:0 5px 16px #04050b70}
+#labels i{position:absolute;height:1px;background:currentColor;transform-origin:left center;opacity:.65}
+#labels i:before{content:"";position:absolute;left:-6px;top:-6px;width:11px;height:11px;border:1px solid currentColor;border-radius:50%}
+#labels .hot,#bridge span{border-color:var(--c);color:var(--c)}
+#bridge span{left:50%;top:6px;transform:translateX(-50%);width:max-content;max-width:95%;text-align:center}
+#bottom{padding:0 24px 16px;justify-content:space-between}
+.tools{gap:4px}
+.keys{gap:13px;flex-wrap:wrap}
+.keys span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--dot);box-shadow:0 0 10px var(--dot)}
+button,select,input{font-family:inherit;color:var(--ink);background:#151a35;border:1px solid #313860;border-radius:9px;min-width:0}
+button,select{min-height:39px;padding:8px 11px;cursor:pointer;font-weight:500;overflow-wrap:anywhere}
+button:hover:enabled,select:hover{border-color:var(--v)}
+button:disabled{opacity:.42;cursor:default}
+button[aria-pressed=true]{color:var(--c);border-color:var(--c);background:#122c42}
+button.primary{background:var(--flow);font-weight:600;color:#070b1c;border:0}
+button.primary:hover{filter:brightness(1.13)}
+button.icon{width:40px;height:40px;display:grid;place-items:center;padding:0;font:500 22px Inter,sans-serif;background:#0e1124c9}
+.icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+canvas:focus-visible{outline-offset:-3px}
+#help{justify-self:end;text-align:right}
+aside{min-height:0;min-width:0;display:flex;flex-direction:column;background:var(--panel);border-left:1px solid var(--line);padding:22px;gap:16px;overflow:auto;scrollbar-color:#434d81 transparent}
+.stack{display:flex;flex-direction:column;align-items:stretch;gap:11px}
+.stack:empty{display:none}
+#body{flex:1 1 auto;min-height:84px;overflow:auto;scrollbar-color:#434d81 transparent;padding:2px}
+#body>*{flex:none}
+#top,#actions{flex:none}
+.portal{text-align:left;padding:13px 15px;background:linear-gradient(105deg,#132739,#10172b);border:1px solid #28516b}
+.portal+.portal{background:linear-gradient(105deg,#231e41,#14142c);border-color:#423761}
+.portal strong{font:600 17px 'Exo 2',sans-serif;color:var(--c)}
+.portal+.portal strong{color:var(--v)}
+.portal span{display:block;color:var(--muted);margin-top:3px}
+#actions{border-top:1px solid var(--line);padding-top:15px}
+.row>*{min-width:0}.picker button{flex:none}
+.wrap{flex-wrap:wrap;gap:6px}
+.grow{flex:1}
+.tag{text-transform:uppercase}
+#routes button{padding:7px 6px;flex:1 0 auto}
+select,input{width:100%;padding:10px;font-size:14px}
+input[type=range]{accent-color:var(--c);padding:0;margin:0;cursor:pointer}
+#result{color:var(--ink);font-size:16px;border-left:2px solid var(--v);padding-left:12px}
+footer{min-height:47px;border-top:1px solid var(--line);gap:14px;padding-block:9px}
+footer a{color:var(--muted)}footer strong{font-weight:400;color:var(--ink);white-space:nowrap}
+#problem{max-width:540px;margin:12vh auto;padding:24px;color:var(--ink)}
+@media(max-width:970px){
+ #help{display:none}header{grid-template-columns:auto 1fr}nav{justify-self:end}
+ #bottom{padding:0 12px 12px}.keys{gap:8px}
+}
+@media(max-width:800px) and (orientation:portrait),(max-width:650px){
+ header{height:49px;display:block;padding:0 10px}.brand{display:none}
+ nav{width:100%;justify-content:space-around;gap:2px}
+ nav a{padding:0 3px;gap:5px;font-size:13px}nav b{letter-spacing:0}
+ main{grid-template-columns:100%;grid-template-rows:45% minmax(0,1fr)}
+ #head{padding:9px 14px 0}h1{font-size:21px}#stats{margin-top:2px;font-size:13px}
+ #bottom{padding:0 10px 6px;gap:4px}.keys{gap:6px}.keys span:before{margin-right:4px}
+ button.icon{width:36px;height:36px;min-height:36px}
+ aside{border:0;border-top:1px solid var(--line);padding:10px 14px;gap:8px;line-height:1.35}
+ .stack{gap:6px}h2{font-size:18px}#actions{padding-top:7px}.wrap{gap:5px}
+ #routes button{padding:6px 4px}button{padding:7px 9px}
+ input[type=search]{font-size:16px;padding:8px}
+ #routes button{letter-spacing:-.02em}
+ .portal{padding:6px 10px}.portal strong{font-size:15px}.portal span{margin:0}
+ #labels span{padding:3px 4px}
+ #body .wrap button{padding:4px 7px;min-height:32px}
+ aside:has(#body .tag) #top>:not(.picker){display:none}
+ aside:has(#body .tag) #body{gap:4px}
+ aside:has(input[type=search]) #actions{padding-top:4px}
+ #top:has(input[type=search]) p{line-height:1.28}
+ #body p{font-size:13px}#body #result{font-size:16px}
+ footer{display:block;padding:6px 12px;line-height:1.35}footer strong{display:block;white-space:normal}
+}
+@media(max-height:600px){
+ header{height:42px}#head{padding:4px 12px}h1{font-size:18px}#stats{margin:0;font-size:13px}
+ #bottom{padding-bottom:4px}aside{padding:12px}footer{min-height:0;padding:4px 10px}
+}
+@media(max-width:370px){nav b{display:none}.keys{gap:3px}#bottom{padding-inline:4px}.tools{gap:2px}}
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{--bg:#060a14;--panel:#0b0f1d;--line:#232b42;--ink:#f2f5ff;--muted:#a9b5ce}
+.brand,h1,h2,.tag,.portal strong{font-family:Manrope,Inter,sans-serif}
+body{font-size:16px}#body{overscroll-behavior:auto}.small,footer,button,select,.keys{font-size:14px}
+.brand{font-size:19px;letter-spacing:-.03em}.brand svg{color:var(--c);width:25px;height:25px}
+nav b{display:none}nav a{font-size:15px} header{background:#0b0f1d}
+nav a[aria-current]{color:var(--c)}
+#stage{background:radial-gradient(ellipse at 34% 50%,#073b584a,transparent 58%),radial-gradient(ellipse at 71% 53%,#351e694d,transparent 54%)}
+#stage:before{opacity:.68}
+h1{font-size:clamp(20px,2.1vw,28px)}
+h2,.portal strong{font-weight:660}button,select,input{background:#131b2c;border-color:#2b3751}
+#body p{line-height:1.55}.portal{padding:10px 14px}.portal span{font-size:14px}
+#head{pointer-events:none}
+#routes button{padding-inline:10px}
+@media(min-width:801px){header{height:63px}#head{padding:22px 24px 0}main{grid-template-columns:minmax(0,1fr) clamp(340px,32vw,420px)}}
+@media(max-width:800px){nav a{font-size:14px}.small,footer,.keys,.portal span{font-size:13px}h1{font-size:19px}#stats{font-size:12px}#head{padding:10px 12px 0}#body p{font-size:14px}body{font-size:14px}#routes button{font-size:13px;padding:5px 7px}.portal span{display:none}.portal strong{font-size:14px}.portal{text-align:center}#actions:has(.portal){display:grid;grid-template-columns:1fr 1fr}.tag{font-size:12px}#help{display:none}}
+@media(max-width:530px){.keys{font-size:12px}#body h2{font-size:17px}#bottom{padding-inline:8px}#routes{gap:4px}#routes button{padding-inline:4px}#routes button:focus-visible{outline-offset:0}#actions{gap:5px}.portal{padding-inline:5px}.portal strong{font-size:13px}}
+@media(max-width:370px){.keys{max-width:51%}#bottom{padding-inline:5px}.keys span:before{margin-right:3px}nav a{font-size:13px}.portal strong{font-size:12px}}
+.wide #help{display:none}.wide header{padding-right:70px}
+@media(max-width:800px){.wide header{padding-right:44px}.wide nav a{font-size:clamp(11px,3.55vw,14px)}}
+@media(max-width:800px) and (max-height:640px) and (orientation:portrait){.wide #head{padding-top:5px}.wide .tag{display:none}.wide #top:has(.picker) #routes{display:flex}.wide #body{min-height:44px}}
+@media(max-height:500px) and (orientation:landscape){.wide #head{display:none}.wide footer{display:none}.wide header{display:flex}.wide nav{margin:auto}.wide .brand{display:none}.wide #app{min-height:260px}.wide main{grid-template-columns:52% 48%;grid-template-rows:100%}.wide aside{padding:8px}.wide #bottom{padding-inline:6px}.wide #keys{display:none}.wide #bottom{justify-content:center}.wide #actions{padding-top:4px}.wide #body{min-height:58px}.wide #body h2{font-size:16px}}
+#stage,#view{background:#000011}#stage:before{display:none}#stage,#view{transition:background-color 1s}#stage.innen,#stage.innen #view{background:#000}#karte{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#bottom{padding-top:8px}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg><span>Anima 3D</span></div>
+<nav><a href="#gehirn"></a><a href="#bedeutung"></a><a href="#erinnerung"></a></nav>
+<div class="small" id="help"></div>
+</header>
+<main>
+<section id="stage">
+<div id="head"><h1 id="title"></h1><p id="stats"></p></div>
+<div id="view">
+<iframe id="karte" src="karte-en.html?menue&v=202701020610" title="Anima 3D" allow="autoplay"></iframe>
+</div>
+<div class="row" id="bottom">
+<div class="keys" id="keys"></div>
+<div class="tools">
+<button id="minus" class="icon">−</button><button id="plus" class="icon">+</button>
+<button id="home" class="icon"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+<button id="full" class="icon"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</div>
+</div>
+</section>
+<aside><div id="top" class="stack"></div><div id="body" class="stack" aria-live="polite"></div><div id="actions" class="stack"></div></aside>
+</main>
+<footer><span id="note"></span><strong id="credit"></strong></footer>
+</div>
+<p id="problem" role="alert" hidden></p>
+<script src="anima-daten.js"></script>
+<script>
+const $=s=>document.querySelector(s), en=document.documentElement.lang==='en'||new URLSearchParams(location.search).get('lang')==='en',
+ L=en?'en':'de', t=(de,eng)=>en?eng:de, get=(o,k)=>o[k+'_'+L], fmt=n=>n.toLocaleString(L);
+document.documentElement.lang=L;document.title=t('Anima · 3D-Modell','Anima · 3D model');
+const D=window.ANIMA_DATEN;
+function fail(msg){$('#app').hidden=true;$('#problem').hidden=false;$('#problem').textContent=msg}
+if(!D) fail(t('Die Datei anima-daten.js fehlt oder konnte nicht geladen werden.','The file anima-daten.js is missing or could not be loaded.'));
+else try{start()}catch(e){
+ console.error(e);fail(t('Die 3D-Ansicht konnte nicht starten. Bitte lade die Grafik erneut.','Unable to start the 3D view. Please reload the viewer.'))
+}
+function start(){
+const B=D.bausteine,C=D.bedeutung,W=C.woerter,M=D.erinnerungen,N=D.zellen_gesamt,
+ ids=new Map(B.map((b,i)=>[b.id,i])), zones=get(D,'zonen'),
+ gate=[[],['gedaechtnis__l','gedaechtnis__r'],['li_ca3__l','li_ca3__r']].map(a=>a.map(id=>ids.get(id)));
+if(gate.flat().some(i=>i==null))throw Error('gedaechtnis / li_ca3');
+const names=[t('Gehirn','Brain'),t('Bedeutung','Meaning'),t('Erinnerung','Memory')],
+ titles=[t('Das ganze Gehirn','The whole brain'),t('Bedeutungswolke','Cloud of meaning'),t('Eine Erinnerung','A single memory')],
+ cortex=t('Rindenspeicher für Erlebnisse','Cortical store for experiences'),
+ ca3=t('Hippocampus · Muster ergänzen','Hippocampus · Pattern completion'),
+ halves={links:t('Links','Left'),mitte:t('Mitte','Centre'),rechts:t('Rechts','Right')},
+ colors={links:'#5fe3ff',mitte:'#e9ecff',rechts:'#b48cff'},
+ notes=[t('Zahlen vom 24. Dezember 2026. Lage ungefähr. Linien sind gezeichnete Verbindungen, keine Nervenbahnen.','Figures as of 24 December 2026. Approximate positions. Drawn lines show connections, not nerve tracts.'),
+ t('Wolke von 1.024 auf 3 Dimensionen reduziert.','Cloud reduced from 1,024 to 3 dimensions.'),
+ t('Die Form des Zellspeichers ist gezeichnet.','The shape of the cell store is illustrative.')];
+const nav=[...document.querySelectorAll('nav a')], side=$('aside'), top=$('#top'), body=$('#body'), actions=$('#actions'),
+ karte=$('#karte'), keys=$('#keys');
+function add(parent,tag,text='',cls=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e
+}
+function name(e,s){e.title=s;e.setAttribute('aria-label',s);return e}
+function btn(p,s,fn,cls='',pressed){
+ const e=add(p,'button',s,cls);e.onclick=fn;
+ if(pressed!==undefined)e.setAttribute('aria-pressed',String(pressed));return e
+}
+const row=(p,cls='')=>add(p,'div','','row '+cls), tag=(p,s)=>add(p,'div',s,'tag'),
+ hint=(p,s)=>add(p,'p',s,'small'),clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+nav.forEach((a,i)=>a.append(names[i]));
+$('#credit').innerHTML='<a href="https://klexikon.zum.de" target="_blank" rel="noopener">Klexikon</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>';
+$('#help').textContent=t('Ziehen zum Drehen · Mausrad zum Zoomen','Drag to rotate · Scroll to zoom');
+name($('#minus'),t('Verkleinern','Zoom out'));name($('#plus'),t('Vergrößern','Zoom in'));
+name($('#home'),t('Ansicht zurücksetzen','Reset view'));
+const full=name($('#full'),t('Vollbild','Full screen'));
+full.hidden=!document.fullscreenEnabled&&parent===self;
+if(parent!==self)full.hidden=true;
+full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.hidden=true}};
+document.onfullscreenchange=()=>name(full,document.fullscreenElement?t('Vollbild verlassen','Exit full screen'):t('Vollbild','Full screen'));
+const display=W.map(w=>en&&W.some(v=>v!==w&&v.en===w.en)?w.en+' ('+w.de+')':w[L]);
+const norm=s=>s.trim().normalize('NFC').toLocaleLowerCase('de');
+const matches=W.map(w=>M.flatMap((m,i)=>m.stichwoerter.flatMap((s,j)=>norm(s)===norm(w.de)?[[i,j]]:[])));
+let word=W.findIndex((w,i)=>w.de==="Mond"&&matches[i].length),example=0,bits=[],selected=-1,route=null,step=0,mode=-1,playing=false,timer=0;
+if(word<0)word=Math.max(0,matches.findIndex(a=>a.length));
+// Unsere 3D-Karte zeichnet, dieses Menue sagt ihr nur, was zu sehen sein soll.
+let nr=0,bereit=false;
+function soll(){return {type:'anima-soll',nr,m:'gwe'[mode],film:mode===0&&route?{id:['hoeren','sehen','denken','gefuehl','erinnern'][D.wege.indexOf(route)],i:step}:null,
+ b:mode===0&&!route&&selected>=0?B[selected].id:null,w:word,demo:example,maske:M[example].stichwoerter.map((_,i)=>bits[i]?1:0).join('')}}
+function wake(){nr++;if(bereit)karte.contentWindow.postMessage(soll(),'*')}
+function zoomen(f){karte.contentWindow.postMessage({type:'anima-zoom',f},'*')}
+addEventListener('message',e=>{
+ const d=e.data;if(e.source!==karte.contentWindow||!d)return;
+ if(d.type==='anima-karte'){bereit=true;wake();return}
+ if(d.type==='anima-esc'){if(route)inspect();else if(parent!==self)parent.postMessage({type:'anima-dismiss'},'*');return}
+ if(d.type!=='anima-ist'||d.nr!==nr)return; // nur Aenderungen, die in der Karte selbst entstanden sind
+ const m='gwe'.indexOf(d.m);
+ if(m!==mode){go(m);return}
+ if(mode===0){
+  if(route&&d.film&&d.i!==step&&d.i>=0&&d.i<route.schritte.length){play(false);updateStep(d.i)}
+  else if(!route&&d.b!==undefined){const i=d.b===null?-1:ids.get(d.b);if(i!==selected)inspect(i)}
+ }else if(mode===1&&d.w!==word)choose(d.w,true)
+});
+function takt(){
+ clearTimeout(timer);if(!playing||!route)return;
+ timer=setTimeout(()=>{if(document.hidden){takt();return}if(step+1<route.schritte.length){updateStep(step+1);takt()}else play(false)},Math.max(5200,get(route.schritte[step],'text').length*66))
+}
+function key(s,c){add(keys,'span',s).style.setProperty('--dot',c)}
+function clean(){
+ top.replaceChildren();body.replaceChildren();actions.replaceChildren();side.scrollTop=body.scrollTop=0
+}
+function focusBrain(){wake()}
+const select=name(document.createElement('select'),t('Baustein wählen','Select a module'));
+ select.add(new Option(t('Alle Bausteine durchsuchen','Browse all modules'),'-1'));
+ zones.forEach((s,z)=>{
+  const group=add(select,'optgroup');group.label=s;
+  B.forEach((b,j)=>{if(b.zone===z)group.append(new Option(b[L].endsWith(')')&&b.haelfte!=='mitte'?b[L]:b[L]+' · '+halves[b.haelfte],j))})
+ });
+select.onchange=()=>{inspect(+select.value);select.focus()};
+function inspect(i=-1){playing=false;clearTimeout(timer);route=null;selected=i;clean();
+ tag(top,t('Signalwege','Signal paths'));
+ const paths=row(top,'wrap');paths.id='routes';
+ for(const r of D.wege)btn(paths,get(r,'knopf'),()=>{route=r;showStep(0);play(true)});
+ const picker=row(top,'picker');picker.append(select);select.value=String(i);
+ if(i<0){
+  add(body,'h2',t('Wie läuft ein Signal durchs Gehirn?','How does a signal travel through the brain?'));
+  add(body,'p',t('Wähle einen Signalweg oder tippe einen Punkt an, um den Baustein zu untersuchen.','Choose a signal path or tap a dot to inspect a module.'))
+ }else{
+  const b=B[i];tag(body,zones[b.zone]+' · '+halves[b.haelfte]);
+  add(body,'h2',b[L]);add(body,'p',get(b,'tut'));
+  const edges=D.verbindungen.filter(([a,c])=>a===i||c===i);
+  hint(body,(b.rechnet?t('Rechnet','Computing'):t('Rechnet noch nicht','Not yet computing'))+' · '+edges.length+t(' Verbindungen',' connections'));
+  const states=[t('Wirkung belegt','Effect shown'),t('Im Test bisher ohne nachgewiesene Wirkung','No effect shown in tests yet'),t('Ungenutzt','Unused'),t('Stumm','Silent')];
+  if(edges.length)hint(body,states.map((s,k)=>{const n=edges.filter(e=>e[2]===k).length;return n?n+' · '+s:''}).filter(Boolean).join('  /  '))
+ }
+ if(i>=0)name(btn(picker,'×',()=>{inspect();select.focus()},'icon'),t('Zur Übersicht','Back to overview'));
+ else for(const j of [1,2]){
+  const b=btn(actions,'',()=>go(j),'portal');
+  add(b,'strong',titles[j]);add(b,'span',j===1?cortex:ca3)
+ }
+ focusBrain()
+}
+function play(on){
+ playing=on;const b=$('#play');
+ if(b)b.textContent=on?t('Pause','Pause'):t('Abspielen','Play');
+ takt()
+}
+let updateStep;
+function showStep(j){
+ clean();
+ const a=route.schritte,head=row(top);
+ add(head,'h2',get(route,'titel'),'grow');
+ name(btn(head,'×',()=>{inspect();$('#routes button').focus()},'icon'),t('Signalweg schließen','Close signal path'));
+ const bar=row(top);
+ const back=name(btn(bar,'‹',()=>jump(step-1),'icon'),t('Zurück','Previous'));
+ const toggle=btn(bar,'',null,'grow');toggle.id='play';
+ toggle.onclick=()=>{if(!playing&&step===a.length-1)jump(0);play(!playing)};
+ const next=name(btn(bar,'›',()=>jump(step+1),'icon'),t('Weiter','Next'));
+ const track=row(top),counter=add(track,'span','','small');
+ const range=name(add(track,'input','','grow'),t('Schritt','Step'));
+ Object.assign(range,{type:'range',min:0,max:a.length-1});
+ range.oninput=()=>jump(+range.value);
+ function jump(n){play(false);updateStep(n)}
+ updateStep=n=>{
+  step=n;range.value=n;counter.textContent=(n+1)+' / '+a.length;
+  back.disabled=!n;next.disabled=n===a.length-1;
+  body.replaceChildren();side.scrollTop=body.scrollTop=0;
+  const s=a[n];add(body,'h2',get(s,'titel'));add(body,'p',get(s,'text'));
+  hint(body,s.bausteine.length?s.bausteine.map(id=>B[ids.get(id)][L]).join(' · '):t('Für diesen Schritt ist kein Baustein zugeordnet.','No module is assigned to this step.'));
+  focusBrain()
+ };
+ updateStep(j);toggle.focus({preventScroll:true})
+}
+
+function cloudPanel(){
+ clean();tag(top,cortex);
+ hint(top,t('Anima lernt hier, welche Wörter ähnlich verwendet werden. Die Wolke ist kein Ort im Gehirn.','Anima learns which words occur in similar contexts. The cloud is not a place in the brain.'));
+ const bar=row(top),input=add(bar,'input','','grow');input.type='search';input.autocomplete='off';
+ name(input,input.placeholder=t('Wort suchen','Find a word'));
+ const find=()=>W.map((w,i)=>i).filter(i=>norm(W[i][L]).includes(norm(input.value)))
+ .sort((a,b)=>norm(W[a][L]).indexOf(norm(input.value))-norm(W[b][L]).indexOf(norm(input.value))||W[a][L].length-W[b][L].length);
+ function search(){
+  if(!input.value.trim()){choose(word);return}
+  const a=find(),exact=a.filter(i=>norm(W[i][L])===norm(input.value));
+  if(exact.length===1){choose(exact[0]);return}
+  body.replaceChildren();actions.replaceChildren();
+  if(!a.length)hint(body,t('Kein beschriftetes Wort gefunden.','No labelled word found.'));
+  const hits=row(body,'wrap');for(const i of a)btn(hits,display[i],()=>choose(i,true))
+ }
+ function submit(){
+  const a=find();
+  if(input.value.trim()&&a.length&&!(a.length>1&&W[a[0]][L]===W[a[1]][L]))choose(a[0],true);
+  else search()
+ }
+ input.oninput=search;input.onkeydown=e=>{if(e.key==='Enter')submit()};
+ btn(bar,t('Suchen','Search'),submit);
+ choose(word)
+}
+function choose(i,clear=false){
+ if(clear){const input=$('input[type=search]');input.value='';if(input===document.activeElement)input.blur();side.scrollTop=0}
+ word=i;body.replaceChildren();actions.replaceChildren();
+ if(i>=0){
+  const w=W[i];
+  add(body,'h2',display[i]+' · '+fmt(w.n)+t(' Sätze',' sentences'));
+  hint(body,t('Nächste Nachbarn','Nearest neighbours'));
+  const list=row(body,'wrap');
+  for(const j of w.nachbarn)btn(list,display[j],()=>choose(j,true))
+ }else{
+  hint(body,t('Tippe einen hellen Punkt an.','Tap a bright dot.'))
+ }
+ hint(actions,t('Die Erinnerung liegt außerhalb der Wolke. Nur das Wort verbindet beide Ansichten.','The memory is outside the cloud. Only the word links these two views.'));
+ if(matches[i]?.length){
+  btn(actions,t('„'+W[i].de+'“ als Stichwort','Use “'+W[i].en+'” as a cue'),()=>go(2,matches[i][0]),'primary')
+ }else{
+  const shared=name(add(actions,'select'),t('Verfügbare Stichwörter','Available cues'));
+  shared.add(new Option(t('Ein Stichwort auswählen …','Choose a cue …'),'-1'));
+  matches.forEach((a,j)=>{if(a.length)shared.add(new Option(display[j],j))});
+  shared.onchange=()=>{if(+shared.value>=0)choose(+shared.value,true)}
+ }
+ wake()
+}
+function memoryPanel(focus=-1){
+ clean();const m=M[example],cues=en?m.stichwoerter_en:m.stichwoerter;
+ tag(top,ca3);
+ const bar=row(top);
+ const change=n=>{example=(example+n+M.length)%M.length;bits=[];memoryPanel();$('#top button'+(n>0?':last-child':':first-child')).focus()};
+ name(btn(bar,'‹',()=>change(-1),'icon'),t('Voriger Satz','Previous sentence'));
+ add(bar,'h2',t('Satz ','Sentence ')+(example+1)+' / '+M.length,'grow');
+ name(btn(bar,'›',()=>change(1),'icon'),t('Nächster Satz','Next sentence'));
+ hint(top,t('Tippe Stichwörter an. Nur vollständige Treffer leuchten.','Tap the cues. Only complete matches light up.'));
+ const bar2=row(top,'wrap');
+ cues.forEach((s,i)=>btn(bar2,s,()=>{bits[i]=!bits[i];memoryPanel(i)},'',!!bits[i]));
+ const mask=cues.map((_,i)=>bits[i]?'1':'0').join(''),any=mask.includes('1'),ok=any&&m.geweckt_ganz.includes(mask);
+ keys.replaceChildren();key(ok?t('Satz geweckt','Recalled'):any?t('Nicht vollständig geweckt','Not fully recalled'):t('Muster ruht','At rest'),ok?colors.links:'#687299');
+ if(ok){
+  add(body,'p',get(m,'satz')).id='result';
+  hint(body,m.erfunden?t('Erfundener Beispielsatz','Invented example sentence'):'Klexikon · '+m.artikel)
+ }else add(body,'p',any?t('Diese Kombination weckt den Satz nicht vollständig. Versuche eine andere.','These cues do not recall the entire sentence. Try another combination.'):t('Ohne Stichwort bleibt das Muster dunkel.','Without a cue the pattern stays dark.'));
+ $('#stats').textContent=fmt(m.zellen.length)+t(' von ',' of ')+fmt(N)+t(' Zellen pro Satz · ',' cells per sentence · ')+fmt(D.gespeicherte_saetze)+t(' Sätze',' sentences');
+ const reset=btn(actions,t('Stichwörter zurücksetzen','Clear cues'),()=>{bits=[];memoryPanel(0)});
+ reset.disabled=!any;
+ if(focus>=0)bar2.children[focus].focus({preventScroll:true});
+ wake()
+}
+const index=()=>Math.max(0,nav.findIndex(a=>a.hash===location.hash));
+function go(i,cue){
+ if(i===mode)return;
+ const from=mode;
+ mode=i;step=0;playing=false;selected=-1;route=null;bits=[];clearTimeout(timer);
+ keys.replaceChildren();
+ nav.forEach((a,j)=>{if(j===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $('#title').textContent=titles[i];$('#stage').classList.toggle('innen',i>0);name(karte,titles[i]);
+ $('#note').textContent=t('Veranschaulichung · ','Illustration · ')+notes[i];
+ const stats=$('#stats');
+ if(!i){
+  stats.textContent=fmt(D.anzahl_bausteine)+t(' Bausteine · ',' modules · ')+fmt(D.anzahl_rechnet)+t(' rechnen · ',' computing · ')+fmt(D.anzahl_verbindungen)+t(' Verbindungen',' connections');
+  key(t('Farbe = Gehirnzone','Colour = brain region'),colors.rechts);key(t('Lichtpunkte = Signale','Moving dots = signals'),colors.links);inspect()
+ }else if(i===1){
+  stats.textContent=fmt(W.length+C.unbeschriftet.length)+t(' Wörter · ',' words · ')+fmt(C.artikel)+t(' Artikel · ',' articles · ')+fmt(C.saetze)+t(' Sätze',' sentences');
+  key(fmt(W.length)+t(' auswählbar',' selectable'),colors.links);cloudPanel()
+ }else{
+  if(cue){example=cue[0];bits[cue[1]]=true}
+  else if(from===1&&matches[word]?.length)example=matches[word][0][0];
+  memoryPanel()
+ }
+ if(parent===self&&location.hash!==nav[i].hash&&from>=0)location.hash=nav[i].hash;
+ wake()
+}
+window.addEventListener('hashchange',()=>go(index()));
+$('#minus').onclick=()=>zoomen(1.38);$('#plus').onclick=()=>zoomen(.72);$('#home').onclick=()=>zoomen(0);
+nav.forEach((a,i)=>a.onclick=ev=>{ev.preventDefault();go(i)});
+go(index());
+if(parent!==self){
+ parent.postMessage({type:'anima-ready'},'*');
+ window.addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage({type:'anima-dismiss'},'*')});
+ window.addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='anima-full')document.body.classList.toggle('wide',e.data.full)});
+}
+window.addEventListener('message',e=>{
+ if(e.source!==parent||e.data?.type!=='anima-view')return;
+ const idx=['gehirn','bedeutung','erinnerung'].indexOf(e.data.tab);
+ if(idx>=0)go(idx);
+ if(idx===0&&Number.isInteger(e.data.block)&&B[e.data.block])inspect(e.data.block)
+});
+}
+</script>
+</body>
+</html>

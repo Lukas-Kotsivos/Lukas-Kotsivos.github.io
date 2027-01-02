@@ -203,7 +203,7 @@ body.steuer-unten #film{top:calc(50% - var(--bh,0px)/2)}
  #film{font-size:14px}
  body.film .hlab{display:none}
 }
-</style><style>html.eingebettet #steuer{display:none!important}@media(min-width:701px){html.eingebettet #film{top:12px!important}}@media(max-width:900px){html.eingebettet .hlab{display:none!important}}</style><script>if(self!==top)document.documentElement.classList.add("eingebettet")</script></head>
+</style><style>html.eingebettet #steuer{display:none!important}@media(min-width:701px){html.eingebettet #film{top:12px!important}}@media(max-width:900px){html.eingebettet .hlab{display:none!important}}</style><script>window.MENUE=self!==top&&/menue/.test(location.search);document.documentElement.classList.toggle("menue",MENUE);if(self!==top&&!MENUE)document.documentElement.classList.add("eingebettet")</script></head>
 <body><div id="netz"></div><details id="leg" open></details><div id="steuer" class="oben"><div id="ebenen" role="group" aria-label="Choose a view"><button type="button" data-ebene="g" aria-pressed="true">Brain</button><button type="button" data-ebene="w" aria-pressed="false">Meaning</button><button type="button" data-ebene="e" aria-pressed="false">Memory</button></div><div id="ansicht" role="group" aria-label="Choose view"></div><div id="wege" role="group"></div></div><div id="film" role="dialog" aria-live="polite"></div><div id="vorschauwahl" hidden></div><script>if(document.documentElement.classList.contains("eingebettet"))document.body.append(document.getElementById("ebenen"))</script><div class="hlab" id="lab_links">Left hemisphere<small>Focus: language, words, syntax</small></div><div class="hlab" id="lab_rechts">Right hemisphere<small>Focus: voice, faces, melody, emotion</small></div><div class="hlab" id="lab_mitte">Middle: Brainstem, spinal cord, corpus callosum, senses, midline parts of diencephalon and cerebellum</div>
 <script type="text/plain" id="netztext">
 # ANIMA'S BRAIN NETWORK
@@ -4588,7 +4588,7 @@ function los(){
   ringe.forEach(r=>{if(r.n.x===undefined)return;const p=G.graph2ScreenCoords(r.n.x,r.n.y,r.n.z);r.a.style.left=(p.x+ox)+"px";r.a.style.top=(p.y+oy)+"px";r.b.style.left=(p.x+ox)+"px";r.b.style.top=(p.y+oy)+"px";});
   requestAnimationFrame(zeichne);})();
 
- function flaeche(){const el=document.getElementById("netz");el.style.left="0px";document.body.style.background=G.backgroundColor()||"#000011";
+ function flaeche(){if(window.MENUE){document.body.style.background=G.backgroundColor()||"#000011";G.width(innerWidth).height(innerHeight);return}const el=document.getElementById("netz");el.style.left="0px";document.body.style.background=G.backgroundColor()||"#000011";
   if(innerWidth>700){const st=document.getElementById("steuer"),BH=getComputedStyle(st).display!=="none"?st.offsetHeight:58,unten=st.classList.contains("unten");
   el.style.top=(unten?0:BH)+"px";el.style.bottom=(unten?BH:0)+"px";
   G.width(innerWidth-Math.min(420,innerWidth-32)).height(innerHeight-BH);}else{const fh=Math.round(innerHeight*.56);document.body.style.setProperty("--fh",fh+"px");el.style.top="0px";el.style.bottom="auto";G.width(innerWidth).height(innerHeight-fh);}}
@@ -9128,4 +9128,55 @@ three/build/three.module.js:
 addEventListener('message',e=>{const d=e.data||{};if(!d.weg)return;let n=0;const go=()=>{const k=document.querySelector('#wege [data-weg="'+d.weg+'"]');if(k)k.click();else if(n++<80)setTimeout(go,150)};go()});
 {let beruehrt=false;['pointerdown','wheel'].forEach(t=>addEventListener(t,()=>beruehrt=true,{capture:true,passive:true}));const fit=()=>{try{if(!beruehrt&&!document.body.classList.contains('film'))KARTE.G.zoomToFit(500,Math.max(24,Math.min(innerWidth,innerHeight)*.06))}catch(e){}};window.KFIT=fit;[400,1600,3600].forEach(t=>setTimeout(fit,t));addEventListener('resize',()=>setTimeout(fit,300))}
 {let a='';setInterval(()=>{const m=window.__pruef&&__pruef.stand().modus;if(m&&m!==a){a=m;parent.postMessage({ansicht:m},'*')}},200)}
+</script><style>html.menue #steuer{display:block!important;height:0!important;min-height:0;padding:0!important;overflow:hidden;visibility:hidden}html.menue #leg,html.menue #ebenen{display:none!important}
+html.menue #film{visibility:hidden!important;pointer-events:none!important;left:100%!important;right:auto!important}
+html.menue #tafel{left:100%!important;right:auto!important;top:0!important;bottom:auto!important;width:300px!important;height:10px!important;visibility:hidden!important}
+html.menue #kopf{height:0!important;padding:0!important;overflow:hidden;visibility:hidden!important}html.menue #fuss{top:100%!important;bottom:auto!important;visibility:hidden!important}
+html.menue,html.menue body:not(.innen){background:#000011!important}html.menue .hlab{margin-top:18px}.scene-nav-info{display:none!important}
+@media(max-width:620px){html.menue .hin,html.menue .hlab{display:none!important}}</style><script>
+/* Steuerung durch das Menue der Webseite: Die Karte zeigt, was das Menue verlangt, und meldet, was hier angetippt wird. */
+if(window.MENUE)(function an(){
+ if(!(window.KARTE&&window.FILM&&window.__pruef&&KARTE.nodes[0].x!==undefined)){setTimeout(an,80);return}
+ const P=__pruef,K=KARTE,G=K.G,$=s=>document.querySelector(s),post=o=>parent.postMessage(o,'*');
+ let nr=0,warten=0,weg=null,stein=null,letzt='',innen=false;
+ const ganz=()=>G.zoomToFit(700,Math.max(24,Math.min(innerWidth,innerHeight)*.06));
+ K.leg.open=false;
+ const klick=G.onNodeClick();
+ G.onNodeClick(n=>{if(weg)return;klick(n);stein=n.id});G.onBackgroundClick(()=>{if(weg)return;K.zeige(null);stein=null});
+ function pause(){const b=$('#film .pz');if(b&&!b.textContent.startsWith('▶'))b.click()}
+ function gehirn(s){
+  if(s.film){if(stein){K.zeige(null);stein=null}
+   if(weg!==s.film.id||!document.body.classList.contains('film')){FILM.starte(s.film.id);weg=s.film.id;FILM.geh(s.film.i)}
+   else if(FILM.zustand().i!==s.film.i)FILM.geh(s.film.i);
+   pause();return}
+  if(weg){weg=null;if(document.body.classList.contains('film')){FILM.beende();[80,1400].forEach(t=>setTimeout(()=>{if(!weg&&!stein&&P.stand().modus==='g'&&!P.stand().fahrt)ganz()},t))}}
+  if(s.b!==stein){stein=s.b;K.zeige(s.b?[s.b]:null,s.b||undefined);if(!s.b)ganz()}
+  else if(innen&&!s.b)ganz();innen=false;
+ }
+ function erinnern(s){
+  for(let n=0;n<8&&!$('#e-nr').textContent.match(new RegExp('\\b'+(s.demo+1)+'\\b.*8'));n++)$('#e-vor').click();
+  const k=()=>[...$('#e-woerter').children];
+  if(!s.maske.includes('1')){if(k().some(b=>b.getAttribute('aria-pressed')==='true'))$('#e-alle').click();return}
+  k().forEach((_,i)=>{const b=k()[i];if((b.getAttribute('aria-pressed')==='true')!==(s.maske[i]==='1'))b.click()});
+ }
+ function zeig(s){
+  clearInterval(warten);
+  if(P.stand().modus!==s.m){if(s.m!=='g'){weg=null;if(stein){K.zeige(null);stein=null}}P.setze(s.m)}
+  if(s.m==='g'){const los=()=>{const t=P.stand();if(t.modus!=='g'||t.fahrt)return false;gehirn(s);nr=s.nr;return true};if(!los())warten=setInterval(()=>{if(los())clearInterval(warten)},60);return}
+  innen=true;
+  if(s.m==='w'&&P.stand().wahl!==s.w)P.waehle(s.w);
+  if(s.m==='e')erinnern(s);
+  nr=s.nr;
+ }
+ function zoom(f){
+  if(P.stand().fahrt)return;
+  if(P.stand().modus!=='g'){$(f===0?'#ganz':f<1?'#nah':'#weit').click();return}
+  if(f===0){if(weg)FILM.geh(FILM.zustand().i),pause();else ganz();return}
+  const c=G.camera().position,z=G.controls().target,o={};for(const a of 'xyz')o[a]=z[a]+(c[a]-z[a])*f;G.cameraPosition(o,{x:z.x,y:z.y,z:z.z},250);
+ }
+ addEventListener('message',e=>{const d=e.data;if(e.source!==parent||!d)return;if(d.type==='anima-soll')zeig(d);if(d.type==='anima-zoom')zoom(d.f)});
+ addEventListener('keydown',e=>{if(e.key==='Escape')post({type:'anima-esc'})},true);
+ setInterval(()=>{const s=P.stand(),o={type:'anima-ist',nr,m:s.modus,w:s.wahl,film:!!weg,i:FILM.zustand().i,b:stein},k=JSON.stringify(o);if(k!==letzt){letzt=k;post(o)}},150);
+ post({type:'anima-karte'});
+})();
 </script></body></html>
