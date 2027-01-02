@@ -137,6 +137,7 @@
    else if(id==='messwerte')$('#messwerte details').open=true;
    else if(['gehirn','erinnerung','bedeutung'].includes(id))showModel(id);
  }
+ window.addEventListener('scroll',()=>{window.__seiteRollt=Date.now()},{passive:true});
  window.addEventListener('hashchange',fromHash);fromHash();
  // Faint points of light around the cover illustration.
  const canvas=$('.art canvas'),ctx=canvas.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)');

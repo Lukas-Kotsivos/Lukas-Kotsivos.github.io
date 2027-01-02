@@ -9176,6 +9176,8 @@ if(window.MENUE)(function an(){
  }
  addEventListener('message',e=>{const d=e.data;if(e.source!==parent||!d)return;if(d.type==='anima-soll')zeig(d);if(d.type==='anima-zoom')zoom(d.f)});
  addEventListener('keydown',e=>{if(e.key==='Escape')post({type:'anima-esc'})},true);
+ /* Wer die Seite gerade rollt, rollt ueber die Karte hinweg weiter; gezoomt wird, wenn die Seite steht. */
+ addEventListener('wheel',e=>{let z=0;try{z=parent.parent.__seiteRollt||0}catch(_){}if(Date.now()-z<450)e.stopImmediatePropagation()},{capture:true,passive:true});
  setInterval(()=>{const s=P.stand(),o={type:'anima-ist',nr,m:s.modus,w:s.wahl,film:!!weg,i:FILM.zustand().i,b:stein},k=JSON.stringify(o);if(k!==letzt){letzt=k;post(o)}},150);
  post({type:'anima-karte'});
 })();
